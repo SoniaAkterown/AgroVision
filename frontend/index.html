@@ -86,9 +86,25 @@
       background-color: inherit;
       animation: pulseRing 1.8s infinite;
     }
+    /* Mini-rail sidebar tooltips & smooth layout transitions */
+    #app-sidebar.is-collapsed .sidebar-label,
+    #app-sidebar.is-collapsed .sidebar-section-title,
+    #app-sidebar.is-collapsed .sidebar-helpline-card,
+    #app-sidebar.is-collapsed .sidebar-brand-text,
+    #app-sidebar.is-collapsed .sidebar-collapse-icon-btn {
+      display: none;
+    }
+    #app-sidebar.is-collapsed .app-nav-item {
+      justify-content: center;
+      padding-left: 0;
+      padding-right: 0;
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- ==================== GLOBAL FLOATING SIDEBAR TOOLTIP (NEVER CLIPPED BY OVERFLOW) ==================== -->
+  <div id="global-sidebar-tooltip" class="fixed z-[110] hidden pointer-events-none px-3 py-1.5 rounded-full bg-slate-900 dark:bg-slate-800 text-white text-xs font-semibold shadow-xl border border-slate-700 whitespace-nowrap items-center gap-1.5 transition-opacity duration-150"></div>
 
   <!-- ==================== GLOBAL TOAST NOTIFICATION CONTAINER ==================== -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
@@ -233,21 +249,29 @@
     <header class="sticky top-0 z-50 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16 sm:h-20">
-          <!-- Custom SVG Leaf-Circuit Logo -->
-          <a href="#" class="flex items-center gap-2.5 group">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-800 flex items-center justify-center text-white shadow-md shadow-emerald-600/20 group-hover:scale-105 transition">
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <!-- Custom SVG Leaf-Circuit Logo with Hover Arrow to Workspace -->
+          <button onclick="enterPlatform('farmer', 'overview')" class="flex items-center gap-2.5 group text-left focus:outline-none">
+            <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-800 flex items-center justify-center text-white shadow-md shadow-emerald-600/20 group-hover:scale-105 transition overflow-hidden">
+              <svg class="w-6 h-6 transition-all duration-200 group-hover:opacity-0 group-hover:-translate-x-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M12 21V11M12 11C12 6.5 16 3 20.5 3C20.5 7.5 17 11 12 11ZM12 14.5C12 10 8 6.5 3.5 6.5C3.5 11 7 14.5 12 14.5Z" stroke-linecap="round" stroke-linejoin="round"/>
                 <circle cx="12" cy="11" r="1.5" fill="#fbbf24" stroke="none"/>
                 <circle cx="17" cy="6.5" r="1" fill="#fbbf24" stroke="none"/>
                 <circle cx="7" cy="10" r="1" fill="#fbbf24" stroke="none"/>
               </svg>
+              <svg class="w-5 h-5 absolute opacity-0 translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+              </svg>
             </div>
             <div>
-              <span class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">AgroVision <span class="text-emerald-600 dark:text-emerald-400">AI</span></span>
+              <div class="flex items-center gap-1.5">
+                <span class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">AgroVision <span class="text-emerald-600 dark:text-emerald-400">AI</span></span>
+                <span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[10px] font-extrabold opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200">
+                  → Open
+                </span>
+              </div>
               <span class="hidden sm:block text-[10px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400 -mt-1">Bangladesh Agri-Intel</span>
             </div>
-          </a>
+          </button>
 
           <!-- Desktop Nav Links -->
           <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
@@ -790,10 +814,14 @@
 
     <!-- 2.1 APPLICATION TOPBAR -->
     <header class="sticky top-0 z-40 h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-3 sm:px-6 flex items-center justify-between gap-2">
-      <!-- Left: Mobile Drawer Button + Back to Landing -->
+      <!-- Left: Mobile Drawer Button + Desktop Rail Toggle + Back to Landing -->
       <div class="flex items-center gap-2 sm:gap-3">
         <button onclick="toggleMobileSidebar()" aria-label="Open menu" class="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+
+        <button onclick="toggleSidebarCollapse()" aria-label="Toggle sidebar" title="Toggle sidebar" class="hidden lg:inline-flex p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-emerald-500 text-slate-600 dark:text-slate-300 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
         </button>
 
         <button onclick="exitToLanding()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">
@@ -883,55 +911,101 @@
       <!-- Mobile Drawer Backdrop -->
       <div id="mobile-sidebar-backdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-slate-950/60 z-30 hidden lg:hidden"></div>
 
-      <!-- Adaptive Left Sidebar -->
-      <aside id="app-sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-68 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col justify-between overflow-y-auto pt-16 lg:pt-0">
-        <div class="p-3.5 space-y-5">
-          <!-- Brand Header inside Drawer -->
-          <div class="flex items-center justify-between lg:hidden pb-2 border-b border-slate-100 dark:border-slate-800">
-            <span class="font-extrabold text-emerald-600">AgroVision AI</span>
-            <button onclick="toggleMobileSidebar()" class="p-1.5 rounded-lg text-slate-400">✕</button>
-          </div>
+      <!-- Adaptive Collapsible Mini-Rail / Expanded Left Sidebar -->
+      <aside id="app-sidebar" class="fixed lg:sticky lg:top-16 inset-y-0 left-0 z-40 w-68 lg:w-68 max-h-screen lg:max-h-[calc(100vh-4rem)] bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transform -translate-x-full lg:translate-x-0 transition-all duration-200 flex flex-col justify-between overflow-y-auto pt-16 lg:pt-0">
+        <div class="p-2.5 space-y-3">
+          <!-- Top Logo Toggle Button (#sidebar-logo-toggle) + Hover Arrow & Floating "Toggle sidebar" Pill -->
+          <div class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
+            <div class="flex items-center gap-2.5">
+              <button
+                id="sidebar-logo-toggle"
+                onclick="toggleSidebarCollapse()"
+                onmouseenter="showSidebarTooltip(this, 'Toggle sidebar', true)"
+                onmouseleave="hideSidebarTooltip()"
+                aria-label="Toggle sidebar"
+                class="group/logo relative w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-800 flex items-center justify-center text-white shadow-md hover:scale-105 transition overflow-hidden shrink-0"
+              >
+                <!-- Default Leaf-Circuit Logo -->
+                <svg class="w-5 h-5 transition-all duration-200 group-hover/logo:opacity-0 group-hover/logo:scale-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 21V11M12 11C12 6.5 16 3 20.5 3C20.5 7.5 17 11 12 11ZM12 14.5C12 10 8 6.5 3.5 6.5C3.5 11 7 14.5 12 14.5Z" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="12" cy="11" r="1.5" fill="#fbbf24" stroke="none"/>
+                </svg>
+                <!-- Directional Arrow on Hover (← when expanded, → when collapsed) -->
+                <svg id="sidebar-hover-arrow" class="w-5 h-5 absolute opacity-0 scale-75 transition-all duration-200 group-hover/logo:opacity-100 group-hover/logo:scale-100 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                </svg>
+              </button>
 
-          <!-- Dynamic Role Navigation Container -->
-          <div>
-            <div id="sidebar-role-heading" class="px-3 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">
-              Farmer Intelligence Modules
+              <div class="sidebar-brand-text leading-tight">
+                <div class="text-sm font-extrabold text-slate-900 dark:text-white">AgroVision <span class="text-emerald-600 dark:text-emerald-400">AI</span></div>
+                <div class="text-[10px] font-semibold text-slate-400">Agri-Intel OS</div>
+              </div>
             </div>
-            <nav id="sidebar-primary-nav" class="space-y-1"></nav>
+
+            <!-- Explicit Collapse Arrow Button when Expanded -->
+            <button
+              onclick="toggleSidebarCollapse()"
+              onmouseenter="showSidebarTooltip(this, 'Toggle sidebar', true)"
+              onmouseleave="hideSidebarTooltip()"
+              aria-label="Collapse sidebar"
+              class="sidebar-collapse-icon-btn hidden lg:flex items-center justify-center w-7 h-7 rounded-lg text-slate-400 hover:text-emerald-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+
+            <button onclick="toggleMobileSidebar()" class="lg:hidden p-1.5 rounded-lg text-slate-400">✕</button>
           </div>
 
-          <!-- Shared Services Section -->
-          <div class="pt-3 border-t border-slate-200/80 dark:border-slate-800">
-            <div class="px-3 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">
+          <!-- Dynamic Role Navigation Container (All 13 Farmer Workspace Modules) -->
+          <div>
+            <div id="sidebar-role-heading" class="sidebar-section-title px-2.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">
+              FARMER WORKSPACE
+            </div>
+            <nav id="sidebar-primary-nav" class="space-y-0.5"></nav>
+          </div>
+
+          <!-- Shared Services Section (All 5 Items) -->
+          <div class="pt-2.5 border-t border-slate-200/80 dark:border-slate-800">
+            <div class="sidebar-section-title px-2.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">
               Shared Services
             </div>
-            <nav class="space-y-1">
-              <button onclick="navigateApp('shared-notifications')" data-nav-id="shared-notifications" class="app-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-                <span>🔔</span> <span data-i18n="side_notif">Notifications</span>
+            <nav class="space-y-0.5">
+              <button onclick="navigateApp('shared-notifications')" data-nav-id="shared-notifications" onmouseenter="showSidebarTooltip(this, 'Notifications', false)" onmouseleave="hideSidebarTooltip()" class="app-nav-item w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <span class="text-sm leading-none shrink-0">🔔</span> <span class="sidebar-label truncate" data-i18n="side_notif">Notifications</span>
               </button>
-              <button onclick="navigateApp('shared-profile')" data-nav-id="shared-profile" class="app-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-                <span>👤</span> <span data-i18n="side_profile">Profile & Farms</span>
+              <button onclick="navigateApp('shared-profile')" data-nav-id="shared-profile" onmouseenter="showSidebarTooltip(this, 'Profile & Farms', false)" onmouseleave="hideSidebarTooltip()" class="app-nav-item w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <span class="text-sm leading-none shrink-0">👤</span> <span class="sidebar-label truncate" data-i18n="side_profile">Profile & Farms</span>
               </button>
-              <button onclick="navigateApp('shared-reports')" data-nav-id="shared-reports" class="app-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-                <span>📄</span> <span data-i18n="side_reports">Reports (PDF / CSV)</span>
+              <button onclick="navigateApp('shared-reports')" data-nav-id="shared-reports" onmouseenter="showSidebarTooltip(this, 'Reports (PDF / CSV)', false)" onmouseleave="hideSidebarTooltip()" class="app-nav-item w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <span class="text-sm leading-none shrink-0">📄</span> <span class="sidebar-label truncate" data-i18n="side_reports">Reports (PDF / CSV)</span>
               </button>
-              <button onclick="navigateApp('shared-settings')" data-nav-id="shared-settings" class="app-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-                <span>⚙️</span> <span data-i18n="side_settings">Settings</span>
+              <button onclick="navigateApp('shared-settings')" data-nav-id="shared-settings" onmouseenter="showSidebarTooltip(this, 'Settings', false)" onmouseleave="hideSidebarTooltip()" class="app-nav-item w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <span class="text-sm leading-none shrink-0">⚙️</span> <span class="sidebar-label truncate" data-i18n="side_settings">Settings</span>
               </button>
-              <button onclick="navigateApp('shared-help')" data-nav-id="shared-help" class="app-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-                <span>🛟</span> <span data-i18n="side_help">Help & Support</span>
+              <button onclick="navigateApp('shared-help')" data-nav-id="shared-help" onmouseenter="showSidebarTooltip(this, 'Help & Support', false)" onmouseleave="hideSidebarTooltip()" class="app-nav-item w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <span class="text-sm leading-none shrink-0">🛟</span> <span class="sidebar-label truncate" data-i18n="side_help">Help & Support</span>
               </button>
             </nav>
           </div>
         </div>
 
-        <!-- Sidebar Bottom Bangladesh Focus Card -->
-        <div class="p-3.5 m-3 rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald-800 text-white text-xs">
-          <div class="font-bold flex items-center justify-between">
-            <span>🇧🇩 Krishi Helpline</span>
-            <span class="px-1.5 py-0.5 rounded bg-white/20 text-[10px]">16123</span>
+        <!-- Sidebar Bottom Bangladesh Focus Card & Mini-Rail Avatar -->
+        <div class="p-2.5 space-y-2 border-t border-slate-100 dark:border-slate-800/80">
+          <div class="sidebar-helpline-card p-3 rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald-800 text-white text-xs">
+            <div class="font-bold flex items-center justify-between">
+              <span>🇧🇩 Krishi Helpline</span>
+              <span class="px-1.5 py-0.5 rounded bg-white/20 text-[10px]">16123</span>
+            </div>
+            <p class="text-emerald-100 text-[11px] mt-0.5">24/7 Bangla AI & BARI Expert verification active.</p>
           </div>
-          <p class="text-emerald-100 text-[11px] mt-1">24/7 Bangla AI & BARI Expert verification active.</p>
+
+          <button onclick="navigateApp('shared-profile')" onmouseenter="showSidebarTooltip(this, 'Profile & Farms', false)" onmouseleave="hideSidebarTooltip()" class="w-full flex items-center justify-center lg:justify-start gap-2.5 p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <div id="sidebar-bottom-avatar" class="w-8 h-8 rounded-full bg-slate-800 dark:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center shrink-0">AK</div>
+            <div class="sidebar-label text-left overflow-hidden">
+              <div id="sidebar-bottom-name" class="text-xs font-bold truncate">Abdul Karim</div>
+              <div class="text-[10px] text-slate-400 truncate">View Profile & Farms</div>
+            </div>
+          </button>
         </div>
       </aside>
 
@@ -955,6 +1029,7 @@
       lang: 'en',
       role: 'farmer',
       activePage: 'overview',
+      sidebarCollapsed: false,
       selectedFarm: 'Farm #01 — Bogura Sadar (4.5 Bigha)',
       charts: {},
       // Sample Marketplace Items (Bangladesh)
@@ -1365,6 +1440,46 @@
       backdrop.classList.toggle('hidden');
     }
 
+    function toggleSidebarCollapse() {
+      const sidebar = document.getElementById('app-sidebar');
+      state.sidebarCollapsed = !state.sidebarCollapsed;
+      hideSidebarTooltip();
+      if (state.sidebarCollapsed) {
+        sidebar.classList.add('is-collapsed', 'lg:w-[72px]');
+        sidebar.classList.remove('lg:w-68');
+        const arrow = document.getElementById('sidebar-hover-arrow');
+        if (arrow) arrow.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>';
+      } else {
+        sidebar.classList.remove('is-collapsed', 'lg:w-[72px]');
+        sidebar.classList.add('lg:w-68');
+        const arrow = document.getElementById('sidebar-hover-arrow');
+        if (arrow) arrow.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>';
+      }
+    }
+
+    function showSidebarTooltip(el, text, alwaysShow = false) {
+      if (!alwaysShow && !state.sidebarCollapsed) return;
+      if (window.innerWidth < 1024) return;
+      const tip = document.getElementById('global-sidebar-tooltip');
+      if (!tip) return;
+      const rect = el.getBoundingClientRect();
+      const arrowBadge = alwaysShow
+        ? `<span class="text-emerald-400 font-bold">${state.sidebarCollapsed ? '→' : '←'}</span>`
+        : '';
+      tip.innerHTML = `<span>${text}</span>${arrowBadge}`;
+      tip.style.top = `${rect.top + rect.height / 2 - 15}px`;
+      tip.style.left = `${rect.right + 10}px`;
+      tip.classList.remove('hidden');
+      tip.classList.add('flex');
+    }
+
+    function hideSidebarTooltip() {
+      const tip = document.getElementById('global-sidebar-tooltip');
+      if (!tip) return;
+      tip.classList.add('hidden');
+      tip.classList.remove('flex');
+    }
+
     function toggleNotificationsDropdown() {
       document.getElementById('notif-dropdown').classList.toggle('hidden');
     }
@@ -1492,6 +1607,10 @@
       document.getElementById('topbar-user-name').textContent = cfg.userName;
       document.getElementById('topbar-user-role').textContent = cfg.roleLabel;
       document.getElementById('mobile-role-select').value = role;
+      const sbAvatar = document.getElementById('sidebar-bottom-avatar');
+      const sbName = document.getElementById('sidebar-bottom-name');
+      if (sbAvatar) sbAvatar.textContent = cfg.avatar;
+      if (sbName) sbName.textContent = cfg.userName;
 
       // Update Role Pills styling
       document.querySelectorAll('.role-pill').forEach(pill => {
@@ -1502,13 +1621,19 @@
         }
       });
 
-      // Render Adaptive Sidebar
+      // Render Adaptive Sidebar (All 13 Farmer Workspace Modules + Rail Tooltips)
       document.getElementById('sidebar-role-heading').textContent = `${role.toUpperCase()} WORKSPACE`;
       const navContainer = document.getElementById('sidebar-primary-nav');
       navContainer.innerHTML = cfg.navItems.map(item => `
-        <button onclick="navigateApp('${item.id}')" data-nav-id="${item.id}" class="app-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-          <span>${item.icon}</span>
-          <span class="truncate">${item.label}</span>
+        <button
+          onclick="navigateApp('${item.id}')"
+          data-nav-id="${item.id}"
+          onmouseenter="showSidebarTooltip(this, '${item.label.replace(/'/g, "\\'")}', false)"
+          onmouseleave="hideSidebarTooltip()"
+          class="app-nav-item w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+        >
+          <span class="text-sm leading-none shrink-0">${item.icon}</span>
+          <span class="sidebar-label truncate">${item.label}</span>
         </button>
       `).join('');
 
