@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="bn" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farmer Workspace — AgroVision AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Hind Siliguri', 'sans-serif'],
+            bangla: ['Hind Siliguri', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-bangla transition-colors duration-200">
+
+  <!-- TOPBAR -->
+  <header class="sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <a href="index.html" class="flex items-center gap-2 font-bold text-lg text-emerald-700 dark:text-emerald-400">
+        <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-base">🌱</span>
+        AgroVision AI
+      </a>
+      <span class="hidden sm:inline-block text-slate-300 dark:text-slate-700">|</span>
+      <select id="farmSelector" class="px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-slate-800 border border-emerald-200 dark:border-slate-700 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
+        <option value="farm1">📍 জমি-০১: বগুড়া সদর (২.৫ বিঘা • দোআঁশ মাটি)</option>
+        <option value="farm2">📍 জমি-০২: সাতক্ষীরা সদর (৩.০ বিঘা • উপকূলীয় লবণাক্ত)</option>
+      </select>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <span id="offlineBadge" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 text-[11px] font-bold">
+        ● Offline-First Ready
+      </span>
+      <button onclick="document.documentElement.classList.toggle('dark')" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs" title="Toggle Dark Mode">🌓</button>
+      <a href="index.html" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">হোম</a>
+    </div>
+  </header>
+
+  <div class="max-w-[1440px] mx-auto grid lg:grid-cols-12 min-h-[calc(100vh-57px)]">
+    
+    <!-- LEFT SIDEBAR NAVIGATION -->
+    <aside class="lg:col-span-2 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-3 space-y-1">
+      <p class="px-3 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Overview</p>
+      <button onclick="showSection('dashboard')" id="nav-dashboard" class="nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 text-white flex items-center gap-2.5">
+        <span>📊</span> ড্যাশবোর্ড ওভারভিউ
+      </button>
+
+      <p class="px-3 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Farm & Soil</p>
+      <button onclick="showSection('soil')" id="nav-soil" class="nav-btn w-full text-left px-3 py-2 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2.5">
+        <span>🧪</span> Soil & Fertilizer
+      </button>
+      <button onclick="showSection('irrigation')" id="nav-irrigation" class="nav-btn w-full text-left px-3 py-2 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2.5">
+        <span>💧</span> Smart Irrigation
+      </button>
+
+      <p class="px-3 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Crop & Weather</p>
+      <button onclick="showSection('cropshield')" id="nav-cropshield" class="nav-btn w-full text-left px-3 py-2 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2.5">
+        <span>🛡️</span> CropShield AI
+      </button>
+      <button onclick="showSection('weather')" id="nav-weather" class="nav-btn w-full text-left px-3 py-2 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2.5">
+        <span>⛈️</span> Weather & Risk
+      </button>
+
+      <p class="px-3 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Harvest & Market</p>
+      <button onclick="showSection('grainguard')" id="nav-grainguard" class="nav-btn w-full text-left px-3 py-2 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2.5">
+        <span>📦</span> GrainGuard QR
+      </button>
+      <button onclick="showSection('farmpulse')" id="nav-farmpulse" class="nav-btn w-full text-left px-3 py-2 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2.5">
+        <span>📈</span> FarmPulse Market
+      </button>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="lg:col-span-10 p-4 md:p-6">
+
+      <!-- =========================================================
+           1. DASHBOARD OVERVIEW
+      ========================================================== -->
+      <div id="sec-dashboard" class="module-sec space-y-6">
+        <div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-4">
+          <div>
+            <h1 class="text-xl md:text-2xl font-bold">স্বাগতম, আব্দুল করিম (কৃষক কন্ট্রোল সেন্টার)</h1>
+            <p class="text-xs text-slate-500">যেকোনো মডিউলে ক্লিক করলে শুধু সেই মডিউলের পূর্ণাঙ্গ টুলস ওপেন হবে</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
+            AV-ID: AV-2026-8841
+          </span>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <button onclick="showSection('soil')" class="p-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-emerald-500/40 hover:border-emerald-500 text-left transition shadow-sm">
+            <div class="text-2xl mb-2">🧪</div>
+            <h3 class="font-bold text-base">Soil & Fertilizer (6-in-1 Suite)</h3>
+            <p class="text-xs text-slate-500 mt-1">Vision মাটি স্ক্যান, SRDI স্যাটেলাইট ম্যাপ, OCR রিপোর্ট, কুইজ ও সার ক্যালকুলেটর</p>
+          </button>
+          <button onclick="showSection('irrigation')" class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-500 text-left transition">
+            <div class="text-2xl mb-2">💧</div>
+            <h3 class="font-bold text-base">Smart Irrigation</h3>
+            <p class="text-xs text-slate-500 mt-1">মাটির আর্দ্রতা অনুযায়ী সেচের সময় ও পানির পরিমাণ</p>
+          </button>
+          <button onclick="showSection('cropshield')" class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-rose-500 text-left transition">
+            <div class="text-2xl mb-2">🛡️</div>
+            <h3 class="font-bold text-base">CropShield AI</h3>
+            <p class="text-xs text-slate-500 mt-1">পাতার ছবি থেকে রোগ ও পোকা শনাক্তকরণ ও চিকিৎসা</p>
+          </button>
+          <button onclick="showSection('weather')" class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 text-left transition">
+            <div class="text-2xl mb-2">⛈️</div>
+            <h3 class="font-bold text-base">Weather & Risk</h3>
+            <p class="text-xs text-slate-500 mt-1">৭ দিনের আবহাওয়া, বন্যা/খরা ও রোগের ঝুঁকি সতর্কতা</p>
+          </button>
+          <button onclick="showSection('grainguard')" class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 text-left transition">
+            <div class="text-2xl mb-2">📦</div>
+            <h3 class="font-bold text-base">GrainGuard QR</h3>
+            <p class="text-xs text-slate-500 mt-1">গুদামের আর্দ্রতা মনিটরিং ও QR Quality Passport</p>
+          </button>
+          <button onclick="showSection('farmpulse')" class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-teal-500 text-left transition">
+            <div class="text-2xl mb-2">📈</div>
+            <h3 class="font-bold text-base">FarmPulse Market</h3>
+            <p class="text-xs text-slate-500 mt-1">জেলার আজকের বাজারদর তুলনা ও নিট লাভ ক্যালকুলেটর</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           2. SOIL & FERTILIZER (COMPLETE 6-PILLAR SUITE — ISOLATED)
+      ========================================================== -->
+      <div id="sec-soil" class="module-sec hidden space-y-6">
+        
+        <!-- Header & Quick Action Bar (Voice, Offline Save, Digital Health Card) -->
+        <div class="flex flex-wrap justify-between items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+          <div>
+            <h1 class="text-2xl font-bold text-emerald-700 dark:text-emerald-400">🧪 Smart Soil & Fertilizer Intelligence Suite</h1>
+            <p class="text-xs text-slate-500">Computer Vision মাটি স্ক্যান • SRDI স্যাটেলাইট ম্যাপ • ল্যাব OCR ও কুইজ • প্রিসিশন সার ক্যালকুলেটর • ডিজিটাল সয়েল কার্ড</p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <button onclick="speakBanglaSoilGuide()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold flex items-center gap-1.5 transition">
+              🎙️ বাংলায় শুনুন
+            </button>
+            <button onclick="saveSoilOffline()" class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold">
+              📴 অফলাইনে সেভ করুন
+            </button>
+            <button onclick="openSoilHealthCardModal()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">
+              🪪 Digital Soil Health Card (PDF/QR)
+            </button>
+          </div>
+        </div>
+
+        <!-- PILLAR 5: WEATHER-DRIVEN SOIL & LEACHING ALERT BANNER -->
+        <div id="leachingAlertBanner" class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-400/60 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div class="flex items-start gap-3">
+            <span class="text-2xl">⛈️</span>
+            <div>
+              <p class="font-bold text-sm text-amber-800 dark:text-amber-300">Heavy Rain & Fertilizer Leaching Alert (আবহাওয়া সতর্কতা)</p>
+              <p class="text-slate-600 dark:text-slate-300 mt-0.5">আগামী ২৪ ঘণ্টায় বগুড়ায় <strong>১৮ মি.মি. মাঝারি বৃষ্টির</strong> সম্ভাবনা রয়েছে। ইউরিয়া সার আজ প্রয়োগ করলে বৃষ্টির পানিতে ধুয়ে নষ্ট (Leaching) হতে পারে—<strong>সোমবার সকালে</strong> সার প্রয়োগ করুন।</p>
+            </div>
+          </div>
+          <div class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-amber-300 dark:border-slate-700 text-right shrink-0">
+            <p class="text-[11px] text-slate-500">ET Water Balance (বাষ্পীভবন)</p>
+            <p class="font-bold text-sky-600">৩.৮ মি.মি./দিন • মাটি আর্দ্র (৪২%)</p>
+          </div>
+        </div>
+
+        <!-- PILLAR 1 & PILLAR 2: VISION SOIL SCANNER + SATELLITE & SRDI GIS INTEL -->
+        <div class="grid lg:grid-cols-12 gap-6">
+          
+          <!-- PILLAR 1: Computer Vision & Image-Based Soil Analysis -->
+          <div class="lg:col-span-6 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+            <div class="flex justify-between items-center">
+              <h2 class="font-bold text-base">১. মাটির ছবি ভিত্তিক বিশ্লেষণ (Computer Vision AI)</h2>
+              <span class="px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 text-[11px] font-bold">CNN/ViT Soil Vision</span>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3 items-center">
+              <label class="p-4 border-2 border-dashed border-emerald-400/70 rounded-xl text-center cursor-pointer hover:bg-emerald-50/40 dark:hover:bg-slate-800/50 transition">
+                <div class="text-3xl mb-1">📷</div>
+                <p class="font-bold text-xs">মাটির ছবি তুলুন বা আপলোড করুন</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">রঙ, আর্দ্রতা ও লবণাক্ততা স্ক্যান</p>
+                <input type="file" accept="image/*" onchange="simulateVisionSoil('loamy')" class="hidden" />
+              </label>
+
+              <div class="space-y-1.5 text-xs">
+                <p class="font-semibold text-slate-500">দ্রুত নমুনা ছবি পরীক্ষা করুন:</p>
+                <button onclick="simulateVisionSoil('loamy')" class="w-full py-1.5 px-2.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-emerald-500 text-left font-semibold">🟫 উর্বর দোআঁশ মাটি (বগুড়া)</button>
+                <button onclick="simulateVisionSoil('saline')" class="w-full py-1.5 px-2.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-rose-500 text-left font-semibold">⬜ উপকূলীয় লবণাক্ত ফাটল মাটি</button>
+                <button onclick="simulateVisionSoil('sandy')" class="w-full py-1.5 px-2.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-amber-500 text-left font-semibold">🟨 শুষ্ক বেলে মাটি (চর অঞ্চল)</button>
+              </div>
+            </div>
+
+            <!-- 4 Vision Detection Outputs -->
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800">
+                <p class="text-slate-500">Soil Type & Texture</p>
+                <p id="vis-texture" class="font-bold text-sm text-emerald-600 mt-0.5">দোআঁশ মাটি (Loamy • ৯৪%)</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800">
+                <p class="text-slate-500">Surface Moisture</p>
+                <p id="vis-moisture" class="font-bold text-sm text-sky-600 mt-0.5">মাঝারি আর্দ্র (Moist • ৪২%)</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800">
+                <p class="text-slate-500">Organic Matter (Munsell)</p>
+                <p id="vis-om" class="font-bold text-sm text-amber-600 mt-0.5">১.৮৫% (10YR 3/2 গাঢ় বাদামী)</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800">
+                <p class="text-slate-500">Salinity & Crusting Risk</p>
+                <p id="vis-salinity" class="font-bold text-sm text-emerald-600 mt-0.5">নিরাপদ (EC 1.2 dS/m)</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- PILLAR 2: Satellite & SRDI GIS Soil Profiling -->
+          <div class="lg:col-span-6 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+              <h2 class="font-bold text-base">২. স্যাটেলাইট ও SRDI জিআইএস প্রোফাইল</h2>
+              <select id="gisLocationSelect" onchange="updateGISSoilProfile()" class="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold">
+                <option value="bogura">📍 GPS: বগুড়া সদর (24.84°N, 89.37°E)</option>
+                <option value="satkhira">📍 GPS: সাতক্ষীরা শ্যামনগর (22.33°N, 89.10°E)</option>
+                <option value="barind">📍 GPS: রাজশাহী বরেন্দ্র (24.37°N, 88.60°E)</option>
+              </select>
+            </div>
+
+            <!-- Sentinel-2 NDWI & NDVI Color-Coded Field Zone Heatmap -->
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs">
+                <span class="font-semibold text-slate-500">Sentinel-2 জোন ম্যাপ (NDWI আর্দ্রতা ও NDVI পুষ্টি হিটম্যাপ):</span>
+                <span id="gis-ndvi-score" class="font-bold text-emerald-600">NDVI: 0.78 • NDWI: 0.41</span>
+              </div>
+              <div class="grid grid-cols-4 gap-1.5 text-center text-[11px] font-semibold">
+                <div class="p-2.5 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-700 dark:text-emerald-300">উত্তর জোন<br>পুষ্টি: আদর্শ</div>
+                <div class="p-2.5 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-700 dark:text-emerald-300">পূর্ব জোন<br>আর্দ্রতা: ৪৪%</div>
+                <div id="gis-weak-zone" class="p-2.5 rounded-lg bg-amber-500/25 border border-amber-500/50 text-amber-800 dark:text-amber-300">পশ্চিম জোন<br>N ঘাটতি (-১৫%)</div>
+                <div class="p-2.5 rounded-lg bg-sky-500/20 border border-sky-500/40 text-sky-700 dark:text-sky-300">দক্ষিণ জোন<br>পানি জমা প্রবণ</div>
+              </div>
+            </div>
+
+            <!-- SRDI Dataset & Topography -->
+            <div class="grid grid-cols-3 gap-2.5 text-xs">
+              <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800">
+                <p class="text-slate-500">SRDI গড় pH</p>
+                <p id="gis-srdi-ph" class="font-bold text-sm mt-0.5">৬.৩ - ৬.৬</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800">
+                <p class="text-slate-500">জৈব কার্বন (SOC)</p>
+                <p id="gis-srdi-soc" class="font-bold text-sm mt-0.5">১.১৪% (মাঝারি)</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800">
+                <p class="text-slate-500">ঢাল ও ভূমিক্ষয় ঝুঁকি</p>
+                <p id="gis-erosion" class="font-bold text-sm text-emerald-600 mt-0.5">সমতল (ক্ষয় কম)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PILLAR 3: LAB REPORT OCR SCANNER, INTERACTIVE SOIL QUIZ & NUTRIENT DEPLETION TRACKER -->
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+          <div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+            <h2 class="font-bold text-base">৩. ল্যাব রিপোর্ট OCR স্ক্যানার, মাটির কুইজ ও পুষ্টি ক্ষয় হিসাব</h2>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <button onclick="switchSoilInputTab('ocr')" id="stab-ocr" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">📄 Lab OCR ও ম্যানুয়াল</button>
+              <button onclick="switchSoilInputTab('quiz')" id="stab-quiz" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 font-semibold">❓ Interactive Soil Quiz</button>
+              <button onclick="switchSoilInputTab('history')" id="stab-history" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 font-semibold">🔄 পূর্ববর্তী ফসল ও পুষ্টি ক্ষয়</button>
+            </div>
+          </div>
+
+          <!-- Sub-Tab A: Lab OCR Scanner & Manual NPK Input -->
+          <div id="sub-ocr" class="grid lg:grid-cols-12 gap-5 items-center">
+            <div class="lg:col-span-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-dashed border-emerald-500 text-center space-y-2 text-xs">
+              <div class="text-3xl">📑</div>
+              <p class="font-bold">সরকারি SRDI / ল্যাব রিপোর্ট স্ক্যান (OCR)</p>
+              <p class="text-slate-500">রিপোর্টের ছবি আপলোড করলে স্বয়ংক্রিয়ভাবে pH, N, P, K মান বসে যাবে</p>
+              <div class="flex justify-center gap-2 pt-1">
+                <label class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold cursor-pointer">
+                  ছবি তুলুন
+                  <input type="file" accept="image/*" onchange="simulateLabOCR()" class="hidden" />
+                </label>
+                <button onclick="simulateLabOCR()" class="px-3 py-1.5 rounded-lg border border-emerald-600 text-emerald-600 font-bold">
+                  ডেমো রিপোর্ট OCR
+                </button>
+              </div>
+              <p id="ocr-status" class="text-[11px] text-emerald-600 font-semibold hidden">✅ OCR সম্পন্ন: SRDI রিপোর্ট থেকে মান আপডেট হয়েছে!</p>
+            </div>
+
+            <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+              <div>
+                <label class="font-semibold">মাটির pH</label>
+                <input id="soil-ph" type="number" step="0.1" value="6.4" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold" />
+              </div>
+              <div>
+                <label class="font-semibold">নাইট্রোজেন (N)</label>
+                <input id="soil-n" type="number" value="45" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold" />
+              </div>
+              <div>
+                <label class="font-semibold">ফসফরাস (P)</label>
+                <input id="soil-p" type="number" value="22" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold" />
+              </div>
+              <div>
+                <label class="font-semibold">পটাশিয়াম (K)</label>
+                <input id="soil-k" type="number" value="110" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold" />
+              </div>
+              <div>
+                <label class="font-semibold">জৈব পদার্থ (%)</label>
+                <input id="soil-om" type="number" step="0.1" value="1.8" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-Tab B: Interactive Soil Quiz (No Lab Test Needed) -->
+          <div id="sub-quiz" class="hidden space-y-3 text-xs">
+            <p class="text-slate-500">ল্যাব রিপোর্ট না থাকলে নিচের ৩টি সহজ প্রশ্নের উত্তর দিন—AI আপনার মাটির অবস্থা অনুমান করবে:</p>
+            <div class="grid sm:grid-cols-3 gap-3">
+              <div>
+                <label class="font-bold">১. ভেজা মাটি হাতে নিয়ে ঘষলে কেমন লাগে?</label>
+                <select id="quiz-feel" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                  <option value="loamy">নরম ও কিছুটা দানাদার (দোআঁশ)</option>
+                  <option value="clay">খুব আঠালো ও পিচ্ছিল (এঁটেল)</option>
+                  <option value="sandy">খসখসে ও ঝুরঝুরে (বেলে)</option>
+                </select>
+              </div>
+              <div>
+                <label class="font-bold">২. বৃষ্টির পর জমিতে পানি কতক্ষণ জমে থাকে?</label>
+                <select id="quiz-water" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                  <option value="normal">৬-১২ ঘণ্টা (স্বাভাবিক নিষ্কাশন)</option>
+                  <option value="long">২ দিনের বেশি (জলাবদ্ধতা হয়)</option>
+                  <option value="fast">১-২ ঘণ্টায় শুকিয়ে যায়</option>
+                </select>
+              </div>
+              <div>
+                <label class="font-bold">৩. মাটির রঙ ও উপরিভাগ কেমন?</label>
+                <select id="quiz-color" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                  <option value="dark">গাঢ় বাদামী বা কালচে</option>
+                  <option value="white">শুকনো মৌসুমে সাদা লবণের আস্তরণ পড়ে</option>
+                  <option value="pale">হালকা ধূসর বা ফ্যাকাশে</option>
+                </select>
+              </div>
+            </div>
+            <button onclick="evaluateSoilQuiz()" class="px-4 py-2 bg-emerald-600 text-white font-bold rounded-xl">কুইজ থেকে মাটির মান নির্ণয় করুন</button>
+            <p id="quiz-result" class="font-bold text-emerald-600 hidden"></p>
+          </div>
+
+          <!-- Sub-Tab C: Crop History & Nutrient Depletion Tracker -->
+          <div id="sub-history" class="hidden space-y-3 text-xs">
+            <p class="text-slate-500">গত ২-৩ মৌসুমে চাষকৃত ফসল থেকে মাটির পুষ্টি ক্ষয় (Nutrient Depletion) হিসাব:</p>
+            <div class="grid sm:grid-cols-3 gap-3">
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800">
+                <p class="font-bold">আমন ২০২৫: ব্রি ধান-৪৯</p>
+                <p class="text-slate-500 mt-0.5">নাইট্রোজেন (N) শোষণ: -২৮ কেজি/বিঘা</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800">
+                <p class="font-bold">রবি ২০২৫-২৬: সরিষা (বারি-১৪)</p>
+                <p class="text-slate-500 mt-0.5">সালফার (S) ও বোরন শোষণ: মাঝারি</p>
+              </div>
+              <div class="p-3 rounded-xl bg-amber-50 dark:bg-slate-800 border border-amber-400">
+                <p class="font-bold text-amber-700 dark:text-amber-400">বর্তমান পুষ্টি ঘাটতি সারসংক্ষেপ</p>
+                <p class="mt-0.5">নাইট্রোজেন (-১৮%) ও জৈব কার্বন (-১২%) পূরণ করা জরুরি।</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PILLAR 4: AI AGRONOMIC RECOMMENDATIONS & PRECISION FERTILIZER CALCULATOR -->
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-emerald-500/40 space-y-5">
+          <div class="flex flex-wrap justify-between items-center gap-3">
+            <div>
+              <h2 class="font-bold text-lg text-emerald-700 dark:text-emerald-400">৪. প্রিসিশন সার ক্যালকুলেটর ও এআই কৃষি পরামর্শ</h2>
+              <p class="text-xs text-slate-500">জমির আয়তন (বিঘা বা শতাংশ) এবং ফসল নির্বাচন করে সঠিক সারের ডোজ ও খরচ বের করুন</p>
+            </div>
+            <span id="fert-total-cost" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">মোট আনুমানিক সার খরচ: ৳ ২,৪৫০</span>
+          </div>
+
+          <!-- Calculator Controls -->
+          <div class="grid sm:grid-cols-4 gap-3 text-xs bg-slate-50 dark:bg-slate-800/70 p-3.5 rounded-xl">
+            <div>
+              <label class="font-bold">জমির আয়তন</label>
+              <input id="calc-area" type="number" step="0.5" value="2.5" oninput="calculatePrecisionFertilizer()" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold" />
+            </div>
+            <div>
+              <label class="font-bold">একক (Unit)</label>
+              <select id="calc-unit" onchange="calculatePrecisionFertilizer()" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold">
+                <option value="bigha">বিঘা (৩৩ শতাংশ)</option>
+                <option value="decimal">শতাংশ (Decimal)</option>
+              </select>
+            </div>
+            <div>
+              <label class="font-bold">লক্ষ্যমাত্রা ফসল (Target Crop)</label>
+              <select id="calc-crop" onchange="calculatePrecisionFertilizer()" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold">
+                <option value="rice">ব্রি ধান-২৮ / ২৯ (বোরো)</option>
+                <option value="potato">ডায়মন্ড আলু (রবি)</option>
+                <option value="maize">হাইব্রিড ভুট্টা</option>
+                <option value="tomato">বারি টমেটো</option>
+              </select>
+            </div>
+            <div class="flex items-end">
+              <button onclick="calculatePrecisionFertilizer()" class="w-full py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg transition">
+                হিসাব আপডেট করুন
+              </button>
+            </div>
+          </div>
+
+          <!-- Calculated Fertilizer Doses -->
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <p class="text-slate-500">ইউরিয়া (Urea)</p>
+              <p id="fert-urea-qty" class="text-xl font-bold mt-1">৪২ কেজি</p>
+              <p id="fert-urea-cost" class="text-slate-400 mt-0.5">৳ ১,০৫০ (২ কিস্তিতে)</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <p class="text-slate-500">টিএসপি (TSP)</p>
+              <p id="fert-tsp-qty" class="text-xl font-bold mt-1">২৫ কেজি</p>
+              <p id="fert-tsp-cost" class="text-slate-400 mt-0.5">৳ ৬৭৫ (শেষ চাষে)</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <p class="text-slate-500">এমওপি (MoP)</p>
+              <p id="fert-mop-qty" class="text-xl font-bold mt-1">১৮ কেজি</p>
+              <p id="fert-mop-cost" class="text-slate-400 mt-0.5">৳ ৩৬০ (শেষ চাষে)</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <p class="text-slate-500">জিপসাম (Gypsum)</p>
+              <p id="fert-gyp-qty" class="text-xl font-bold mt-1">১৫ কেজি</p>
+              <p id="fert-gyp-cost" class="text-slate-400 mt-0.5">৳ ২২৫ (সালফার পূরণ)</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <p class="text-slate-500">জৈব / কম্পোস্ট সার</p>
+              <p id="fert-org-qty" class="text-xl font-bold mt-1">২৫০ কেজি</p>
+              <p class="text-slate-400 mt-0.5">মাটির উর্বরতা বৃদ্ধিতে</p>
+            </div>
+          </div>
+
+          <!-- pH/Salinity Correction Guide + Smart Crop & Crop Rotation Planner -->
+          <div class="grid md:grid-cols-3 gap-4 text-xs">
+            <div class="p-4 rounded-xl bg-amber-50/70 dark:bg-slate-800 border border-amber-300/60 space-y-1">
+              <p class="font-bold text-amber-800 dark:text-amber-300">⚖️ Soil pH ও লবণাক্ততা সংশোধন গাইড</p>
+              <p id="soil-correction-guide" class="text-slate-600 dark:text-slate-300">বর্তমান pH ৬.৪ ফসলের জন্য আদর্শ, তাই চুন (Lime) প্রয়োজন নেই। লবণাক্ততা বাড়লে প্রতি বিঘায় ২০ কেজি জিপসাম ও পর্যাপ্ত জৈব সার দিন।</p>
+            </div>
+            <div class="p-4 rounded-xl bg-emerald-50/70 dark:bg-slate-800 border border-emerald-300/60 space-y-1">
+              <p class="font-bold text-emerald-800 dark:text-emerald-300">🌾 Smart Crop Recommendation</p>
+              <p class="text-slate-600 dark:text-slate-300">মাটি ও রবি মৌসুম অনুযায়ী শীর্ষ ৩টি লাভজনক ফসল: <strong>১. ব্রি ধান-২৮ (৯৬%)</strong>, <strong>২. ডায়মন্ড আলু (৯১%)</strong>, <strong>৩. ভুট্টা (৮৮%)</strong>।</p>
+            </div>
+            <div class="p-4 rounded-xl bg-sky-50/70 dark:bg-slate-800 border border-sky-300/60 space-y-1">
+              <p class="font-bold text-sky-800 dark:text-sky-300">🔄 Crop Rotation Planner (শস্য পর্যায়)</p>
+              <p class="text-slate-600 dark:text-slate-300">ধান কাটার পর মাটিতে প্রাকৃতিক নাইট্রোজেন ফিরিয়ে আনতে খরিপ-১ মৌসুমে <strong>মুগ ডাল বা ধইঞ্চা</strong> চাষ করুন—পরবর্তী ফসলে ২০% ইউরিয়া সাশ্রয় হবে।</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- =========================================================
+           3. OTHER MODULES (KEPT CLEAN & ISOLATED)
+      ========================================================== -->
+      <div id="sec-irrigation" class="module-sec hidden space-y-4">
+        <h1 class="text-2xl font-bold text-sky-600">💧 Smart Irrigation & Water Management</h1>
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm space-y-2">
+          <p><strong>বর্তমান মাটির আর্দ্রতা:</strong> ৪২% • <strong>পরামর্শ:</strong> আগামীকাল বৃষ্টির পূর্বাভাস থাকায় আজ সেচ স্থগিত রাখা হয়েছে।</p>
+        </div>
+      </div>
+
+      <div id="sec-cropshield" class="module-sec hidden space-y-4">
+        <h1 class="text-2xl font-bold text-rose-600">🛡️ CropShield AI — Disease & Pest Scanner</h1>
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm space-y-2">
+          <p>আক্রান্ত পাতার ছবি আপলোড করে রোগ ও পোকা শনাক্ত করুন।</p>
+          <input type="file" class="text-xs" />
+        </div>
+      </div>
+
+      <div id="sec-weather" class="module-sec hidden space-y-4">
+        <h1 class="text-2xl font-bold text-indigo-600">⛈️ Weather & Agro-Disaster Risk Intelligence</h1>
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm">
+          <p>বগুড়া সদর: তাপমাত্রা ২৯°C • আর্দ্রতা ৮২% • আগামীকাল ১৮ মি.মি. বৃষ্টির সম্ভাবনা।</p>
+        </div>
+      </div>
+
+      <div id="sec-grainguard" class="module-sec hidden space-y-4">
+        <h1 class="text-2xl font-bold text-emerald-600">📦 GrainGuard Storage & QR Quality Passport</h1>
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm">
+          <p>শস্যের আর্দ্রতা: ১২.১% • গুদামের তাপমাত্রা: ২৪°C • Batch #AV-BRRI28-902</p>
+        </div>
+      </div>
+
+      <div id="sec-farmpulse" class="module-sec hidden space-y-4">
+        <h1 class="text-2xl font-bold text-teal-600">📈 FarmPulse Market Intelligence & Net Profit</h1>
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm">
+          <p>সেরা বাজার: বগুড়া মহাস্থান হাট (৳ ১,৩৮০ / মণ) • সম্ভাব্য নিট লাভ: ৳ ৬৮,৫০০</p>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- DIGITAL SOIL HEALTH CARD MODAL (PDF/QR EXPORT) -->
+  <div id="soilCardModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-6 border-2 border-emerald-600 shadow-2xl space-y-4">
+      <div class="flex justify-between items-center border-b border-slate-200 dark:border-slate-800 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🪪</span>
+          <div>
+            <h3 class="font-bold text-base text-emerald-700 dark:text-emerald-400">Digital Soil Health Card (SRDI & AI Verified)</h3>
+            <p class="text-[11px] text-slate-500">Card ID: SHC-BD-2026-8841 • বগুড়া সদর</p>
+          </div>
+        </div>
+        <button onclick="document.getElementById('soilCardModal').classList.add('hidden')" class="text-xl text-slate-400">&times;</button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3 text-xs bg-slate-50 dark:bg-slate-800 p-3.5 rounded-xl">
+        <div><span class="text-slate-500">মাটির ধরন:</span><br><strong id="card-texture">দোআঁশ মাটি</strong></div>
+        <div><span class="text-slate-500">মাটির pH:</span><br><strong id="card-ph">6.4 (উর্বর)</strong></div>
+        <div><span class="text-slate-500">জৈব পদার্থ:</span><br><strong id="card-om">1.85%</strong></div>
+        <div><span class="text-slate-500">ইউরিয়া সুপারিশ:</span><br><strong id="card-urea">৪২ কেজি</strong></div>
+        <div><span class="text-slate-500">টিএসপি (TSP):</span><br><strong id="card-tsp">২৫ কেজি</strong></div>
+        <div><span class="text-slate-500">এমওপি (MoP):</span><br><strong id="card-mop">১৮ কেজি</strong></div>
+      </div>
+
+      <div class="flex items-center justify-between gap-3 pt-1">
+        <div class="flex items-center gap-2 text-xs">
+          <div class="w-14 h-14 rounded-lg bg-white p-1.5 border border-slate-300 flex items-center justify-center text-2xl">🏁</div>
+          <p class="text-slate-500">কৃষি কর্মকর্তা বা সার ডিলারকে দেখাতে QR স্ক্যান বা প্রিন্ট করুন</p>
+        </div>
+        <button onclick="window.print()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shrink-0">
+          🖨️ Print / Save PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Show ONLY Selected Module
+    function showSection(secId) {
+      document.querySelectorAll('.module-sec').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById('sec-' + secId);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.className = 'nav-btn w-full text-left px-3 py-2 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2.5';
+      });
+      const activeBtn = document.getElementById('nav-' + secId);
+      if (activeBtn) {
+        activeBtn.className = 'nav-btn w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 text-white flex items-center gap-2.5';
+      }
+      history.replaceState(null, '', '#' + secId);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash && document.getElementById('sec-' + hash)) showSection(hash);
+      else showSection('dashboard');
+    });
+
+    // 2. Computer Vision Soil Image Simulator
+    function simulateVisionSoil(type) {
+      if (type === 'saline') {
+        document.getElementById('vis-texture').textContent = 'পলি-এঁটেল মাটি (Silty Clay)';
+        document.getElementById('vis-moisture').textContent = 'শুষ্ক ও ফাটলযুক্ত (১৮%)';
+        document.getElementById('vis-om').textContent = '০.৯৫% (কম জৈব পদার্থ)';
+        document.getElementById('vis-salinity').textContent = '⚠️ উচ্চ লবণাক্ততা (EC 6.8 dS/m)';
+        document.getElementById('vis-salinity').className = 'font-bold text-sm text-rose-600 mt-0.5';
+        document.getElementById('soil-correction-guide').textContent = '⚠️ লবণাক্ততা সতর্কতা: মাটির উপরিভাগে সাদা লবণের স্তর শনাক্ত হয়েছে। বিঘা প্রতি ২৫ কেজি জিপসাম দিন এবং লবণ-সহিষ্ণু ব্রি ধান-৬৭ চাষ করুন।';
+      } else if (type === 'sandy') {
+        document.getElementById('vis-texture').textContent = 'বেলে মাটি (Sandy • ৯১%)';
+        document.getElementById('vis-moisture').textContent = 'শুষ্ক (Dry • ২২%)';
+        document.getElementById('vis-om').textContent = '১.১০% (হালকা বাদামী)';
+        document.getElementById('vis-salinity').textContent = 'নিরাপদ (EC 0.8 dS/m)';
+        document.getElementById('vis-salinity').className = 'font-bold text-sm text-emerald-600 mt-0.5';
+        document.getElementById('soil-correction-guide').textContent = 'বেলে মাটিতে পানি ও সার দ্রুত নিচে চলে যায়। ইউরিয়া ৩ কিস্তিতে ভাগ করে দিন এবং বিঘায় ৩০০ কেজি জৈব সার মিশিয়ে নিন।';
+      } else {
+        document.getElementById('vis-texture').textContent = 'দোআঁশ মাটি (Loamy • ৯৪%)';
+        document.getElementById('vis-moisture').textContent = 'মাঝারি আর্দ্র (Moist • ৪২%)';
+        document.getElementById('vis-om').textContent = '১.৮৫% (10YR 3/2 গাঢ় বাদামী)';
+        document.getElementById('vis-salinity').textContent = 'নিরাপদ (EC 1.2 dS/m)';
+        document.getElementById('vis-salinity').className = 'font-bold text-sm text-emerald-600 mt-0.5';
+        document.getElementById('soil-correction-guide').textContent = 'বর্তমান pH ৬.৪ ফসলের জন্য আদর্শ, তাই চুন (Lime) প্রয়োজন নেই। লবণাক্ততা বাড়লে প্রতি বিঘায় ২০ কেজি জিপসাম দিন।';
+      }
+    }
+
+    // 3. Satellite & SRDI GIS Profile Updater
+    function updateGISSoilProfile() {
+      const loc = document.getElementById('gisLocationSelect').value;
+      if (loc === 'satkhira') {
+        document.getElementById('gis-ndvi-score').textContent = 'NDVI: 0.61 • NDWI: 0.54';
+        document.getElementById('gis-srdi-ph').textContent = '৭.৪ - ৭.৯ (ক্ষারীয়)';
+        document.getElementById('gis-srdi-soc').textContent = '০.৮৮% (কম)';
+        document.getElementById('gis-erosion').textContent = 'জোয়ার ও লবণ ঝুঁকি';
+      } else if (loc === 'barind') {
+        document.getElementById('gis-ndvi-score').textContent = 'NDVI: 0.68 • NDWI: 0.24';
+        document.getElementById('gis-srdi-ph').textContent = '৫.৪ - ৫.৮ (অম্লীয়)';
+        document.getElementById('gis-srdi-soc').textContent = '০.৯২% (কম)';
+        document.getElementById('gis-erosion').textContent = 'খরা ও ঢাল ক্ষয় ঝুঁকি';
+      } else {
+        document.getElementById('gis-ndvi-score').textContent = 'NDVI: 0.78 • NDWI: 0.41';
+        document.getElementById('gis-srdi-ph').textContent = '৬.৩ - ৬.৬';
+        document.getElementById('gis-srdi-soc').textContent = '১.১৪% (মাঝারি)';
+        document.getElementById('gis-erosion').textContent = 'সমতল (ক্ষয় কম)';
+      }
+    }
+
+    // 4. Pillar 3 Sub-Tabs (OCR / Quiz / History)
+    function switchSoilInputTab(tab) {
+      ['ocr', 'quiz', 'history'].forEach(t => {
+        document.getElementById('sub-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('stab-' + t).className = t === tab
+          ? 'px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold'
+          : 'px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 font-semibold';
+      });
+    }
+
+    function simulateLabOCR() {
+      document.getElementById('soil-ph').value = '5.7';
+      document.getElementById('soil-n').value = '38';
+      document.getElementById('soil-p').value = '19';
+      document.getElementById('soil-k').value = '95';
+      document.getElementById('soil-om').value = '1.5';
+      document.getElementById('ocr-status').classList.remove('hidden');
+      calculatePrecisionFertilizer();
+    }
+
+    function evaluateSoilQuiz() {
+      const feel = document.getElementById('quiz-feel').value;
+      const color = document.getElementById('quiz-color').value;
+      const res = document.getElementById('quiz-result');
+      res.classList.remove('hidden');
+      if (color === 'white') {
+        res.textContent = 'ফলাফল: উপকূলীয় লবণাক্ত মাটি শনাক্ত হয়েছে। নিচে জিপসাম ও জৈব সারের মাত্রা আপডেট করা হলো।';
+        simulateVisionSoil('saline');
+      } else if (feel === 'sandy') {
+        res.textContent = 'ফলাফল: বেলে দোআঁশ মাটি—পানি ধারণক্ষমতা বাড়াতে জৈব সার ও ৩ কিস্তিতে ইউরিয়া দিন।';
+        simulateVisionSoil('sandy');
+      } else {
+        res.textContent = 'ফলাফল: উর্বর দোআঁশ মাটি—ধান, আলু ও সবজি চাষের জন্য অত্যন্ত উপযোগী।';
+        simulateVisionSoil('loamy');
+      }
+    }
+
+    // 5. Precision Fertilizer Calculator (Bigha & Decimal)
+    function calculatePrecisionFertilizer() {
+      const area = parseFloat(document.getElementById('calc-area').value) || 1;
+      const unit = document.getElementById('calc-unit').value;
+      const crop = document.getElementById('calc-crop').value;
+      const ph = parseFloat(document.getElementById('soil-ph').value) || 6.4;
+
+      // Convert area to Bigha (1 Bigha = 33 Decimal)
+      const bigha = unit === 'decimal' ? (area / 33) : area;
+
+      const rates = {
+        rice: { u: 17, t: 10, m: 7, g: 6, o: 100 },
+        potato: { u: 24, t: 18, m: 20, g: 10, o: 150 },
+        maize: { u: 28, t: 16, m: 12, g: 8, o: 120 },
+        tomato: { u: 20, t: 15, m: 15, g: 8, o: 160 }
+      };
+      const r = rates[crop] || rates.rice;
+
+      const urea = Math.max(1, Math.round(r.u * bigha));
+      const tsp = Math.max(1, Math.round(r.t * bigha));
+      const mop = Math.max(1, Math.round(r.m * bigha));
+      const gyp = Math.max(1, Math.round(r.g * bigha));
+      const org = Math.max(5, Math.round(r.o * bigha));
+
+      const totalCost = (urea * 25) + (tsp * 27) + (mop * 20) + (gyp * 15);
+
+      document.getElementById('fert-urea-qty').textContent = urea + ' কেজি';
+      document.getElementById('fert-urea-cost').textContent = `৳ ${(urea * 25).toLocaleString()} (২ কিস্তিতে)`;
+      document.getElementById('fert-tsp-qty').textContent = tsp + ' কেজি';
+      document.getElementById('fert-tsp-cost').textContent = `৳ ${(tsp * 27).toLocaleString()} (শেষ চাষে)`;
+      document.getElementById('fert-mop-qty').textContent = mop + ' কেজি';
+      document.getElementById('fert-mop-cost').textContent = `৳ ${(mop * 20).toLocaleString()} (শেষ চাষে)`;
+      document.getElementById('fert-gyp-qty').textContent = gyp + ' কেজি';
+      document.getElementById('fert-gyp-cost').textContent = `৳ ${(gyp * 15).toLocaleString()} (সালফার পূরণ)`;
+      document.getElementById('fert-org-qty').textContent = org + ' কেজি';
+      document.getElementById('fert-total-cost').textContent = 'মোট আনুমানিক সার খরচ: ৳ ' + totalCost.toLocaleString();
+
+      if (ph < 5.8) {
+        const limeKg = Math.round(130 * bigha);
+        document.getElementById('soil-correction-guide').textContent = `⚠️ অম্লীয় মাটি (pH ${ph}): ফসল রোপণের ১৫ দিন আগে জমিতে মোট ${limeKg} কেজি ডলোমাইট চুন (Lime) প্রয়োগ করুন।`;
+      }
+    }
+
+    // 6. Voice Assistant, Offline Save & Digital Soil Health Card
+    function speakBanglaSoilGuide() {
+      const urea = document.getElementById('fert-urea-qty').textContent;
+      const tsp = document.getElementById('fert-tsp-qty').textContent;
+      const mop = document.getElementById('fert-mop-qty').textContent;
+      const msg = `আপনার জমির মাটি দোআঁশ এবং পিএইচ ৬.৪। এই জমিতে মোট ${urea} ইউরিয়া, ${tsp} টিএসপি এবং ${mop} এমওপি সার প্রয়োগ করুন। আগামীকাল বৃষ্টির সম্ভাবনা থাকায় আজ সার দেবেন না।`;
+      if ('speechSynthesis' in window) {
+        const utter = new SpeechSynthesisUtterance(msg);
+        utter.lang = 'bn-BD';
+        window.speechSynthesis.speak(utter);
+      }
+      alert('🎙️ বাংলা AgroVoice নির্দেশনা:\n' + msg);
+    }
+
+    function saveSoilOffline() {
+      const payload = {
+        ph: document.getElementById('soil-ph').value,
+        urea: document.getElementById('fert-urea-qty').textContent,
+        tsp: document.getElementById('fert-tsp-qty').textContent,
+        mop: document.getElementById('fert-mop-qty').textContent,
+        savedAt: new Date().toLocaleString()
+      };
+      localStorage.setItem('agrovision_offline_soil_card', JSON.stringify(payload));
+      const badge = document.getElementById('offlineBadge');
+      badge.textContent = '✓ Offline Saved (' + payload.savedAt + ')';
+    }
+
+    function openSoilHealthCardModal() {
+      document.getElementById('card-texture').textContent = document.getElementById('vis-texture').textContent.split('(')[0];
+      document.getElementById('card-ph').textContent = document.getElementById('soil-ph').value;
+      document.getElementById('card-om').textContent = document.getElementById('soil-om').value + '%';
+      document.getElementById('card-urea').textContent = document.getElementById('fert-urea-qty').textContent;
+      document.getElementById('card-tsp').textContent = document.getElementById('fert-tsp-qty').textContent;
+      document.getElementById('card-mop').textContent = document.getElementById('fert-mop-qty').textContent;
+      document.getElementById('soilCardModal').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>

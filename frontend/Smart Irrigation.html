@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="bn" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Irrigation Intelligence — AgroVision AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Hind Siliguri', 'sans-serif'],
+            bangla: ['Hind Siliguri', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-bangla transition-colors duration-200">
+
+  <!-- TOPBAR -->
+  <header class="sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <a href="index.html" class="flex items-center gap-2 font-bold text-lg text-emerald-700 dark:text-emerald-400">
+        <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-base">🌱</span>
+        AgroVision AI
+      </a>
+      <span class="hidden sm:inline-block text-slate-300 dark:text-slate-700">|</span>
+      <span class="px-3 py-1 rounded-lg bg-sky-100/80 dark:bg-sky-900/30 text-sky-800 dark:text-sky-300 text-xs font-bold">
+        💧 Smart Irrigation & Water Intelligence
+      </span>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button onclick="document.documentElement.classList.toggle('dark')" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs" title="Toggle Theme">🌓</button>
+      <a href="farmer.html" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Farmer Hub</a>
+      <a href="index.html" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-semibold hover:bg-sky-700">হোম</a>
+    </div>
+  </header>
+
+  <div class="max-w-[1440px] mx-auto grid lg:grid-cols-12 min-h-[calc(100vh-57px)]">
+    
+    <!-- LEFT NAVIGATION SIDEBAR (ONLY YOUR SPECIFIED ITEMS) -->
+    <aside class="lg:col-span-3 xl:col-span-2 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-2.5 space-y-1 overflow-y-auto">
+      <p class="px-3 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Smart Irrigation</p>
+
+      <button onclick="openIrrTab('req')" id="nav-req" class="irr-nav w-full text-left px-3 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white flex items-center gap-2 transition">
+        <span></span> AI-Based Irrigation Requirement Analysis
+      </button>
+
+      <button onclick="openIrrTab('schedule')" id="nav-schedule" class="irr-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> AI Irrigation Scheduling
+      </button>
+
+      <button onclick="openIrrTab('weather')" id="nav-weather" class="irr-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> Weather-Based Irrigation Prediction
+      </button>
+
+      <button onclick="openIrrTab('cropwater')" id="nav-cropwater" class="irr-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> Crop Water Requirement Prediction
+      </button>
+
+      <button onclick="openIrrTab('calculator')" id="nav-calculator" class="irr-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> Smart Water Usage Calculator
+      </button>
+
+      <button onclick="openIrrTab('method')" id="nav-method" class="irr-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> AI Irrigation Method Recommendation
+      </button>
+
+      <button onclick="openIrrTab('waste')" id="nav-waste" class="irr-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> Water Waste Detection & Optimization
+      </button>
+
+      <button onclick="openIrrTab('drought')" id="nav-drought" class="irr-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> Drought & Water Stress Prediction
+      </button>
+
+      <button onclick="openIrrTab('history')" id="nav-history" class="irr-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> Historical Water Usage Analysis
+      </button>
+
+      <button onclick="openIrrTab('cost')" id="nav-cost" class="irr-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> Water Cost & Saving Calculator
+      </button>
+
+      <button onclick="openIrrTab('report')" id="nav-report" class="irr-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span>📄</span> AI-Generated Irrigation Report
+      </button>
+
+      <button onclick="openIrrTab('assistant')" id="nav-assistant" class="irr-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span>🎙️</span> AI Irrigation Assistant
+      </button>
+    </aside>
+
+    <!-- MAIN CONTENT WORKSPACE -->
+    <main class="lg:col-span-9 xl:col-span-10 p-5 md:p-7">
+
+      <!-- =========================================================
+           1. AI-BASED IRRIGATION REQUIREMENT ANALYSIS
+      ========================================================== -->
+      <section id="sec-req" class="irr-sec space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-sky-600 dark:text-sky-400"> AI-Based Irrigation Requirement Analysis</h1>
+            <p class="text-xs text-slate-500">Soil Moisture Estimation • Crop Water Analysis • Daily & Weekly Water • Growth Stage & Land Area Calculation</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300 text-xs font-bold">
+            জমি: বগুড়া সদর • ২.৫ বিঘা
+          </span>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3 text-xs">
+            <h2 class="font-bold text-base">জমির তথ্য ইনপুট দিন</h2>
+            <div>
+              <label class="font-semibold">ফসল নির্বাচন (Crop)</label>
+              <select id="req-crop" onchange="calcReqAnalysis()" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold">
+                <option value="rice">ব্রি ধান-২৮ (Rice)</option>
+                <option value="wheat">গম (Wheat)</option>
+                <option value="maize">ভুট্টা (Maize)</option>
+                <option value="potato">ডায়মন্ড আলু (Potato)</option>
+                <option value="tomato">টমেটো (Tomato)</option>
+              </select>
+            </div>
+            <div>
+              <label class="font-semibold">বৃদ্ধির পর্যায় (Crop Growth Stage)</label>
+              <select id="req-stage" onchange="calcReqAnalysis()" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold">
+                <option value="1.0">কুশি গজানোর পর্যায় (Tillering / Vegetative)</option>
+                <option value="1.3">ফুল ও শীষ আসার পর্যায় (Flowering — Critical)</option>
+                <option value="0.7">দানা পরিপক্ক পর্যায় (Ripening)</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="font-semibold">জমির পরিমাণ (বিঘা)</label>
+                <input id="req-area" type="number" step="0.5" value="2.5" oninput="calcReqAnalysis()" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold" />
+              </div>
+              <div>
+                <label class="font-semibold">বর্তমান মাটির আর্দ্রতা (%)</label>
+                <input id="req-moist" type="number" value="36" oninput="calcReqAnalysis()" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold" />
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 grid sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <p class="text-slate-500">Soil Moisture Requirement Estimation</p>
+              <p id="out-moist-req" class="text-lg font-bold text-amber-600 mt-1">প্রয়োজনীয় আর্দ্রতা: ৪৮% (ঘাটতি ১২%)</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <p class="text-slate-500">Crop Water Requirement Analysis</p>
+              <p id="out-crop-et" class="text-lg font-bold text-sky-600 mt-1">৫.২ মি.মি. / দিন (আদর্শ চাহিদা)</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <p class="text-slate-500">Daily Water Requirement</p>
+              <p id="out-daily-water" class="text-xl font-extrabold text-emerald-600 mt-1">১৭,৩৫০ লিটার / দিন</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <p class="text-slate-500">Weekly Water Requirement</p>
+              <p id="out-weekly-water" class="text-xl font-extrabold text-indigo-600 mt-1">১,২১,৪৫০ লিটার / সপ্তাহ</p>
+            </div>
+            <div class="sm:col-span-2 p-4 rounded-2xl bg-sky-50 dark:bg-slate-800 border border-sky-400">
+              <p class="font-bold text-sm text-sky-800 dark:text-sky-300">Irrigation Requirement Prediction (AI সিদ্ধান্ত)</p>
+              <p id="out-req-pred" class="mt-1 text-slate-600 dark:text-slate-300">২.৫ বিঘা জমিতে মাটির আর্দ্রতা ৪৮% এ নিতে আগামী ২৪ ঘণ্টার মধ্যে ৩৪,৭০০ লিটার (৩ সে.মি. গভীরতা) সেচ প্রয়োজন।</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           2. AI IRRIGATION SCHEDULING
+      ========================================================== -->
+      <section id="sec-schedule" class="irr-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-sky-600 dark:text-sky-400">AI Irrigation Scheduling & Calendar</h1>
+            <p class="text-xs text-slate-500">Daily & Weekly Schedule • Crop, Soil & Weather-Based Scheduling • Best Irrigation Time & Next Date Prediction</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold">
+            Next Irrigation Date: আগামীকাল সকাল ৬:১৫ মিনিট
+          </span>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Irrigation Time Recommendation</p>
+            <p class="text-base font-bold text-emerald-600 mt-1">ভোর ৫:৩০ – সকাল ৮:৩০ অথবা বিকেল ৪:৩০ – ৬:০০</p>
+            <p class="text-slate-400 mt-1">দুপুরে রোদে বাষ্পীভবন বেশি হওয়ায় ২০% পানি অপচয় হয়।</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Soil & Crop Stage Rule</p>
+            <p class="text-base font-bold text-sky-600 mt-1">দোআঁশ মাটি • AWD (পর্যায়ক্রমে ভিজানো ও শুকানো)</p>
+            <p class="text-slate-400 mt-1">মাটির পানি ৫ সে.মি. নিচে নামলে পুনরায় সেচ দিন।</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Weather-Based Adjustment</p>
+            <p class="text-base font-bold text-amber-600 mt-1">রবিবার বৃষ্টির পূর্বাভাস — সেচ ৫০% কমানো হয়েছে</p>
+            <p class="text-slate-400 mt-1">প্রাকৃতিক বৃষ্টির ১২ মি.মি. পানি সমন্বয় করা হয়েছে।</p>
+          </div>
+        </div>
+
+        <!-- 7-Day Irrigation Calendar -->
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+          <h2 class="font-bold text-base">📅 সাপ্তাহিক সেচ ক্যালেন্ডার (Weekly Irrigation Calendar)</h2>
+          <div class="grid grid-cols-2 sm:grid-cols-7 gap-2.5 text-center text-xs">
+            <div class="p-3 rounded-xl bg-sky-50 dark:bg-slate-800 border-2 border-sky-500">
+              <p class="font-bold">শনি (আজ)</p>
+              <p class="text-sky-600 font-bold my-1">💧 সেচ দিন</p>
+              <p>৩ সে.মি. (সকাল ৬টা)</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800">
+              <p class="font-bold">রবিবার</p>
+              <p class="text-emerald-600 font-bold my-1">🌧️ বৃষ্টি (বন্ধ)</p>
+              <p>১২ মি.মি. বৃষ্টি</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800">
+              <p class="font-bold">সোমবার</p>
+              <p class="text-slate-500 font-bold my-1">⏸️ বিরতি</p>
+              <p>আর্দ্রতা ৪৬%</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800">
+              <p class="font-bold">মঙ্গলবার</p>
+              <p class="text-slate-500 font-bold my-1">⏸️ বিরতি</p>
+              <p>আর্দ্রতা ৪১%</p>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50 dark:bg-slate-800 border border-amber-400">
+              <p class="font-bold">বুধবার</p>
+              <p class="text-amber-600 font-bold my-1">💧 হালকা সেচ</p>
+              <p>২.৫ সে.মি. (বিকেল ৫টা)</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800">
+              <p class="font-bold">বৃহস্পতি</p>
+              <p class="text-slate-500 font-bold my-1">⏸️ বিরতি</p>
+              <p>আর্দ্রতা ৪৫%</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800">
+              <p class="font-bold">শুক্রবার</p>
+              <p class="text-slate-500 font-bold my-1">⏸️ বিরতি</p>
+              <p>আর্দ্রতা ৪০%</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           3. WEATHER-BASED IRRIGATION PREDICTION
+      ========================================================== -->
+      <section id="sec-weather" class="irr-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h1 class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">Weather-Based Irrigation Prediction</h1>
+          <p class="text-xs text-slate-500">7-Day Forecast • Rainfall, Temperature & Humidity • Evapotranspiration (ET) Estimation • Drought & Extreme Heat Warning</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Evapotranspiration (ET₀)</p>
+            <p class="text-2xl font-bold text-sky-600 mt-1">৪.৬ মি.মি./দিন</p>
+            <p class="text-slate-400 mt-1">মাটি থেকে দৈনিক পানি বাষ্পীভবন</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Rainfall Prediction (7 Days)</p>
+            <p class="text-2xl font-bold text-emerald-600 mt-1">১৮ মি.মি.</p>
+            <p class="text-emerald-600 mt-1">রবিবার ও বৃহস্পতিবার বৃষ্টি</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Temperature & Humidity</p>
+            <p class="text-2xl font-bold mt-1">৩১°C • ৭৪%</p>
+            <p class="text-slate-400 mt-1">স্বাভাবিক বাষ্পীভবন হার</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Drought & Extreme Heat Alert</p>
+            <p class="text-lg font-bold text-emerald-600 mt-1">নিরাপদ (কোনো তাপপ্রবাহ নেই)</p>
+            <p class="text-slate-400 mt-1">সর্বোচ্চ তাপমাত্রা ৩৩°C এর নিচে</p>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-sky-50/80 dark:bg-slate-900 border border-sky-400/50 text-xs space-y-2">
+          <h3 class="font-bold text-sm text-sky-800 dark:text-sky-300">Rainfall-Based Irrigation Adjustment (বৃষ্টি-ভিত্তিক সেচ সমন্বয়)</h3>
+          <p>আগামীকাল ১৮ মি.মি. বৃষ্টির পূর্বাভাস থাকায় AI স্বয়ংক্রিয়ভাবে আপনার পরবর্তী সেচের পরিমাণ <strong>৪০% কমিয়ে দিয়েছে</strong>, যার ফলে প্রায় ১,৪০০ লিটার/শতাংশ ভূগর্ভস্থ পানি সাশ্রয় হবে।</p>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           4. CROP WATER REQUIREMENT PREDICTION
+      ========================================================== -->
+      <section id="sec-cropwater" class="irr-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h1 class="text-2xl font-bold text-emerald-700 dark:text-emerald-400">Crop Water Requirement Prediction</h1>
+          <p class="text-xs text-slate-500">ধান, গম, ভুট্টা, আলু, টমেটো ও শাকসবজির ফসল-ভিত্তিক এবং বৃদ্ধির পর্যায় অনুযায়ী পানির চাহিদা</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border-2 border-emerald-500/40 space-y-1.5">
+            <div class="flex justify-between items-center"><span class="text-base font-bold">🌾 ধান (Rice)</span><span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-600 font-bold">উচ্চ চাহিদা</span></div>
+            <p>মোট মৌসুমি চাহিদা: <strong>১,১০০ – ১,২৫০ মি.মি.</strong></p>
+            <p class="text-slate-500">সবচেয়ে সংবেদনশীল পর্যায়: ফুল ও শীষ আসার সময় (Flowering Stage)।</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <div class="flex justify-between items-center"><span class="text-base font-bold">🌾 গম (Wheat)</span><span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-600 font-bold">মাঝারি চাহিদা</span></div>
+            <p>মোট মৌসুমি চাহিদা: <strong>৪৫০ – ৬০০ মি.মি.</strong></p>
+            <p class="text-slate-500">৩টি প্রধান সেচ: মুকুট শিকড় (CRI - ২১ দিন), শীষ বের হওয়া ও দানা গঠনে।</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <div class="flex justify-between items-center"><span class="text-base font-bold">🌽 ভুট্টা (Maize)</span><span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-600 font-bold">মাঝারি চাহিদা</span></div>
+            <p>মোট মৌসুমি চাহিদা: <strong>৫০০ – ৭৫০ মি.মি.</strong></p>
+            <p class="text-slate-500">মোচা ও দানা বাঁধার সময় মাটিতে রসের ঘাটতি হলে ফলন ৩০% কমে যায়।</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <div class="flex justify-between items-center"><span class="text-base font-bold">🥔 আলু (Potato)</span><span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-600 font-bold">নিয়মিত হালকা সেচ</span></div>
+            <p>মোট মৌসুমি চাহিদা: <strong>৫০০ – ৬৫০ মি.মি.</strong></p>
+            <p class="text-slate-500">টিউবার বা আলু বড় হওয়ার সময় প্রতি ৮–১০ দিন পরপর হালকা সেচ দিন।</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <div class="flex justify-between items-center"><span class="text-base font-bold">🍅 টমেটো (Tomato)</span><span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-600 font-bold">ড্রিপ উপযোগী</span></div>
+            <p>মোট মৌসুমি চাহিদা: <strong>৪০০ – ৬০০ মি.মি.</strong></p>
+            <p class="text-slate-500">ফল ধরার সময় হঠাৎ বেশি পানি দিলে টমেটো ফেটে যেতে পারে।</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <div class="flex justify-between items-center"><span class="text-base font-bold">🥬 শাকসবজি (Vegetables)</span><span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-600 font-bold">স্বল্প বিরতি</span></div>
+            <p>মোট মৌসুমি চাহিদা: <strong>৩০০ – ৫০০ মি.মি.</strong></p>
+            <p class="text-slate-500">অগভীর শিকড় হওয়ায় প্রতি ৪–৫ দিন পরপর অল্প পরিমাণে সেচ প্রয়োজন।</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           5. SMART WATER USAGE CALCULATOR
+      ========================================================== -->
+      <section id="sec-calculator" class="irr-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h1 class="text-2xl font-bold text-sky-600 dark:text-sky-400">Smart Water Usage Calculator</h1>
+          <p class="text-xs text-slate-500">Land Area • Crop & Soil Type • Required Water Volume • Daily Cost & Monthly Consumption Comparison</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3 text-xs">
+            <h2 class="font-bold text-base">পানির পরিমাণ ও খরচ হিসাব করুন</h2>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="font-semibold">জমির পরিমাণ</label>
+                <input id="wcalc-area" type="number" step="0.5" value="2.5" oninput="runWaterUsageCalc()" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold" />
+              </div>
+              <div>
+                <label class="font-semibold">একক</label>
+                <select id="wcalc-unit" onchange="runWaterUsageCalc()" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold">
+                  <option value="bigha">বিঘা (৩৩ শতাংশ)</option>
+                  <option value="decimal">শতাংশ (Decimal)</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="font-semibold">ফসল নির্বাচন (Crop Selection)</label>
+              <select id="wcalc-crop" onchange="runWaterUsageCalc()" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold">
+                <option value="rice">ধান (Rice)</option>
+                <option value="potato">আলু (Potato)</option>
+                <option value="maize">ভুট্টা (Maize)</option>
+                <option value="veg">শাকসবজি (Vegetables)</option>
+              </select>
+            </div>
+            <div>
+              <label class="font-semibold">মাটির ধরন (Soil Type Selection)</label>
+              <select id="wcalc-soil" onchange="runWaterUsageCalc()" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold">
+                <option value="1.0">দোআঁশ মাটি (Loamy Soil)</option>
+                <option value="0.85">এঁটেল মাটি (Clay Soil — পানি ধরে রাখে)</option>
+                <option value="1.25">বেলে মাটি (Sandy Soil — বেশি পানি লাগে)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4 text-xs">
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <p class="text-slate-500">Required Water Volume (প্রতি সেচে)</p>
+              <p id="wcalc-vol" class="text-2xl font-extrabold text-sky-600 mt-1">৩৪,৭০০ লিটার</p>
+              <p id="wcalc-m3" class="text-slate-400 mt-0.5">৩৪.৭ ঘনমিটার (m³)</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <p class="text-slate-500">Daily Water Cost Estimation</p>
+              <p id="wcalc-daily-cost" class="text-2xl font-extrabold text-emerald-600 mt-1">৳ ৯৫ / দিন</p>
+              <p class="text-slate-400 mt-0.5">পাম্প বিদ্যুৎ/ডিজেল খরচসহ</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <p class="text-slate-500">Monthly Water Consumption</p>
+              <p id="wcalc-monthly" class="text-2xl font-extrabold text-indigo-600 mt-1">২,৭৭,৬০০ লিটার</p>
+              <p class="text-slate-400 mt-0.5">মাসে গড়ে ৮টি সেচ চক্র</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-slate-800 border border-emerald-400">
+              <p class="text-slate-500">Water Usage Comparison (প্রচলিত বনাম AI)</p>
+              <p id="wcalc-save-liters" class="text-lg font-extrabold text-emerald-600 mt-1">মাসে ৮২,৪০০ লিটার পানি সাশ্রয়</p>
+              <p class="text-slate-500 mt-0.5">প্রচলিত পদ্ধতির তুলনায় ২৯% কম পানি</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           6. AI IRRIGATION METHOD RECOMMENDATION
+      ========================================================== -->
+      <section id="sec-method" class="irr-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-emerald-700 dark:text-emerald-400">AI Irrigation Method Recommendation</h1>
+            <p class="text-xs text-slate-500">Drip, Sprinkler, Surface ও Furrow পদ্ধতির পানি দক্ষতা ও খরচের তুলনামূলক বিশ্লেষণ</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold">
+            Suitable Method Prediction: AWD / Drip Irrigation
+          </span>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border-2 border-emerald-500 space-y-2">
+            <span class="px-2 py-0.5 rounded bg-emerald-600 text-white font-bold">★ সবজি ও ফলে সেরা</span>
+            <h3 class="text-base font-bold">1. Drip Irrigation</h3>
+            <p class="text-sky-600 font-bold text-sm">পানি দক্ষতা: ৯০–৯৫%</p>
+            <p class="text-slate-500">সরাসরি গাছের গোড়ায় ফোঁটায় ফোঁটায় পানি দেয়। ৫০% পানি ও সার সাশ্রয় করে।</p>
+            <p class="font-semibold pt-1">খরচ: মাঝারি-উচ্চ (দীর্ঘমেয়াদে লাভজনক)</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+            <span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-600 font-bold">গম, ভুট্টা ও আলু</span>
+            <h3 class="text-base font-bold">2. Sprinkler Irrigation</h3>
+            <p class="text-sky-600 font-bold text-sm">পানি দক্ষতা: ৭৫–৮৫%</p>
+            <p class="text-slate-500">বৃষ্টির মতো ফোয়ারা দিয়ে পুরো জমিতে সমানভাবে পানি ছড়িয়ে দেয়।</p>
+            <p class="font-semibold pt-1">খরচ: মাঝারি</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+            <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-600 font-bold">সারিবদ্ধ ফসল</span>
+            <h3 class="text-base font-bold">3. Furrow Irrigation</h3>
+            <p class="text-amber-600 font-bold text-sm">পানি দক্ষতা: ৬০–৭০%</p>
+            <p class="text-slate-500">আলু, ভুট্টা বা আখের সারির মাঝের নালা দিয়ে পানি প্রবাহিত করা হয়।</p>
+            <p class="font-semibold pt-1">খরচ: কম</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+            <span class="px-2 py-0.5 rounded bg-slate-500/15 text-slate-500 font-bold">ধান চাষ (AWD সহ)</span>
+            <h3 class="text-base font-bold">4. Surface / Flood Irrigation</h3>
+            <p class="text-rose-500 font-bold text-sm">পানি দক্ষতা: ৪৫–৫৫%</p>
+            <p class="text-slate-500">প্রচলিত প্লাবন সেচ। AWD পাইপ ব্যবহার করলে এর দক্ষতা ৭২% পর্যন্ত বাড়ানো যায়।</p>
+            <p class="font-semibold pt-1">খরচ: সবচেয়ে কম</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           7. WATER WASTE DETECTION & OPTIMIZATION
+      ========================================================== -->
+      <section id="sec-waste" class="irr-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-amber-600 dark:text-amber-400">Water Waste Detection & Optimization</h1>
+            <p class="text-xs text-slate-500">Over/Under-Irrigation Risk • Excess Water Loss Estimation • Irrigation Efficiency Score</p>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-full bg-emerald-600 text-white text-xs font-bold">
+            Irrigation Efficiency Score: 86 / 100
+          </span>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Over-Irrigation Risk Detection</p>
+            <p class="text-lg font-bold text-emerald-600 mt-1">কম ঝুঁকি (১২%)</p>
+            <p class="text-slate-400 mt-1">অতিরিক্ত পানিতে ইউরিয়া সার ধুয়ে যাওয়ার ঝুঁকি নিয়ন্ত্রণে আছে।</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Under-Irrigation Risk Detection</p>
+            <p class="text-lg font-bold text-amber-600 mt-1">মাঝারি সতর্কতা (পশ্চিম জোনে)</p>
+            <p class="text-slate-400 mt-1">জমির উঁচু অংশে আর্দ্রতা ৩৫% এর নিচে নামতে পারে।</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Excess Water Loss Estimation</p>
+            <p class="text-lg font-bold text-rose-500 mt-1">৪,২০০ লিটার / সপ্তাহ (চুয়ানো ও বাষ্পীভবন)</p>
+            <p class="text-slate-400 mt-1">আইল মেরামত ও সকালে সেচ দিলে এই অপচয় বন্ধ হবে।</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           8. DROUGHT & WATER STRESS PREDICTION
+      ========================================================== -->
+      <section id="sec-drought" class="irr-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h1 class="text-2xl font-bold text-rose-600 dark:text-rose-400">Drought & Water Stress Prediction</h1>
+          <p class="text-xs text-slate-500">Drought Risk • Crop Water Stress Assessment • Moisture Deficiency • Heat Stress & Future Water Demand</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Drought Risk Prediction</p>
+            <p class="text-xl font-bold text-emerald-600 mt-1">কম (১৮%)</p>
+            <p class="text-slate-400 mt-1">আগামী ১৫ দিনে খরার আশঙ্কা নেই</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Crop Water Stress Index (CWSI)</p>
+            <p class="text-xl font-bold text-sky-600 mt-1">0.24 (স্বাভাবিক)</p>
+            <p class="text-slate-400 mt-1">পাতা কুঁকড়ে যাওয়ার লক্ষণ নেই</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Heat Stress Analysis</p>
+            <p class="text-xl font-bold text-amber-600 mt-1">নিম্ন-মাঝারি</p>
+            <p class="text-slate-400 mt-1">দুপুরে বাতাসের আর্দ্রতা ৫৮%</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Future Water Demand (Next 30d)</p>
+            <p class="text-xl font-bold text-indigo-600 mt-1">৩,১২,০০০ লিটার</p>
+            <p class="text-slate-400 mt-1">শীষ আসার পর্যায়ে চাহিদা বাড়বে</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           9. HISTORICAL WATER USAGE ANALYSIS
+      ========================================================== -->
+      <section id="sec-history" class="irr-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h1 class="text-2xl font-bold text-teal-600 dark:text-teal-400">Historical Water Usage Analysis</h1>
+          <p class="text-xs text-slate-500">Daily, Weekly & Monthly Water Usage • Crop-Wise Consumption • Water Saving & Irrigation Cost History</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500">
+                <th class="py-3">সময়কাল (Period)</th>
+                <th class="py-3">মোট পানির ব্যবহার</th>
+                <th class="py-3">সেচ খরচ</th>
+                <th class="py-3">পানি সাশ্রয় (Water Saving)</th>
+                <th class="py-3">Efficiency Score</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr>
+                <td class="py-3 font-bold">চলতি মাস (ডিসেম্বর ২০২৬)</td>
+                <td class="py-3">২,৭৭,৬০০ লিটার</td>
+                <td class="py-3">৳ ২,২৮০</td>
+                <td class="py-3 text-emerald-600 font-bold">▲ ২৮.৪% সাশ্রয়</td>
+                <td class="py-3 font-bold text-sky-600">৮৬ / ১০০</td>
+              </tr>
+              <tr>
+                <td class="py-3 font-bold">গত মাস (নভেম্বর ২০২৬)</td>
+                <td class="py-3">৩,১০,২০০ লিটার</td>
+                <td class="py-3">৳ ২,৬৫০</td>
+                <td class="py-3 text-emerald-600 font-bold">▲ ২২.০% সাশ্রয়</td>
+                <td class="py-3 font-bold text-sky-600">৮১ / ১০০</td>
+              </tr>
+              <tr>
+                <td class="py-3 font-bold">গত বছর (ডিসেম্বর ২০২৫ — প্রচলিত)</td>
+                <td class="py-3">৩,৮৮,০০০ লিটার</td>
+                <td class="py-3">৳ ৩,৪২০</td>
+                <td class="py-3 text-slate-400">০% (বেসলাইন)</td>
+                <td class="py-3 text-slate-500">৬২ / ১০০</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           10. WATER COST & SAVING CALCULATOR (BUSINESS INTELLIGENCE)
+      ========================================================== -->
+      <section id="sec-cost" class="irr-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-emerald-700 dark:text-emerald-400">Water Cost & Saving Calculator (Business Intelligence)</h1>
+            <p class="text-xs text-slate-500">Electricity & Pumping Cost • Monthly Irrigation Budget • Traditional vs Optimized Financial Savings</p>
+          </div>
+          <span id="bi-total-saving" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">
+            মৌসুমে নিট আর্থিক সাশ্রয়: ৳ ৪,৫৬০
+          </span>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3 text-xs">
+            <h2 class="font-bold text-base">পাম্প ও বিদ্যুৎ/ডিজেল খরচ ইনপুট দিন</h2>
+            <div>
+              <label class="font-semibold">পাম্পের ধরন (Pump Type)</label>
+              <select id="bi-pump" onchange="calcFinancialSavings()" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold">
+                <option value="electric">বৈদ্যুতিক সেচ পাম্প (৳ ৮৫ / ঘণ্টা)</option>
+                <option value="diesel">ডিজেল চালিত শ্যালো পাম্প (৳ ১৮০ / ঘণ্টা)</option>
+                <option value="solar">সোলার সেচ পাম্প (৳ ২৫ / ঘণ্টা)</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="font-semibold">প্রতি সেচে পাম্প চলে (ঘণ্টা)</label>
+                <input id="bi-hours" type="number" step="0.5" value="3.5" oninput="calcFinancialSavings()" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold" />
+              </div>
+              <div>
+                <label class="font-semibold">মাসে মোট সেচ সংখ্যা</label>
+                <input id="bi-count" type="number" value="8" oninput="calcFinancialSavings()" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold" />
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4 text-xs">
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <p class="text-slate-500">Traditional Irrigation Cost (প্রচলিত মাসিক খরচ)</p>
+              <p id="bi-trad-cost" class="text-2xl font-bold text-rose-500 mt-1">৳ ৩,৩৩০ / মাস</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <p class="text-slate-500">Optimized AI Irrigation Cost (AI মাসিক বাজেট)</p>
+              <p id="bi-opt-cost" class="text-2xl font-bold text-sky-600 mt-1">৳ ২,৩৮০ / মাস</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <p class="text-slate-500">Monthly Financial Savings (মাসিক সাশ্রয়)</p>
+              <p id="bi-month-save" class="text-2xl font-extrabold text-emerald-600 mt-1">৳ ৯৫০ / মাস</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-slate-800 border border-emerald-400">
+              <p class="text-slate-500">4-Month Season Profit Boost</p>
+              <p id="bi-season-save" class="text-2xl font-extrabold text-emerald-600 mt-1">৳ ৩,৮০০ সাশ্রয়</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           11. AI-GENERATED IRRIGATION REPORT (PDF DOWNLOAD)
+      ========================================================== -->
+      <section id="sec-report" class="irr-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-sky-600 dark:text-sky-400">AI-Generated Irrigation Report</h1>
+            <p class="text-xs text-slate-500">সম্পূর্ণ সেচ বিশ্লেষণ, আবহাওয়া প্রভাব, অপচয় রোধ ও সাশ্রয় রিপোর্ট (PDF Download)</p>
+          </div>
+          <button onclick="window.print()" class="px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold rounded-xl">
+            🖨️ Download / Print PDF Report
+          </button>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border-2 border-sky-500/40 space-y-4 text-xs">
+          <div class="flex flex-wrap justify-between items-center border-b border-slate-200 dark:border-slate-800 pb-3">
+            <div>
+              <h2 class="text-lg font-bold text-sky-700 dark:text-sky-400">AgroVision AI — Smart Irrigation & Water Audit Report</h2>
+              <p class="text-slate-500">কৃষক: আব্দুল করিম • জমি: বগুড়া সদর (২.৫ বিঘা • ব্রি ধান-২৮)</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-600 text-white font-bold">Efficiency Score: 86/100</span>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800"><strong>1. Irrigation Requirement & Quantity:</strong> ৩৪,৭০০ লিটার / সেচ (৩ সে.মি. গভীরতা)</div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800"><strong>2. Irrigation Schedule:</strong> সপ্তাহে ২ দিন (ভোর ৬:০০ – ৮:০০ মিনিট)</div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800"><strong>3. Weather Impact:</strong> ১৮ মি.মি. বৃষ্টির কারণে সেচ ৪০% সমন্বয়কৃত</div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800"><strong>4. Recommended Method:</strong> AWD Surface Irrigation (৭২% দক্ষতা)</div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800"><strong>5. Water Waste Analysis:</strong> বাষ্পীভবন অপচয় মাত্র ৪,২০০ লিটার/সপ্তাহ</div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800"><strong>6. Water & Cost Saving:</strong> মাসে ২৮.৪% পানি ও ৳ ৯৫০ বিদ্যুৎ খরচ সাশ্রয়</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           12. AI IRRIGATION ASSISTANT (BANGLA VOICE & RAG)
+      ========================================================== -->
+      <section id="sec-assistant" class="irr-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-emerald-700 dark:text-emerald-400">Bangla AI Irrigation Assistant (Voice + RAG)</h1>
+            <p class="text-xs text-slate-500">বাংলায় প্রশ্ন করুন বা ভয়েস শুনে আপনার জমির সেচ, আবহাওয়া ও পানি সাশ্রয়ের পরামর্শ নিন</p>
+          </div>
+          <button onclick="speakIrrigationAnswer()" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold rounded-xl">
+            🎙️ উত্তরটি বাংলায় শুনুন (Voice Output)
+          </button>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+          <div id="rag-chat-box" class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800 space-y-2 text-xs min-h-[140px]">
+            <p class="font-bold text-emerald-600">🤖 AgroVision RAG Assistant (BARC & BRRI Knowledge Base):</p>
+            <p id="rag-answer-text" class="text-slate-700 dark:text-slate-200 leading-relaxed">
+              আসসালামু আলাইকুম! আপনার বগুড়া সদরের ২.৫ বিঘা ব্রি ধান-২৮ জমিতে মাটির আর্দ্রতা এখন ৩৬%। আগামীকাল ভোর ৬টায় ৩ সে.মি. পানি সেচ দিন, তবে রবিবার বৃষ্টির পূর্বাভাস থাকায় অতিরিক্ত পানি জমাবেন না।
+            </p>
+          </div>
+
+          <!-- Quick Bangla Questions -->
+          <div class="flex flex-wrap gap-2 text-xs">
+            <button onclick="askIrrigationRAG('কখন সেচ দেব?')" class="px-3 py-1.5 rounded-lg bg-sky-50 dark:bg-slate-800 border border-sky-300 dark:border-slate-700 font-semibold">❓ ধানের জমিতে কখন সেচ দেব?</button>
+            <button onclick="askIrrigationRAG('বৃষ্টি হলে কী করব?')" class="px-3 py-1.5 rounded-lg bg-sky-50 dark:bg-slate-800 border border-sky-300 dark:border-slate-700 font-semibold">🌧️ আগামীকাল বৃষ্টি হলে সেচ কি বন্ধ রাখব?</button>
+            <button onclick="askIrrigationRAG('পানি সাশ্রয়')" class="px-3 py-1.5 rounded-lg bg-sky-50 dark:bg-slate-800 border border-sky-300 dark:border-slate-700 font-semibold">💧 সেচের খরচ ও পানি কীভাবে কমাব?</button>
+          </div>
+
+          <div class="flex gap-2">
+            <input id="rag-user-input" type="text" placeholder="বাংলায় আপনার সেচ বিষয়ক প্রশ্ন লিখুন..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+            <button onclick="askIrrigationRAG()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shrink-0">
+              জিজ্ঞাসা করুন
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // Sidebar Navigation Switcher
+    function openIrrTab(tabId) {
+      document.querySelectorAll('.irr-sec').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById('sec-' + tabId);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.irr-nav').forEach(btn => {
+        btn.className = 'irr-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition';
+      });
+      const active = document.getElementById('nav-' + tabId);
+      if (active) {
+        active.className = 'irr-nav w-full text-left px-3 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white flex items-center gap-2 transition';
+      }
+    }
+
+    // Section 1: AI-Based Irrigation Requirement Analysis
+    function calcReqAnalysis() {
+      const crop = document.getElementById('req-crop').value;
+      const stage = parseFloat(document.getElementById('req-stage').value) || 1.0;
+      const area = parseFloat(document.getElementById('req-area').value) || 1.0;
+      const moist = parseFloat(document.getElementById('req-moist').value) || 36;
+
+      const baseLitersPerBigha = { rice: 6940, wheat: 3800, maize: 4500, potato: 4200, tomato: 3600 };
+      const daily = Math.round((baseLitersPerBigha[crop] || 6000) * stage * area);
+      const weekly = daily * 7;
+
+      document.getElementById('out-daily-water').textContent = daily.toLocaleString() + ' লিটার / দিন';
+      document.getElementById('out-weekly-water').textContent = weekly.toLocaleString() + ' লিটার / সপ্তাহ';
+      const deficit = Math.max(0, 48 - moist);
+      document.getElementById('out-moist-req').textContent = deficit > 0 ? `প্রয়োজনীয় আর্দ্রতা: ৪৮% (ঘাটতি ${deficit}%)` : `আর্দ্রতা ${moist}% (পর্যাপ্ত আছে)`;
+    }
+
+    // Section 5: Smart Water Usage Calculator
+    function runWaterUsageCalc() {
+      const area = parseFloat(document.getElementById('wcalc-area').value) || 1;
+      const unit = document.getElementById('wcalc-unit').value;
+      const crop = document.getElementById('wcalc-crop').value;
+      const soilFactor = parseFloat(document.getElementById('wcalc-soil').value) || 1.0;
+
+      const bigha = unit === 'decimal' ? (area / 33) : area;
+      const cropVol = { rice: 13880, potato: 8500, maize: 9200, veg: 7400 };
+      const vol = Math.round((cropVol[crop] || 10000) * bigha * soilFactor);
+      const monthly = vol * 8;
+      const dailyCost = Math.round((vol / 1000) * 2.75);
+
+      document.getElementById('wcalc-vol').textContent = vol.toLocaleString() + ' লিটার';
+      document.getElementById('wcalc-m3').textContent = (vol / 1000).toFixed(1) + ' ঘনমিটার (m³)';
+      document.getElementById('wcalc-daily-cost').textContent = `৳ ${dailyCost} / দিন`;
+      document.getElementById('wcalc-monthly').textContent = monthly.toLocaleString() + ' লিটার';
+      document.getElementById('wcalc-save-liters').textContent = `মাসে ${Math.round(monthly * 0.29).toLocaleString()} লিটার পানি সাশ্রয়`;
+    }
+
+    // Section 10: Water Cost & Saving Calculator
+    function calcFinancialSavings() {
+      const pump = document.getElementById('bi-pump').value;
+      const hours = parseFloat(document.getElementById('bi-hours').value) || 3.5;
+      const count = parseFloat(document.getElementById('bi-count').value) || 8;
+
+      const ratePerHour = { electric: 85, diesel: 180, solar: 25 };
+      const optCost = Math.round((ratePerHour[pump] || 85) * hours * count);
+      const tradCost = Math.round(optCost * 1.4);
+      const monthSave = tradCost - optCost;
+
+      document.getElementById('bi-trad-cost').textContent = `৳ ${tradCost.toLocaleString()} / মাস`;
+      document.getElementById('bi-opt-cost').textContent = `৳ ${optCost.toLocaleString()} / মাস`;
+      document.getElementById('bi-month-save').textContent = `৳ ${monthSave.toLocaleString()} / মাস`;
+      document.getElementById('bi-season-save').textContent = `৳ ${(monthSave * 4).toLocaleString()} সাশ্রয়`;
+      document.getElementById('bi-total-saving').textContent = `মৌসুমে নিট আর্থিক সাশ্রয়: ৳ ${(monthSave * 4).toLocaleString()}`;
+    }
+
+    // Section 12: Bangla AI Irrigation RAG Assistant
+    function askIrrigationRAG(preset) {
+      const q = preset || document.getElementById('rag-user-input').value.trim();
+      const ans = document.getElementById('rag-answer-text');
+      if (q.includes('বৃষ্টি')) {
+        ans.textContent = 'আগামীকাল বগুড়ায় ১৮ মি.মি. বৃষ্টির পূর্বাভাস আছে। তাই আজ পূর্ণ সেচ না দিয়ে সেচ স্থগিত রাখুন—এতে আপনার প্রায় ১,৪০০ লিটার/শতাংশ পানি ও পাম্পের বিদ্যুৎ খরচ বেঁচে যাবে।';
+      } else if (q.includes('সাশ্রয়') || q.includes('খরচ')) {
+        ans.textContent = 'পানি ও খরচ কমাতে AWD (পর্যায়ক্রমে ভিজানো ও শুকানো) পদ্ধতি অনুসরণ করুন এবং দুপুরের বদলে ভোর ৫:৩০ থেকে সকাল ৮:০০ টার মধ্যে পাম্প চালান। এতে প্রায় ২৮% পানি ও ৳ ৩,৮০০ মৌসুমি খরচ সাশ্রয় হবে।';
+      } else {
+        ans.textContent = 'ব্রি ধান-২৮ ফসলের কুশি ও শীষ আসার পর্যায়ে মাটির আর্দ্রতা ৪০% এর নিচে নামলেই ৩ সে.মি. গভীরতায় সেচ দেওয়া উত্তম। আপনার জমিতে আগামীকাল সকাল ৬:১৫ মিনিটে সেচ দেওয়ার পরামর্শ দেওয়া হলো।';
+      }
+      if (!preset) document.getElementById('rag-user-input').value = '';
+    }
+
+    function speakIrrigationAnswer() {
+      const text = document.getElementById('rag-answer-text').textContent;
+      if ('speechSynthesis' in window) {
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'bn-BD';
+        window.speechSynthesis.speak(utter);
+      }
+      alert('🎙️ বাংলা ভয়েস নির্দেশনা:\n' + text);
+    }
+  </script>
+</body>
+</html>

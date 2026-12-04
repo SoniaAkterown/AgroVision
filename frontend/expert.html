@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="bn" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expert Advisory & XAI Portal — AgroVision AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Hind Siliguri', 'sans-serif'],
+            bangla: ['Hind Siliguri', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-bangla transition-colors duration-200">
+
+  <!-- TOPBAR -->
+  <header class="sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <a href="index.html" class="flex items-center gap-2 font-bold text-lg text-emerald-700 dark:text-emerald-400">
+        <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center">🌱</span>
+        AgroVision AI
+      </a>
+      <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 text-xs font-bold">
+        Expert Advisory & XAI Workspace
+      </span>
+    </div>
+
+    <div class="flex items-center gap-2.5 text-xs">
+      <a href="ai-center.html" class="px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-emerald-600 text-white font-semibold">⚙️ AI Command Center</a>
+      <a href="farmer.html" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 font-semibold">Farmer View</a>
+      <button onclick="document.documentElement.classList.toggle('dark')" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700">🌓</button>
+    </div>
+  </header>
+
+  <div class="max-w-[1440px] mx-auto grid lg:grid-cols-12 min-h-[calc(100vh-57px)]">
+
+    <!-- LEFT COLUMN: FARMER REVIEW QUEUE -->
+    <aside class="lg:col-span-3 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-4 space-y-4">
+      <div class="flex justify-between items-center">
+        <h2 class="font-bold text-sm">📋 রিভিউ কিউ (Farmer Cases)</h2>
+        <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">৩টি জরুরি</span>
+      </div>
+
+      <input type="text" placeholder="🔍 জেলা, ফসল বা AV-ID খুঁজুন..." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+
+      <div class="space-y-2.5">
+        <button onclick="selectCase('case1')" id="btn-case1" class="case-btn w-full text-left p-3 rounded-xl border-2 border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/40 space-y-1">
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-xs">আব্দুল করিম (AV-8841)</span>
+            <span class="px-2 py-0.5 bg-rose-600 text-white text-[10px] rounded-full">High Risk</span>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-300">🌾 ব্রি ধান-২৮ • বগুড়া সদর</p>
+          <p class="text-[11px] text-rose-600 font-semibold">AI: Rice Blast (96.4% Conf.)</p>
+        </button>
+
+        <button onclick="selectCase('case2')" id="btn-case2" class="case-btn w-full text-left p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-emerald-400 space-y-1">
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-xs">রফিকুল ইসলাম (AV-5512)</span>
+            <span class="px-2 py-0.5 bg-amber-500 text-white text-[10px] rounded-full">Medium</span>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-300">🥔 ডায়মন্ড আলু • মুন্সীগঞ্জ</p>
+          <p class="text-[11px] text-amber-600 font-semibold">AI: Early Blight (88.1% Conf.)</p>
+        </button>
+
+        <button onclick="selectCase('case3')" id="btn-case3" class="case-btn w-full text-left p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-emerald-400 space-y-1">
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-xs">সালমা বেগম (AV-3019)</span>
+            <span class="px-2 py-0.5 bg-sky-600 text-white text-[10px] rounded-full">Soil Check</span>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-300">🍅 বারি টমেটো • যশোর</p>
+          <p class="text-[11px] text-sky-600 font-semibold">pH 5.3 (Acidic Soil Advisory)</p>
+        </button>
+      </div>
+    </aside>
+
+    <!-- CENTER COLUMN: FARM 360° + EXPLAINABLE AI (GRAD-CAM & SHAP) -->
+    <main class="lg:col-span-5 p-4 md:p-6 space-y-5">
+      <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+        <div class="flex flex-wrap justify-between items-start gap-2">
+          <div>
+            <h1 id="case-title" class="text-lg font-bold">Case #AV-8841 — ধানের ব্লাস্ট রোগ (Rice Blast)</h1>
+            <p id="case-meta" class="text-xs text-slate-500">বগুড়া সদর • জমি: ২.৫ বিঘা • মাটির pH: 6.4 • আর্দ্রতা: ৭৮%</p>
+          </div>
+          <button onclick="verifyOutbreak()" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-lg">
+            🚨 Community Map-এ সতর্কতা দিন
+          </button>
+        </div>
+
+        <!-- Explainable AI (Grad-CAM Heatmap Simulation) -->
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-center space-y-2">
+            <span class="text-[11px] font-bold uppercase text-slate-500">Original Leaf Image</span>
+            <div class="h-36 rounded-lg bg-gradient-to-br from-emerald-600 to-lime-700 flex items-center justify-center text-5xl text-white">
+              🌿
+            </div>
+            <p class="text-[11px] text-slate-500">Uploaded via Farmer App</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-center space-y-2">
+            <span class="text-[11px] font-bold uppercase text-rose-500">Grad-CAM XAI Attention</span>
+            <div class="h-36 rounded-lg bg-gradient-to-tr from-emerald-700 via-amber-500 to-rose-600 flex items-center justify-center text-5xl text-white relative">
+              🔥
+              <span class="absolute bottom-2 right-2 px-2 py-0.5 bg-black/60 text-[10px] rounded">Lesion Focus: 96.4%</span>
+            </div>
+            <p class="text-[11px] text-slate-500">BioSpecNet-512 Feature Activation</p>
+          </div>
+        </div>
+
+        <!-- SHAP Feature Importance -->
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 space-y-2.5">
+          <h3 class="text-xs font-bold uppercase text-slate-500">SHAP Risk Attribution (কেন AI এই ঝুঁকি দেখিয়েছে?)</h3>
+          <div class="space-y-2 text-xs">
+            <div>
+              <div class="flex justify-between mb-1"><span>বাতাসের আপেক্ষিক আর্দ্রতা (৭৮%)</span><span class="font-bold text-rose-600">+0.42 Risk</span></div>
+              <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full"><div class="h-2 bg-rose-500 rounded-full" style="width: 84%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span>পাতায় ডায়মন্ড আকৃতির দাগ (Vision)</span><span class="font-bold text-rose-600">+0.38 Risk</span></div>
+              <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full"><div class="h-2 bg-rose-500 rounded-full" style="width: 76%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span>নাইট্রোজেন সার প্রয়োগের ইতিহাস</span><span class="font-bold text-amber-600">+0.16 Risk</span></div>
+              <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full"><div class="h-2 bg-amber-500 rounded-full" style="width: 45%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DIGITAL CROP PRESCRIPTION FORM -->
+      <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+        <h3 class="font-bold text-base">✍️ ডিজিটাল কৃষি প্রেসক্রিপশন (Digital Prescription)</h3>
+        <div class="grid sm:grid-cols-2 gap-3 text-xs">
+          <div>
+            <label class="font-semibold">অনুমোদিত বালাইনাশক / সার</label>
+            <input id="rx-med" type="text" value="ট্রাইসাইক্লাজল ৭৫% WP (১ গ্রাম / লিটার পানি)" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+          </div>
+          <div>
+            <label class="font-semibold">প্রয়োগের সময় ও বিরতি</label>
+            <input id="rx-schedule" type="text" value="বিকেলে স্প্রে • ৭ দিন পর ফলো-আপ" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+          </div>
+        </div>
+        <textarea id="rx-notes" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">জমিতে সাময়িকভাবে ইউরিয়া সার বন্ধ রাখুন এবং পানি ধরে রাখুন।</textarea>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="sendPrescription()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl">
+            ✅ অনুমোদন ও কৃষককে বাংলা SMS/Voice পাঠান
+          </button>
+          <button onclick="alert('📞 কৃষক আব্দুল করিমের সাথে WebRTC অডিও/ভিডিও কল সংযুক্ত হচ্ছে...')" class="px-4 py-2 border border-slate-300 dark:border-slate-700 text-xs font-semibold rounded-xl">
+            📞 Tele-Consult Call
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- RIGHT COLUMN: AGRONOMIC RAG COPILOT (BARC / DAE) -->
+    <aside class="lg:col-span-4 bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 p-4 space-y-4">
+      <div class="p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 space-y-3">
+        <div class="flex justify-between items-center">
+          <h3 class="font-bold text-sm text-indigo-800 dark:text-indigo-300">📚 Agronomic RAG Copilot</h3>
+          <span class="text-[10px] px-2 py-0.5 bg-indigo-600 text-white rounded-full">BARC & DAE Verified</span>
+        </div>
+        <div id="rag-output" class="p-3 rounded-xl bg-white dark:bg-slate-900 text-xs space-y-2 leading-relaxed border border-indigo-100 dark:border-slate-800">
+          <p><strong>গাইডলাইন রেফারেন্স (BRRI FactSheet #14):</strong></p>
+          <p>ধানের ব্লাস্ট রোগ দমনে প্রতি লিটার পানিতে ১ গ্রাম ট্রাইসাইক্লাজল (যেমন: ট্রুপার ৭৫ ডব্লিউপি) মিশিয়ে ৫ শতাংশ জমিতে ১০ লিটার হারে বিকেলে স্প্রে করতে হবে।</p>
+          <p class="text-[11px] text-emerald-600 font-semibold">✓ Citation: Bangladesh Rice Research Institute (BRRI) 2025</p>
+        </div>
+        <div class="flex gap-1.5">
+          <input id="rag-query" type="text" placeholder="BARC/DAE নির্দেশিকা খুঁজুন..." class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs" />
+          <button onclick="askAgronomicRAG()" class="px-3.5 py-2 bg-indigo-600 text-white text-xs font-bold rounded-xl">Search</button>
+        </div>
+      </div>
+
+      <!-- Clinical & Agronomic Audit Log -->
+      <div class="space-y-2">
+        <h3 class="font-bold text-xs uppercase text-slate-400">Recent Audit & Verification Logs</h3>
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 text-xs space-y-1">
+          <p class="font-semibold">Case #AV-8841 XAI Reviewed</p>
+          <p class="text-[11px] text-slate-500">ড. মাহবুবুর রহমান • ২ মিনিট আগে</p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 text-xs space-y-1">
+          <p class="font-semibold">Outbreak Alert: বগুড়া সদর</p>
+          <p class="text-[11px] text-slate-500">Community Disease Map আপডেট হয়েছে</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    function selectCase(id) {
+      document.querySelectorAll('.case-btn').forEach(b => {
+        b.className = 'case-btn w-full text-left p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-emerald-400 space-y-1';
+      });
+      document.getElementById('btn-' + id).className = 'case-btn w-full text-left p-3 rounded-xl border-2 border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/40 space-y-1';
+
+      if (id === 'case2') {
+        document.getElementById('case-title').textContent = 'Case #AV-5512 — আলুর আর্লি ব্লাইট (Early Blight)';
+        document.getElementById('case-meta').textContent = 'মুন্সীগঞ্জ • জমি: ১.৮ বিঘা • মাটির pH: 5.9 • আর্দ্রতা: ৮২%';
+        document.getElementById('rx-med').value = 'ম্যানকোজেব + মেটালাক্সিল (২ গ্রাম / লিটার পানি)';
+      } else if (id === 'case3') {
+        document.getElementById('case-title').textContent = 'Case #AV-3019 — অম্লীয় মাটি সংশোধন (pH 5.3)';
+        document.getElementById('case-meta').textContent = 'যশোর • জমি: ১.২ বিঘা • টমেটো চাষ';
+        document.getElementById('rx-med').value = 'ডলোমাইট চুন (প্রতি শতকে ৪ কেজি)';
+      } else {
+        document.getElementById('case-title').textContent = 'Case #AV-8841 — ধানের ব্লাস্ট রোগ (Rice Blast)';
+        document.getElementById('case-meta').textContent = 'বগুড়া সদর • জমি: ২.৫ বিঘা • মাটির pH: 6.4 • আর্দ্রতা: ৭৮%';
+        document.getElementById('rx-med').value = 'ট্রাইসাইক্লাজল ৭৫% WP (১ গ্রাম / লিটার পানি)';
+      }
+    }
+
+    function sendPrescription() {
+      alert('✅ ডিজিটাল প্রেসক্রিপশন সংরক্ষিত হয়েছে এবং কৃষকের ফোনে বাংলা SMS ও AgroVoice অ্যালার্ট পাঠানো হয়েছে!');
+    }
+
+    function verifyOutbreak() {
+      alert('🚨 বগুড়া সদর এলাকার ৫ কি.মি. ব্যাসার্ধে Rice Blast প্রাদুর্ভাব ভেরিফাই করা হয়েছে এবং আশপাশের কৃষকদের সতর্কবার্তা পাঠানো হয়েছে!');
+    }
+
+    function askAgronomicRAG() {
+      const q = document.getElementById('rag-query').value.trim();
+      if (!q) return;
+      document.getElementById('rag-output').innerHTML = `
+        <p><strong>RAG ফলাফল ("${q}"):</strong></p>
+        <p>BARC সার সুপারিশমালা ২০২৪ অনুযায়ী সুষম NPK ও জৈব সার ব্যবহার করলে মাটির উর্বরতা ও রোগ প্রতিরোধ ক্ষমতা ১৮% বৃদ্ধি পায়।</p>
+        <p class="text-[11px] text-emerald-600 font-semibold">✓ Verified Source: BARC Fertilizer Recommendation Guide</p>
+      `;
+      document.getElementById('rag-query').value = '';
+    }
+  </script>
+</body>
+</html>

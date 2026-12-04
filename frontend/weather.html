@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="bn" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather & Agro-Disaster Risk Intelligence — AgroVision AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Hind Siliguri', 'sans-serif'],
+            bangla: ['Hind Siliguri', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-bangla transition-colors duration-200">
+
+  <!-- TOPBAR -->
+  <header class="sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <a href="index.html" class="flex items-center gap-2 font-bold text-lg text-emerald-700 dark:text-emerald-400">
+        <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-base">🌱</span>
+        AgroVision AI
+      </a>
+      <span class="hidden sm:inline-block text-slate-300 dark:text-slate-700">|</span>
+      <span class="px-3 py-1 rounded-lg bg-indigo-100/80 dark:bg-indigo-900/30 text-indigo-800 dark:text-indigo-300 text-xs font-bold">
+        ⛈️ Weather & Agro-Disaster Risk Intelligence
+      </span>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button onclick="document.documentElement.classList.toggle('dark')" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs" title="Toggle Theme">🌓</button>
+      <a href="farmer.html" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Farmer Hub</a>
+      <a href="index.html" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700">হোম</a>
+    </div>
+  </header>
+
+  <div class="max-w-[1440px] mx-auto grid lg:grid-cols-12 min-h-[calc(100vh-57px)]">
+    
+    <!-- LEFT NAVIGATION SIDEBAR (ONLY YOUR 12 SPECIFIED ITEMS) -->
+    <aside class="lg:col-span-3 xl:col-span-2 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-2.5 space-y-1 overflow-y-auto">
+      <p class="px-3 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Weather & Risk</p>
+
+      <button onclick="openWTab('realtime')" id="nav-realtime" class="w-nav w-full text-left px-3 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white flex items-center gap-2 transition">
+        <span></span> Real-Time Weather Monitoring
+      </button>
+
+      <button onclick="openWTab('disaster')" id="nav-disaster" class="w-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> Agro-Disaster Risk Prediction
+      </button>
+
+      <button onclick="openWTab('croprisk')" id="nav-croprisk" class="w-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> Crop-Specific Weather Risk Analysis
+      </button>
+
+      <button onclick="openWTab('flood')" id="nav-flood" class="w-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> Rainfall & Flood Intelligence
+      </button>
+
+      <button onclick="openWTab('drought')" id="nav-drought" class="w-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> Drought & Heatwave Intelligence
+      </button>
+
+      <button onclick="openWTab('warning')" id="nav-warning" class="w-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> AI-Based Early Warning System
+      </button>
+
+      <button onclick="openWTab('farming')" id="nav-farming" class="w-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> Weather-Based Farming Recommendation
+      </button>
+
+      <button onclick="openWTab('map')" id="nav-map" class="w-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> Location-Based Weather Risk Map
+      </button>
+
+      <button onclick="openWTab('history')" id="nav-history" class="w-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> Historical Weather & Disaster Analysis
+      </button>
+
+      <button onclick="openWTab('advisory')" id="nav-advisory" class="w-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> AI-Generated Weather Advisory
+      </button>
+
+      <button onclick="openWTab('assistant')" id="nav-assistant" class="w-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span>🎙️</span> AI Weather & Agriculture Assistant
+      </button>
+
+      <button onclick="openWTab('recovery')" id="nav-recovery" class="w-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span>🛠️</span> Disaster Impact & Recovery Planning
+      </button>
+    </aside>
+
+    <!-- MAIN CONTENT WORKSPACE -->
+    <main class="lg:col-span-9 xl:col-span-10 p-5 md:p-7">
+
+      <!-- =========================================================
+           1. REAL-TIME WEATHER MONITORING
+      ========================================================== -->
+      <section id="sec-realtime" class="w-sec space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-indigo-600 dark:text-indigo-400"> Real-Time Weather Monitoring</h1>
+            <p class="text-xs text-slate-500">Temperature (Current/Min/Max) • Humidity • Wind Speed & Direction • Rainfall • Pressure • Cloud Cover & UV Index</p>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 text-xs font-bold">
+            📍 বগুড়া সদর • আবহাওয়া: আংশিক মেঘলা (Partly Cloudy)
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Current Temperature</p>
+            <p class="text-2xl font-extrabold text-amber-600 mt-1">27.5°C</p>
+            <p class="text-slate-400 mt-1">Min: 16.2°C • Max: 29.8°C</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Humidity Monitoring</p>
+            <p class="text-2xl font-extrabold text-sky-600 mt-1">78%</p>
+            <p class="text-slate-400 mt-1">আপেক্ষিক আর্দ্রতা (স্বাভাবিক)</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Wind Speed & Direction</p>
+            <p class="text-2xl font-extrabold text-teal-600 mt-1">11 km/h</p>
+            <p class="text-slate-400 mt-1">দিক: উত্তর-পশ্চিম (NW)</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Rainfall Information</p>
+            <p class="text-2xl font-extrabold text-indigo-600 mt-1">2.4 mm</p>
+            <p class="text-slate-400 mt-1">গত ২৪ ঘণ্টায় হালকা বৃষ্টি</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Pressure • Cloud • UV</p>
+            <p class="text-base font-bold mt-1">1014 hPa</p>
+            <p class="text-slate-400 mt-1">মেঘ: ৩৫% • UV Index: 5 (Moderate)</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           2. AGRO-DISASTER RISK PREDICTION (CORE AI FEATURE)
+      ========================================================== -->
+      <section id="sec-disaster" class="w-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-rose-600 dark:text-rose-400">Agro-Disaster Risk Prediction (AI Risk Matrix)</h1>
+            <p class="text-xs text-slate-500">Flood, Drought, Heatwave, Heavy Rain, Storm, Hailstorm, Waterlogging, Cold Wave & Crop Damage Risk Classification</p>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-full bg-amber-500 text-slate-950 text-xs font-bold">
+            Overall Crop Damage Risk: MODERATE (38%)
+          </span>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex justify-between items-center">
+            <div><p class="font-bold text-sm">🌊 Flood Risk</p><p class="text-slate-400">নদীর পানি বিপৎসীমার নিচে</p></div>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 font-bold">Low</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex justify-between items-center">
+            <div><p class="font-bold text-sm">☀️ Drought Risk</p><p class="text-slate-400">মাটির রস পর্যাপ্ত আছে</p></div>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 font-bold">Low</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex justify-between items-center">
+            <div><p class="font-bold text-sm">🔥 Heatwave Risk</p><p class="text-slate-400">সর্বোচ্চ ৩০°C এর নিচে</p></div>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 font-bold">Low</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border-2 border-amber-400 flex justify-between items-center">
+            <div><p class="font-bold text-sm">🌧️ Heavy Rainfall Risk</p><p class="text-slate-400">আগামীকাল বিকেলে সম্ভাবনা</p></div>
+            <span class="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-600 font-bold">Moderate</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex justify-between items-center">
+            <div><p class="font-bold text-sm">🌪️ Storm Risk</p><p class="text-slate-400">দমকা হাওয়া ২৫ কি.মি./ঘণ্টা</p></div>
+            <span class="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-600 font-bold">Moderate</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex justify-between items-center">
+            <div><p class="font-bold text-sm">🧊 Hailstorm Risk</p><p class="text-slate-400">শিলাবৃষ্টির মেঘ নেই</p></div>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 font-bold">Low</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border-2 border-rose-500 flex justify-between items-center">
+            <div><p class="font-bold text-sm">💧 Waterlogging Risk</p><p class="text-slate-400">নিচু আলুর জমিতে জলাবদ্ধতা</p></div>
+            <span class="px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-600 font-bold">High</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex justify-between items-center">
+            <div><p class="font-bold text-sm">❄️ Cold Wave Risk</p><p class="text-slate-400">রাতে ঘন কুয়াশার সম্ভাবনা</p></div>
+            <span class="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-600 font-bold">Moderate</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           3. CROP-SPECIFIC WEATHER RISK ANALYSIS
+      ========================================================== -->
+      <section id="sec-croprisk" class="w-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h1 class="text-2xl font-bold text-emerald-700 dark:text-emerald-400">Crop-Specific Weather Risk Analysis & Growth Stage Advisory</h1>
+          <p class="text-xs text-slate-500">Rice, Wheat, Maize, Potato, Tomato, Chili & Vegetable Crop Weather Risk • Growth Stage Sensitivity</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border-2 border-amber-400 space-y-1.5">
+            <div class="flex justify-between"><span class="font-bold text-sm">🌾 ধান (Rice — Flowering Stage)</span><span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-600 font-bold">Moderate Risk</span></div>
+            <p class="text-slate-500"><strong>Stage Alert:</strong> ধানের ফুল ও শীষ আসার পর্যায়ে ৩৫°C+ তাপমাত্রা বা ঝোড়ো হাওয়া হলে চিটা হওয়ার ঝুঁকি বাড়ে।</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <div class="flex justify-between"><span class="font-bold text-sm">🌾 গম (Wheat)</span><span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-600 font-bold">Low Risk</span></div>
+            <p class="text-slate-500"><strong>Advisory:</strong> বর্তমান ১৬–২৮°C তাপমাত্রা গমের কুশি ও দানা গঠনের জন্য অত্যন্ত অনুকূল।</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <div class="flex justify-between"><span class="font-bold text-sm">🌽 ভুট্টা (Maize)</span><span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-600 font-bold">Moderate Risk</span></div>
+            <p class="text-slate-500"><strong>Advisory:</strong> দমকা বাতাসে লম্বা ভুট্টা গাছ হেলে পড়তে পারে; গাছের গোড়ায় মাটি তুলে দিন।</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border-2 border-rose-500 space-y-1.5">
+            <div class="flex justify-between"><span class="font-bold text-sm">🥔 আলু (Potato)</span><span class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-600 font-bold">High Risk</span></div>
+            <p class="text-slate-500"><strong>Advisory:</strong> কুয়াশা ও বৃষ্টির কারণে লেট ব্লাইট এবং নিচু জমিতে আলু পচার ঝুঁকি বেশি; নালা পরিষ্কার রাখুন।</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <div class="flex justify-between"><span class="font-bold text-sm">🍅 টমেটো ও মরিচ (Tomato & Chili)</span><span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-600 font-bold">Moderate Risk</span></div>
+            <p class="text-slate-500"><strong>Advisory:</strong> জলাবদ্ধতায় মরিচ ও টমেটোর গোড়া পচা রোগ হতে পারে; খুঁটি ও নিষ্কাশন নিশ্চিত করুন।</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <div class="flex justify-between"><span class="font-bold text-sm">🥬 শাকসবজি (Vegetables)</span><span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-600 font-bold">Low Risk</span></div>
+            <p class="text-slate-500"><strong>Advisory:</strong> হালকা বৃষ্টি শাকসবজির বৃদ্ধিতে সহায়ক হবে; অতিরিক্ত সার প্রয়োগ স্থগিত রাখুন।</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           4. RAINFALL & FLOOD INTELLIGENCE
+      ========================================================== -->
+      <section id="sec-flood" class="w-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h1 class="text-2xl font-bold text-sky-600 dark:text-sky-400">Rainfall & Flood Intelligence</h1>
+          <p class="text-xs text-slate-500">Rainfall Forecast • Cumulative Rainfall • River Flood Status • Waterlogging Risk & Drainage Advisory</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">7-Day Cumulative Rainfall</p>
+            <p class="text-2xl font-bold text-sky-600 mt-1">34.5 mm</p>
+            <p class="text-slate-400 mt-1">রবিবার ১৮ মি.মি. ও বুধবার ১৪ মি.মি.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">River Flood Information (যমুনা / করতোয়া)</p>
+            <p class="text-lg font-bold text-emerald-600 mt-1">বিপৎসীমার ২.৪ মিটার নিচে</p>
+            <p class="text-slate-400 mt-1">নদী প্লাবনের কোনো আশঙ্কা নেই</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Agricultural Waterlogging & Drainage</p>
+            <p class="text-lg font-bold text-rose-600 mt-1">নিচু জমিতে পানি জমার ঝুঁকি</p>
+            <p class="text-slate-400 mt-1">জমির আইল কেটে পানি বের হওয়ার নালা রাখুন</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           5. DROUGHT & HEATWAVE INTELLIGENCE
+      ========================================================== -->
+      <section id="sec-drought" class="w-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h1 class="text-2xl font-bold text-amber-600 dark:text-amber-400">Drought & Heatwave Intelligence</h1>
+          <p class="text-xs text-slate-500">Drought Risk • Heatwave Detection • Extreme Temperature Alert • Soil Water Deficit & Crop Heat Stress</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Heatwave Detection</p>
+            <p class="text-xl font-bold text-emerald-600 mt-1">No Heatwave</p>
+            <p class="text-slate-400 mt-1">তাপমাত্রা স্বাভাবিক সীমায় আছে</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Soil Water Deficit</p>
+            <p class="text-xl font-bold text-sky-600 mt-1">-8.5 mm (সামান্য)</p>
+            <p class="text-slate-400 mt-1">আগামীকালের বৃষ্টিতে পূরণ হয়ে যাবে</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Dry Spell Detection</p>
+            <p class="text-xl font-bold text-emerald-600 mt-1">০ দিন (শুষ্ক প্রবাহ নেই)</p>
+            <p class="text-slate-400 mt-1">নিয়মিত আর্দ্রতা বজায় আছে</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Water Scarcity Warning</p>
+            <p class="text-xl font-bold text-emerald-600 mt-1">নিরাপদ</p>
+            <p class="text-slate-400 mt-1">ভূগর্ভস্থ ও বৃষ্টির পানি পর্যাপ্ত</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           6. AI-BASED EARLY WARNING SYSTEM
+      ========================================================== -->
+      <section id="sec-warning" class="w-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-rose-600 dark:text-rose-400">AI-Based Early Warning System</h1>
+            <p class="text-xs text-slate-500">Location-Based Risk Notification • SMS / Email / In-App Alert Dispatch</p>
+          </div>
+          <button onclick="sendTestAlert()" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl">
+            📲 টেস্ট SMS ও In-App সতর্কবার্তা পাঠান
+          </button>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div class="p-4 rounded-2xl bg-amber-50 dark:bg-slate-900 border-l-4 border-amber-500 flex justify-between items-center">
+            <div>
+              <p class="font-bold text-sm text-amber-800 dark:text-amber-300">🌧️ Heavy Rainfall & Waterlogging Alert (আগামীকাল বিকেল ৪টা)</p>
+              <p class="text-slate-600 dark:text-slate-400 mt-0.5">বগুড়া সদরে ১৮ মি.মি. মাঝারি থেকে ভারী বৃষ্টির পূর্বাভাস। আলু ও সবজি ক্ষেতের পানি নিষ্কাশন নালা পরিষ্কার রাখুন।</p>
+            </div>
+            <span class="px-2.5 py-1 rounded bg-emerald-600 text-white font-bold shrink-0">SMS + App Active</span>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-sky-50 dark:bg-slate-900 border-l-4 border-sky-500 flex justify-between items-center">
+            <div>
+              <p class="font-bold text-sm text-sky-800 dark:text-sky-300">🌫️ Cold Wave & Dense Fog Advisory (রাত ২টা – সকাল ৮টা)</p>
+              <p class="text-slate-600 dark:text-slate-400 mt-0.5">ঘন কুয়াশায় বোরো ধানের বীজতলা পলিথিন দিয়ে ঢেকে রাখুন এবং সকালে পাতার শিশির ঝরিয়ে দিন।</p>
+            </div>
+            <span class="px-2.5 py-1 rounded bg-emerald-600 text-white font-bold shrink-0">Email + App Active</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           7. WEATHER-BASED FARMING RECOMMENDATION
+      ========================================================== -->
+      <section id="sec-farming" class="w-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h1 class="text-2xl font-bold text-emerald-700 dark:text-emerald-400">Weather-Based Farming Recommendation</h1>
+          <p class="text-xs text-slate-500">Irrigation • Fertilizer Timing • Pesticide Spraying Weather Advisory • Harvesting & Seed Sowing Timing</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-rose-400 space-y-1.5">
+            <span class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-600 font-bold">⛔ স্প্রে স্থগিত রাখুন</span>
+            <h3 class="font-bold text-sm">Pesticide Spraying Advisory</h3>
+            <p class="text-slate-500">আগামীকাল বৃষ্টির সম্ভাবনা থাকায় আজ বিকেলে কোনো কীটনাশক বা ছত্রাকনাশক স্প্রে করবেন না—বৃষ্টিতে ওষুধ ধুয়ে যাবে।</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-amber-400 space-y-1.5">
+            <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-600 font-bold">⏸️ ইউরিয়া উপরি প্রয়োগ বিরতি</span>
+            <h3 class="font-bold text-sm">Fertilizer Application Timing</h3>
+            <p class="text-slate-500">বৃষ্টির পানির সাথে সার ধুয়ে যাওয়া রোধে সোমবার বৃষ্টি থামার পর ইউরিয়া ও পটাশ সার প্রয়োগ করুন।</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-400 space-y-1.5">
+            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-600 font-bold">✓ সেচ সাশ্রয় সুযোগ</span>
+            <h3 class="font-bold text-sm">Irrigation Recommendation</h3>
+            <p class="text-slate-500">প্রাকৃতিক বৃষ্টির কারণে আগামী ৩ দিন পাম্প দিয়ে সেচ দেওয়ার প্রয়োজন নেই।</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-600 font-bold">🌾 ফসল কাটার সময়</span>
+            <h3 class="font-bold text-sm">Harvesting Time Recommendation</h3>
+            <p class="text-slate-500">পাকা সবজি বা ধান কাটার থাকলে আগামীকাল দুপুর ১২টার আগেই ঘরে তুলে শুকনো স্থানে সংরক্ষণ করুন।</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <span class="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-600 font-bold">🌱 বীজ বপন পরামর্শ</span>
+            <h3 class="font-bold text-sm">Seed Sowing Time Advisory</h3>
+            <p class="text-slate-500">বৃষ্টি পরবর্তী ‘জো’ অবস্থায় ভুট্টা ও শীতকালীন সবজির বীজ বপন করলে অঙ্কুরোদগম ৯৫% হবে।</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <span class="px-2 py-0.5 rounded bg-teal-500/15 text-teal-600 font-bold">🛡️ ফসল সুরক্ষা</span>
+            <h3 class="font-bold text-sm">Extreme Weather Preparation</h3>
+            <p class="text-slate-500">কলা, পেঁপে ও টমেটো গাছে বাঁশের খুঁটি দিয়ে বেঁধে দিন যেন দমকা বাতাসে হেলে না পড়ে।</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           8. LOCATION-BASED WEATHER RISK MAP
+      ========================================================== -->
+      <section id="sec-map" class="w-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">Location-Based Weather & Disaster Risk Map</h1>
+            <p class="text-xs text-slate-500">District & Upazila-Wise Risk Mapping • Flood, Drought, Rainfall & Heatwave Zones • GPS Location Selection</p>
+          </div>
+          <button onclick="detectGPSLocation()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl">
+            📍 GPS দিয়ে বর্তমান অবস্থান শনাক্ত করুন
+          </button>
+        </div>
+
+        <div class="grid md:grid-cols-4 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border-2 border-emerald-500 space-y-1">
+            <span class="text-[11px] font-bold text-emerald-600">● বগুড়া সদর (GPS Active)</span>
+            <h3 class="font-bold text-base">27.5°C • আর্দ্রতা ৭৮%</h3>
+            <p class="text-slate-500">ঝুঁকি: মাঝারি বৃষ্টি ও জলাবদ্ধতা</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border-2 border-rose-500 space-y-1">
+            <span class="text-[11px] font-bold text-rose-600">● সুনামগঞ্জ ও সিলেট অঞ্চল</span>
+            <h3 class="font-bold text-base">25.0°C • বৃষ্টি ৪৫ মি.মি.</h3>
+            <p class="text-slate-500">ঝুঁকি: ভারী বর্ষণ ও পাহাড়ি ঢল (High)</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border-2 border-amber-500 space-y-1">
+            <span class="text-[11px] font-bold text-amber-600">● রাজশাহী ও বরেন্দ্র অঞ্চল</span>
+            <h3 class="font-bold text-base">30.2°C • আর্দ্রতা ৫৪%</h3>
+            <p class="text-slate-500">ঝুঁকি: শুষ্ক আবহাওয়া ও সেচ চাহিদা (Moderate)</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
+            <span class="text-[11px] font-bold text-sky-600">● যশোর ও খুলনা অঞ্চল</span>
+            <h3 class="font-bold text-base">28.8°C • বাতাস ১৮ কি.মি.</h3>
+            <p class="text-slate-500">ঝুঁকি: উপকূলীয় দমকা হাওয়া (Low-Moderate)</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           9. HISTORICAL WEATHER & DISASTER ANALYSIS
+      ========================================================== -->
+      <section id="sec-history" class="w-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h1 class="text-2xl font-bold text-teal-600 dark:text-teal-400">Historical Weather & Disaster Analysis</h1>
+          <p class="text-xs text-slate-500">Historical Rainfall, Temp & Humidity • Flood & Drought History • Yearly Trends & Crop Damage Records</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500">
+                <th class="py-3">বছর / মৌসুম</th>
+                <th class="py-3">মোট বৃষ্টিপাত</th>
+                <th class="py-3">গড় তাপমাত্রা</th>
+                <th class="py-3">প্রধান দুর্যোগ রেকর্ড</th>
+                <th class="py-3">ফসলের ক্ষতির পরিমাণ</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr>
+                <td class="py-3 font-bold">২০২৬ (চলতি রবি মৌসুম)</td>
+                <td class="py-3">১২৮ মি.মি.</td>
+                <td class="py-3">২৪.২°C</td>
+                <td class="py-3 text-amber-600 font-bold">স্বাভাবিক বৃষ্টি ও হালকা কুয়াশা</td>
+                <td class="py-3 text-emerald-600 font-bold">ক্ষতি ৫% এর নিচে (নিয়ন্ত্রিত)</td>
+              </tr>
+              <tr>
+                <td class="py-3 font-bold">২০২৫ (আমন ও রবি)</td>
+                <td class="py-3">১,৮৪০ মি.মি.</td>
+                <td class="py-3">২৭.৮°C</td>
+                <td class="py-3 text-rose-600 font-bold">আগস্টে আকস্মিক বন্যা ও জলাবদ্ধতা</td>
+                <td class="py-3">১৮% আমন ধান ক্ষতিগ্রস্ত</td>
+              </tr>
+              <tr>
+                <td class="py-3 font-bold">২০২৪ (খরিপ-১)</td>
+                <td class="py-3">১,৪২০ মি.মি.</td>
+                <td class="py-3">২৯.১°C</td>
+                <td class="py-3 text-amber-600 font-bold">এপ্রিলে তীব্র তাপপ্রবাহ (৩৯.৫°C)</td>
+                <td class="py-3">বোরো ধানে ১২% চিটা</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           10. AI-GENERATED WEATHER ADVISORY (PDF REPORT)
+      ========================================================== -->
+      <section id="sec-advisory" class="w-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">AI-Generated Weather & Crop Advisory Report</h1>
+            <p class="text-xs text-slate-500">Daily & Crop-Specific Advisory • Disaster Prep • Bangla Explanation & PDF Weather Report Download</p>
+          </div>
+          <button onclick="window.print()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl">
+            🖨️ Download / Print PDF Weather Report
+          </button>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border-2 border-indigo-500/40 space-y-4 text-xs">
+          <div class="flex flex-wrap justify-between items-center border-b border-slate-200 dark:border-slate-800 pb-3">
+            <div>
+              <h2 class="text-lg font-bold text-indigo-600">AgroVision AI — Weekly Agro-Meteorological Advisory</h2>
+              <p class="text-slate-500">এলাকা: বগুড়া সদর • ফসল: ব্রি ধান-২৮ ও ডায়মন্ড আলু</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-amber-500 text-slate-950 font-bold">Alert Level: Moderate</span>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800"><strong>1. Bangla Weather Explanation:</strong> আগামীকাল বিকেলে ১৮ মি.মি. বৃষ্টির সম্ভাবনা রয়েছে এবং রাতে তাপমাত্রা ১৬°C পর্যন্ত নামতে পারে।</div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800"><strong>2. Irrigation & Fertilizer Advisory:</strong> আগামী ৩ দিন সেচ ও ইউরিয়া সার প্রয়োগ বন্ধ রাখুন।</div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800"><strong>3. Disaster Preparation:</strong> আলু ক্ষেতের পানি নিষ্কাশন নালা পরিষ্কার রাখুন যেন জলাবদ্ধতা না হয়।</div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800"><strong>4. Spraying & Harvesting:</strong> বৃষ্টির আগে পাকা সবজি সংগ্রহ করুন এবং স্প্রে সোমবার পর্যন্ত স্থগিত রাখুন।</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           11. AI WEATHER & AGRICULTURE ASSISTANT (BANGLA & ENGLISH RAG + VOICE)
+      ========================================================== -->
+      <section id="sec-assistant" class="w-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-emerald-700 dark:text-emerald-400">AI Weather & Agriculture Assistant (Bangla + English RAG)</h1>
+            <p class="text-xs text-slate-500">বাংলা বা ইংরেজিতে আবহাওয়া, দুর্যোগ ঝুঁকি ও ফসলের করণীয় সম্পর্কে প্রশ্ন করুন (Voice Supported)</p>
+          </div>
+          <button onclick="speakWeatherAssistant()" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold rounded-xl">
+            🎙️ উত্তরটি বাংলায় শুনুন (Voice)
+          </button>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800 space-y-2 text-xs min-h-[130px]">
+            <p class="font-bold text-indigo-600">⛈️ AgroVision Weather RAG Assistant (BMD & BARC Knowledge Base):</p>
+            <p id="w-rag-answer" class="leading-relaxed">
+              আসসালামু আলাইকুম! বগুড়া সদরে আগামীকাল বিকেলে হালকা থেকে মাঝারি বৃষ্টির (১৮ মি.মি.) পূর্বাভাস আছে। তাই আজ জমিতে সেচ বা কীটনাশক স্প্রে না করে আলু ও সবজি ক্ষেতের পানি নিষ্কাশনের নালা পরিষ্কার রাখুন।
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2 text-xs">
+            <button onclick="askWeatherAssistant('আগামীকাল কি সার দেব?')" class="px-3 py-1.5 rounded-lg bg-indigo-50 dark:bg-slate-800 border border-indigo-300 dark:border-slate-700 font-semibold">🧪 বৃষ্টির আগে কি সার দেব?</button>
+            <button onclick="askWeatherAssistant('কুয়াশায় ধানের বীজতলা')" class="px-3 py-1.5 rounded-lg bg-indigo-50 dark:bg-slate-800 border border-indigo-300 dark:border-slate-700 font-semibold">🌫️ ঘন কুয়াশায় বীজতলা কীভাবে বাঁচাব?</button>
+            <button onclick="askWeatherAssistant('Flood risk update')" class="px-3 py-1.5 rounded-lg bg-indigo-50 dark:bg-slate-800 border border-indigo-300 dark:border-slate-700 font-semibold">🇬🇧 Is there any flood risk this week?</button>
+          </div>
+
+          <div class="flex gap-2">
+            <input id="w-rag-input" type="text" placeholder="বাংলা বা English-এ আবহাওয়া বা দুর্যোগ সম্পর্কে প্রশ্ন লিখুন..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+            <button onclick="askWeatherAssistant()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shrink-0">
+              জিজ্ঞাসা করুন
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           12. DISASTER IMPACT & RECOVERY PLANNING
+      ========================================================== -->
+      <section id="sec-recovery" class="w-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-rose-600 dark:text-rose-400">Disaster Impact & Recovery Planning</h1>
+            <p class="text-xs text-slate-500">Crop Damage Assessment • Post-Flood/Drought Recovery • Replanting & Alternative Crops • Recovery Cost & Financial Loss</p>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold">
+            Estimated Financial Loss: ৳ ১২,৫০০ (প্রাথমিক মূল্যায়ন)
+          </span>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <h3 class="font-bold text-sm text-sky-600">🌊 Post-Flood & Waterlogging Recovery</h3>
+            <p class="text-slate-500">পানি নেমে যাওয়ার পর পাতার কাদা পরিষ্কার করতে স্প্রে মেশিনে পরিষ্কার পানি ছিটান এবং বিঘা প্রতি ৫ কেজি পটাশ ও ৩ কেজি সালফার সার দিন।</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <h3 class="font-bold text-sm text-emerald-600">🌱 Replanting & Alternative Crops</h3>
+            <p class="text-slate-500">মূল ফসল নষ্ট হলে স্বল্পমেয়াদী বিকল্প ফসল হিসেবে <strong>বিনা সরিষা-৯, লালশাক, মুলা বা আগাম ভুট্টা</strong> চাষ করে দ্রুত ক্ষতি পুষিয়ে নিন।</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <h3 class="font-bold text-sm text-amber-600">💰 Recovery Cost & Checklist</h3>
+            <p class="text-slate-500">পুনর্বাসন খরচ: <strong>৳ ৪,২০০ / বিঘা</strong> (বীজ, জৈব সার ও ছত্রাকনাশক)। বীমা ক্লেইমের জন্য AI Damage Report সংরক্ষণ করুন।</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    function openWTab(tabId) {
+      document.querySelectorAll('.w-sec').forEach(s => s.classList.add('hidden'));
+      const target = document.getElementById('sec-' + tabId);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.w-nav').forEach(btn => {
+        btn.className = 'w-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition';
+      });
+      const active = document.getElementById('nav-' + tabId);
+      if (active) {
+        active.className = 'w-nav w-full text-left px-3 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white flex items-center gap-2 transition';
+      }
+    }
+
+    function sendTestAlert() {
+      alert('📲 AgroVision Early Warning Sent!\nSMS & In-App Alert: বগুড়া সদরে আগামীকাল বিকেলে ১৮ মি.মি. বৃষ্টির সম্ভাবনা। আলু ও সবজি ক্ষেতের নালা পরিষ্কার রাখুন।');
+    }
+
+    function detectGPSLocation() {
+      alert('📍 GPS Location Updated: বগুড়া সদর (Lat: 24.8465° N, Lon: 89.3773° E)\nআবহাওয়া ও দুর্যোগ ঝুঁকি ম্যাপ আপডেট করা হয়েছে।');
+    }
+
+    function askWeatherAssistant(preset) {
+      const q = preset || document.getElementById('w-rag-input').value.trim();
+      const ans = document.getElementById('w-rag-answer');
+      if (q.toLowerCase().includes('flood')) {
+        ans.textContent = 'There is no river flood risk in Bogura this week as Jamuna and Karatoya water levels are 2.4m below the danger mark. However, low-lying potato fields may experience minor waterlogging after tomorrow’s 18mm rain.';
+      } else if (q.includes('কুয়াশা')) {
+        ans.textContent = 'ঘন কুয়াশা ও শৈত্যপ্রবাহে বোরো ধানের বীজতলা রাতে স্বচ্ছ পলিথিন দিয়ে ঢেকে রাখুন এবং সকালে পলিথিন সরিয়ে কঞ্চি বা দড়ি টেনে চারার পাতায় জমে থাকা শিশির ঝরিয়ে দিন।';
+      } else {
+        ans.textContent = 'আগামীকাল বিকেলে বৃষ্টির পূর্বাভাস থাকায় আজ ইউরিয়া বা অন্য কোনো সার প্রয়োগ করবেন না—বৃষ্টির পানিতে সার ধুয়ে নষ্ট হয়ে যাবে। সোমবার বৃষ্টি থামার পর সার দিন।';
+      }
+      if (!preset) document.getElementById('w-rag-input').value = '';
+    }
+
+    function speakWeatherAssistant() {
+      const text = document.getElementById('w-rag-answer').textContent;
+      if ('speechSynthesis' in window) {
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'bn-BD';
+        window.speechSynthesis.speak(utter);
+      }
+      alert('🎙️ বাংলা আবহাওয়া পরামর্শ:\n' + text);
+    }
+  </script>
+</body>
+</html>

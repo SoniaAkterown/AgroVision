@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="bn" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CropShield AI — Plant Disease & Pest Intelligence</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Hind Siliguri', 'sans-serif'],
+            bangla: ['Hind Siliguri', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-bangla transition-colors duration-200">
+
+  <!-- TOPBAR -->
+  <header class="sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <a href="index.html" class="flex items-center gap-2 font-bold text-lg text-emerald-700 dark:text-emerald-400">
+        <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-base">🌱</span>
+        AgroVision AI
+      </a>
+      <span class="hidden sm:inline-block text-slate-300 dark:text-slate-700">|</span>
+      <span class="px-3 py-1 rounded-lg bg-rose-100/80 dark:bg-rose-900/30 text-rose-800 dark:text-rose-300 text-xs font-bold">
+        🛡️ CropShield AI — Plant Disease & Pest Intelligence
+      </span>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button onclick="document.documentElement.classList.toggle('dark')" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs" title="Toggle Theme">🌓</button>
+      <a href="farmer.html" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Farmer Hub</a>
+      <a href="index.html" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-semibold hover:bg-rose-700">হোম</a>
+    </div>
+  </header>
+
+  <div class="max-w-[1440px] mx-auto grid lg:grid-cols-12 min-h-[calc(100vh-57px)]">
+    
+    <!-- LEFT NAVIGATION SIDEBAR (ONLY YOUR 12 SPECIFIED ITEMS) -->
+    <aside class="lg:col-span-3 xl:col-span-2 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-2.5 space-y-1 overflow-y-auto">
+      <p class="px-3 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">CropShield AI</p>
+
+      <button onclick="openCSTab('disease')" id="nav-disease" class="cs-nav w-full text-left px-3 py-2 rounded-xl text-xs font-bold bg-rose-600 text-white flex items-center gap-2 transition">
+        <span></span> AI-Based Plant Disease Detection
+      </button>
+
+      <button onclick="openCSTab('pest')" id="nav-pest" class="cs-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> AI-Based Pest Detection
+      </button>
+
+      <button onclick="openCSTab('severity')" id="nav-severity" class="cs-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> Disease Severity Assessment
+      </button>
+
+      <button onclick="openCSTab('diagnosis')" id="nav-diagnosis" class="cs-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> AI Disease Diagnosis & Explanation
+      </button>
+
+      <button onclick="openCSTab('treatment')" id="nav-treatment" class="cs-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> AI Treatment & Prevention Recommendation
+      </button>
+
+      <button onclick="openCSTab('risk')" id="nav-risk" class="cs-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> AI Disease Risk Prediction
+      </button>
+
+      <button onclick="openCSTab('segmentation')" id="nav-segmentation" class="cs-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> Leaf Image Segmentation & Detection
+      </button>
+
+      <button onclick="openCSTab('multicrop')" id="nav-multicrop" class="cs-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> Multi-Crop Disease Scanner
+      </button>
+
+      <button onclick="openCSTab('history')" id="nav-history" class="cs-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> Historical Disease Tracking
+      </button>
+
+      <button onclick="openCSTab('report')" id="nav-report" class="cs-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> AI-Generated Disease Report
+      </button>
+
+      <button onclick="openCSTab('assistant')" id="nav-assistant" class="cs-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span>🎙️</span> AI Pest & Disease Assistant
+      </button>
+
+      <button onclick="openCSTab('kb')" id="nav-kb" class="cs-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span>📚</span> Disease & Pest Knowledge Base
+      </button>
+    </aside>
+
+    <!-- MAIN CONTENT WORKSPACE -->
+    <main class="lg:col-span-9 xl:col-span-10 p-5 md:p-7">
+
+      <!-- =========================================================
+           1. AI-BASED PLANT DISEASE DETECTION
+      ========================================================== -->
+      <section id="sec-disease" class="cs-sec space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-rose-600 dark:text-rose-400"> AI-Based Plant Disease Detection</h1>
+            <p class="text-xs text-slate-500">Healthy vs Diseased Detection • Multi-Class Disease Classification • Confidence Score • Multiple Leaf Analysis</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 text-xs font-bold">
+            Model: PhytoSpec-ViT v3 (97.2% Top-1)
+          </span>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+            <h2 class="font-bold text-base">আক্রান্ত পাতার ছবি Upload করুন (Single / Multiple Leaves)</h2>
+            <label class="block p-6 border-2 border-dashed border-rose-400 rounded-2xl text-center cursor-pointer hover:bg-rose-50/40 dark:hover:bg-slate-800/50 transition">
+              <div class="text-4xl mb-2">📸</div>
+              <p class="font-bold text-sm">এক বা একাধিক পাতার ছবি সিলেক্ট করুন</p>
+              <p class="text-xs text-slate-500 mt-1">JPG, PNG, WEBP সমর্থিত</p>
+              <input type="file" accept="image/*" multiple onchange="handleLeafUpload(event)" class="hidden" />
+            </label>
+
+            <div class="space-y-1.5 text-xs">
+              <p class="font-semibold text-slate-500">দ্রুত নমুনা স্ক্যান করুন (Sample Leaf Scans):</p>
+              <div class="grid grid-cols-3 gap-2">
+                <button onclick="selectDiseaseCase('blast')" class="p-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-rose-500 font-semibold">🌾 ধানের ব্লাস্ট</button>
+                <button onclick="selectDiseaseCase('blight')" class="p-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-rose-500 font-semibold">🥔 আলুর ব্লাইট</button>
+                <button onclick="selectDiseaseCase('healthy')" class="p-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-emerald-500 font-semibold">🌿 সুস্থ পাতা</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4 text-xs">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+              <h2 class="font-bold text-base">AI Classification ফলাফল</h2>
+              <span id="det-status-badge" class="px-3 py-1 rounded-full bg-rose-600 text-white font-bold">Diseased (আক্রান্ত)</span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800">
+                <p class="text-slate-500">Crop-Specific Detection</p>
+                <p id="det-crop" class="text-base font-bold mt-0.5">ব্রি ধান-২৮ (Rice)</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800">
+                <p class="text-slate-500">Detected Disease Class</p>
+                <p id="det-name" class="text-base font-bold text-rose-600 mt-0.5">Rice Leaf Blast</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800">
+                <p class="text-slate-500">Disease Confidence Score</p>
+                <p id="det-conf" class="text-base font-extrabold text-emerald-600 mt-0.5">96.8%</p>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 space-y-1.5">
+              <p class="font-bold text-slate-500">Multi-Class Probability Distribution:</p>
+              <div class="flex justify-between"><span>1. Rice Leaf Blast (পাতার ব্লাস্ট রোগ)</span><strong>96.8%</strong></div>
+              <div class="flex justify-between text-slate-500"><span>2. Brown Spot (বাদামী দাগ রোগ)</span><span>2.1%</span></div>
+              <div class="flex justify-between text-slate-500"><span>3. Healthy Leaf (সুস্থ পাতা)</span><span>1.1%</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           2. AI-BASED PEST DETECTION
+      ========================================================== -->
+      <section id="sec-pest" class="cs-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-amber-600 dark:text-amber-400">AI-Based Pest Detection</h1>
+            <p class="text-xs text-slate-500">Insect Pest Identification • Pest Species Classification • Pest Damage & Risk Assessment</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 text-xs font-bold">
+            YOLOv11-Agri Pest Detector
+          </span>
+        </div>
+
+        <div class="grid md:grid-cols-12 gap-6 text-xs">
+          <div class="md:col-span-5 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+            <h2 class="font-bold text-base">পোকা বা আক্রান্ত ডগার ছবি দিন</h2>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="selectPestCase('bph')" class="p-3 rounded-xl border border-amber-400 bg-amber-50/50 dark:bg-slate-800 font-bold text-left">🦗 বাদামী গাছফড়িং (BPH)</button>
+              <button onclick="selectPestCase('borer')" class="p-3 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-amber-400 font-bold text-left">🐛 মাজরা পোকা (Stem Borer)</button>
+              <button onclick="selectPestCase('fruitfly')" class="p-3 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-amber-400 font-bold text-left">🪰 ফলের মাছি পোকা</button>
+              <button onclick="selectPestCase('aphid')" class="p-3 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-amber-400 font-bold text-left">🐞 জাব পোকা (Aphids)</button>
+            </div>
+          </div>
+
+          <div class="md:col-span-7 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+            <div class="flex justify-between items-center">
+              <h3 id="pest-title" class="text-lg font-bold text-amber-600">বাদামী গাছফড়িং (Brown Planthopper — BPH)</h3>
+              <span id="pest-conf" class="px-3 py-1 rounded-full bg-emerald-600 text-white font-bold">Confidence: 95.4%</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800"><span class="text-slate-500">Species Classification:</span><br><strong id="pest-species">Nilaparvata lugens (ফড়িং বর্গ)</strong></div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800"><span class="text-slate-500">Pest Risk Assessment:</span><br><strong id="pest-risk" class="text-rose-600">উচ্চ ঝুঁকি (Hopperburn হতে পারে)</strong></div>
+            </div>
+            <p id="pest-damage" class="p-3.5 rounded-xl bg-amber-50/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+              <strong>ক্ষতির ধরন (Pest Damage Identification):</strong> পোকাটি ধান গাছের গোড়ায় বসে রস শুষে খায়, ফলে গাছ দূর থেকে পুড়ে যাওয়ার মতো (Hopperburn) হলুদ হয়ে শুকিয়ে মারা যায়।
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           3. DISEASE SEVERITY ASSESSMENT
+      ========================================================== -->
+      <section id="sec-severity" class="cs-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-rose-600 dark:text-rose-400">Disease Severity Assessment</h1>
+            <p class="text-xs text-slate-500">Leaf Damage Percentage • Infected vs Healthy Area • Disease Stage (Mild / Moderate / Severe) • Multi-Leaf Comparison</p>
+          </div>
+          <span id="sev-badge" class="px-3.5 py-1.5 rounded-full bg-amber-500 text-slate-950 text-xs font-bold">
+            Stage 2: Moderate Severity (মাঝারি আক্রান্ত)
+          </span>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4 text-xs">
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Infected Area Percentage (আক্রান্ত অংশ)</p>
+            <p id="sev-infected" class="text-3xl font-extrabold text-rose-600 mt-1">28.4%</p>
+            <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full mt-2"><div class="h-2.5 bg-rose-600 rounded-full" style="width: 28.4%"></div></div>
+          </div>
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Healthy Area Detection (সুস্থ অংশ)</p>
+            <p id="sev-healthy" class="text-3xl font-extrabold text-emerald-600 mt-1">71.6%</p>
+            <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full mt-2"><div class="h-2.5 bg-emerald-600 rounded-full" style="width: 71.6%"></div></div>
+          </div>
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Disease Stage Classification</p>
+            <p class="text-lg font-bold text-amber-600 mt-1">Stage II — Active Lesion Expansion</p>
+            <p class="text-slate-400 mt-1">আগামী ৪৮ ঘণ্টার মধ্যে স্প্রে করলে ৮৫% ফলন রক্ষা সম্ভব।</p>
+          </div>
+        </div>
+
+        <!-- Multiple Leaf Severity Comparison -->
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3 text-xs">
+          <h2 class="font-bold text-base">Multiple Leaf Severity Comparison (মাঠের ৩টি নমুনা পাতার তুলনা)</h2>
+          <div class="grid sm:grid-cols-3 gap-3">
+            <div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-slate-800 border border-emerald-400"><strong>পাতা-০১ (উত্তর প্লট):</strong> ৮% আক্রান্ত • <span class="text-emerald-600 font-bold">Mild (প্রাথমিক)</span></div>
+            <div class="p-3 rounded-xl bg-amber-50/70 dark:bg-slate-800 border border-amber-400"><strong>পাতা-০২ (মধ্য প্লট):</strong> ২৮.৪% আক্রান্ত • <span class="text-amber-600 font-bold">Moderate (মাঝারি)</span></div>
+            <div class="p-3 rounded-xl bg-rose-50/70 dark:bg-slate-800 border border-rose-400"><strong>পাতা-০৩ (দক্ষিণ প্লট):</strong> ৫৪% আক্রান্ত • <span class="text-rose-600 font-bold">Severe (তীব্র)</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           4. AI DISEASE DIAGNOSIS & EXPLANATION
+      ========================================================== -->
+      <section id="sec-diagnosis" class="cs-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h1 class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">AI Disease Diagnosis & Explanation</h1>
+          <p class="text-xs text-slate-500">Symptoms • Possible Causes • Disease Development • Environmental Risk Factors • Visual Evidence & Similar Disease Comparison</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-5 text-xs">
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2.5">
+            <h2 class="font-bold text-base text-rose-600">রোগের নাম: ধানের পাতার ব্লাস্ট (Rice Leaf Blast)</h2>
+            <p><strong>1. Disease Symptoms (লক্ষণসমূহ):</strong> পাতার ওপর চোখের মতো বা মাকু আকৃতির (Diamond/Spindle-shaped) দাগ দেখা যায়, যার মাঝখানটা ধূসর বা সাদাটে এবং কিনারা বাদামী রঙের হয়।</p>
+            <p><strong>2. Possible Causes (সম্ভাব্য কারণ):</strong> <em>Pyricularia oryzae</em> নামক ছত্রাকের আক্রমণে এই রোগ হয়। জমিতে অতিরিক্ত ইউরিয়া সার প্রয়োগ ও নাইট্রোজেনের আধিক্য এর প্রধান কারণ।</p>
+            <p><strong>3. Disease Development (রোগের বিস্তার):</strong> বাতাসের মাধ্যমে ছত্রাকের স্পোর এক গাছ থেকে অন্য গাছে ছড়ায় এবং পাতার শিশিরে ৬–৮ ঘণ্টা আর্দ্র থাকলে দ্রুত অঙ্কুরোদগম হয়ে দাগ বড় করে।</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2.5">
+            <h2 class="font-bold text-base text-indigo-600">পরিবেশগত ঝুঁকি ও সদৃশ রোগের তুলনা</h2>
+            <p><strong>4. Environmental Risk Factors:</strong> রাতের তাপমাত্রা ২০–২৪°C, দিনের তাপমাত্রা ২৮–৩০°C এবং বাতাসের আপেক্ষিক আর্দ্রতা ৮৫% এর বেশি থাকলে রোগ মহামারী আকার ধারণ করে।</p>
+            <p><strong>5. Identification Evidence:</strong> পাতার মধ্যশিরার সমান্তরালে চোখা প্রান্তবিশিষ্ট ধূসর কেন্দ্রযুক্ত দাগ (Brown Spot-এর মতো গোলাকার নয়)।</p>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800">
+              <strong>6. Similar Disease Comparison:</strong><br>
+              • <strong>Rice Blast:</strong> চোখের মতো মাকু আকৃতির দাগ (মাঝে ধূসর)।<br>
+              • <strong>Brown Spot:</strong> তিলের দানার মতো ছোট গোলাকার গাঢ় বাদামী দাগ।
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           5. AI TREATMENT & PREVENTION RECOMMENDATION
+      ========================================================== -->
+      <section id="sec-treatment" class="cs-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h1 class="text-2xl font-bold text-emerald-700 dark:text-emerald-400">AI Treatment & Prevention Recommendation</h1>
+          <p class="text-xs text-slate-500">Organic & Chemical Control • Preventive Measures • Integrated Pest Management (IPM) • Safe Pesticide Usage & Schedule</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-5 text-xs">
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-500/40 space-y-2.5">
+            <h2 class="font-bold text-base text-emerald-600">🌿 জৈব ও সমন্বিত বালাই ব্যবস্থাপনা (Organic & IPM)</h2>
+            <p>• <strong>সার ব্যবস্থাপনা:</strong> আক্রান্ত জমিতে ইউরিয়া সার প্রয়োগ সাময়িক বন্ধ রাখুন এবং বিঘা প্রতি ৫–৭ কেজি পটাশ (MoP) সার উপরি প্রয়োগ করুন।</p>
+            <p>• <strong>পানি ব্যবস্থাপনা:</strong> জমিতে সবসময় ২–৩ ইঞ্চি পানি ধরে রাখুন, জমি শুকিয়ে গেলে ব্লাস্ট রোগ দ্রুত বাড়ে।</p>
+            <p>• <strong>জৈব ছত্রাকনাশক:</strong> প্রাথমিক অবস্থায় <em>Trichoderma viride</em> বা নিম তেল স্প্রে করুন।</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-sky-500/40 space-y-2.5">
+            <h2 class="font-bold text-base text-sky-600">💊 অনুমোদিত রাসায়নিক ও নিরাপদ স্প্রে গাইড</h2>
+            <p>• <strong>ছত্রাকনাশক (Chemical Control):</strong> ট্রাইসাইক্লাজল গ্রুপের ছত্রাকনাশক (যেমন: ট্রুপার ৭৫ ডব্লিউপি / দিপা ৭৫ ডব্লিউপি) প্রতি লিটার পানিতে ০.৮ গ্রাম মিশিয়ে বিকেলে স্প্রে করুন।</p>
+            <p>• <strong>Treatment Schedule:</strong> প্রথম স্প্রে করার ৭–১০ দিন পর রোগের প্রকোপ থাকলে দ্বিতীয়বার স্প্রে করুন।</p>
+            <p class="text-rose-600 font-semibold">⚠️ Safe Pesticide Guidance: স্প্রে করার সময় মাস্ক ও গ্লাভস পরুন এবং ফসল কাটার অন্তত ১৫ দিন আগে স্প্রে বন্ধ করুন।</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           6. AI DISEASE RISK PREDICTION
+      ========================================================== -->
+      <section id="sec-risk" class="cs-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-amber-600 dark:text-amber-400">AI Disease Risk Prediction (Weather-Driven)</h1>
+            <p class="text-xs text-slate-500">Temperature, Humidity & Rainfall-Based Risk Analysis • Seasonal & Crop-Wise Risk • Early Disease Warning</p>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-full bg-rose-600 text-white text-xs font-bold">
+            ⚠️ Early Disease Warning: High Fungal Risk (78%)
+          </span>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Humidity-Based Risk Analysis</p>
+            <p class="text-2xl font-bold text-rose-600 mt-1">৮৬% আর্দ্রতা</p>
+            <p class="text-slate-400 mt-1">ছত্রাকজনিত রোগ বিস্তারের উচ্চ ঝুঁকি</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Temperature-Based Risk</p>
+            <p class="text-2xl font-bold text-amber-600 mt-1">২২°C – ২৯°C</p>
+            <p class="text-slate-400 mt-1">ব্লাস্ট ও লেট ব্লাইটের অনুকূল তাপমাত্রা</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Rainfall & Dew Risk</p>
+            <p class="text-2xl font-bold text-sky-600 mt-1">কুয়াশা ও শিশির</p>
+            <p class="text-slate-400 mt-1">সকালে পাতায় দীর্ঘক্ষণ শিশির জমে থাকছে</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Crop-Wise Susceptibility</p>
+            <p class="text-lg font-bold text-emerald-600 mt-1">ব্রি-২৮ ও ডায়মন্ড আলু</p>
+            <p class="text-slate-400 mt-1">রবি/বোরো মৌসুমে আগাম সতর্কতা জরুরি</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           7. LEAF IMAGE SEGMENTATION & DETECTION (COMPUTER VISION)
+      ========================================================== -->
+      <section id="sec-segmentation" class="cs-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-rose-600 dark:text-rose-400">Leaf Image Segmentation & Detection (Visual Heatmap)</h1>
+            <p class="text-xs text-slate-500">Diseased vs Healthy Region Segmentation • Disease Spot Localization • Multiple Spot Detection & Visual Heatmap</p>
+          </div>
+          <div class="flex gap-2 text-xs">
+            <button onclick="renderLeafCanvas('spots')" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white font-bold">🎯 Spot Localization</button>
+            <button onclick="renderLeafCanvas('heatmap')" class="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-bold">🔥 Visual Heatmap</button>
+            <button onclick="renderLeafCanvas('mask')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">🟩 Healthy vs Diseased Mask</button>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-6 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col items-center">
+            <canvas id="segCanvas" width="440" height="260" class="w-full max-w-[440px] rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-900"></canvas>
+            <p id="seg-caption" class="text-xs text-slate-500 mt-2">আক্রান্ত পাতার ওপর লাল বক্স দিয়ে ৪টি Disease Spot আলাদাভাবে Highlight করা হয়েছে</p>
+          </div>
+
+          <div class="lg:col-span-6 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3 text-xs">
+            <h2 class="font-bold text-base">Segmentation & Localization Metrics</h2>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3 rounded-xl bg-rose-50 dark:bg-slate-800"><span class="text-slate-500">Detected Disease Spots:</span><br><strong class="text-base text-rose-600">৪টি সক্রিয় ক্ষত (Lesions)</strong></div>
+              <div class="p-3 rounded-xl bg-emerald-50 dark:bg-slate-800"><span class="text-slate-500">Healthy Leaf Region:</span><br><strong class="text-base text-emerald-600">৭১.৬% সবুজ টিস্যু</strong></div>
+              <div class="p-3 rounded-xl bg-amber-50 dark:bg-slate-800"><span class="text-slate-500">Diseased Region Mask:</span><br><strong class="text-base text-amber-600">২৮.৪% আক্রান্ত অঞ্চল</strong></div>
+              <div class="p-3 rounded-xl bg-sky-50 dark:bg-slate-800"><span class="text-slate-500">Segmentation IoU Score:</span><br><strong class="text-base text-sky-600">0.91 (U-Net / SAM-Agri)</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           8. MULTI-CROP DISEASE SCANNER
+      ========================================================== -->
+      <section id="sec-multicrop" class="cs-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h1 class="text-2xl font-bold text-emerald-700 dark:text-emerald-400">Multi-Crop Disease Scanner (8 Crops Supported)</h1>
+          <p class="text-xs text-slate-500">Rice • Tomato • Potato • Wheat • Maize • Chili • Brinjal • Cucumber Unified AI Scanner</p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+          <button onclick="openCSTab('disease')" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 text-left space-y-1 transition">
+            <div class="text-2xl">🌾</div>
+            <h3 class="font-bold text-sm">Rice Disease Scanner</h3>
+            <p class="text-slate-500">Blast, Brown Spot, Bacterial Blight, Sheath Blight</p>
+          </button>
+          <button onclick="openCSTab('disease')" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-rose-500 text-left space-y-1 transition">
+            <div class="text-2xl">🍅</div>
+            <h3 class="font-bold text-sm">Tomato Disease Scanner</h3>
+            <p class="text-slate-500">Early/Late Blight, Leaf Curl Virus, Septoria Spot</p>
+          </button>
+          <button onclick="openCSTab('disease')" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-500 text-left space-y-1 transition">
+            <div class="text-2xl">🥔</div>
+            <h3 class="font-bold text-sm">Potato Disease Scanner</h3>
+            <p class="text-slate-500">Late Blight, Early Blight, Common Scab</p>
+          </button>
+          <button onclick="openCSTab('disease')" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-500 text-left space-y-1 transition">
+            <div class="text-2xl">🌾</div>
+            <h3 class="font-bold text-sm">Wheat Disease Scanner</h3>
+            <p class="text-slate-500">Wheat Blast, Leaf Rust, Loose Smut</p>
+          </button>
+          <button onclick="openCSTab('disease')" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-yellow-500 text-left space-y-1 transition">
+            <div class="text-2xl">🌽</div>
+            <h3 class="font-bold text-sm">Maize Disease Scanner</h3>
+            <p class="text-slate-500">Northern Leaf Blight, Common Rust, Gray Spot</p>
+          </button>
+          <button onclick="openCSTab('disease')" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-red-500 text-left space-y-1 transition">
+            <div class="text-2xl">🌶️</div>
+            <h3 class="font-bold text-sm">Chili Disease Scanner</h3>
+            <p class="text-slate-500">Anthracnose, Leaf Curl, Bacterial Wilt</p>
+          </button>
+          <button onclick="openCSTab('disease')" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-purple-500 text-left space-y-1 transition">
+            <div class="text-2xl">🍆</div>
+            <h3 class="font-bold text-sm">Brinjal Disease Scanner</h3>
+            <p class="text-slate-500">Phomopsis Blight, Fruit & Shoot Borer</p>
+          </button>
+          <button onclick="openCSTab('disease')" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-teal-500 text-left space-y-1 transition">
+            <div class="text-2xl">🥒</div>
+            <h3 class="font-bold text-sm">Cucumber Disease Scanner</h3>
+            <p class="text-slate-500">Downy Mildew, Powdery Mildew, Mosaic Virus</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           9. HISTORICAL DISEASE TRACKING
+      ========================================================== -->
+      <section id="sec-history" class="cs-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h1 class="text-2xl font-bold text-teal-600 dark:text-teal-400">Historical Disease & Pest Tracking</h1>
+          <p class="text-xs text-slate-500">Previous & Current Disease Reports • Severity Comparison • Treatment & Pest Detection History</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500">
+                <th class="py-3">তারিখ</th>
+                <th class="py-3">ফসল</th>
+                <th class="py-3">শনাক্তকৃত রোগ / পোকা</th>
+                <th class="py-3">আক্রমণের মাত্রা</th>
+                <th class="py-3">চিকিৎসা ও অগ্রগতি (Progress)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr>
+                <td class="py-3 font-bold">০৫ ডিসেম্বর ২০২৬ (বর্তমান)</td>
+                <td class="py-3">ব্রি ধান-২৮</td>
+                <td class="py-3 font-bold text-rose-600">Rice Leaf Blast</td>
+                <td class="py-3">Moderate (২৮.৪%)</td>
+                <td class="py-3 text-amber-600 font-bold">ট্রাইসাইক্লাজল স্প্রে নির্ধারিত</td>
+              </tr>
+              <tr>
+                <td class="py-3 font-bold">২২ নভেম্বর ২০২৬</td>
+                <td class="py-3">ব্রি ধান-২৮</td>
+                <td class="py-3 font-bold text-amber-600">বাদামী গাছফড়িং (BPH)</td>
+                <td class="py-3">Mild (১২%)</td>
+                <td class="py-3 text-emerald-600 font-bold">✓ সম্পূর্ণ নিয়ন্ত্রিত</td>
+              </tr>
+              <tr>
+                <td class="py-3 font-bold">১০ নভেম্বর ২০২৬</td>
+                <td class="py-3">ডায়মন্ড আলু</td>
+                <td class="py-3 font-bold text-rose-600">Potato Early Blight</td>
+                <td class="py-3">Moderate (২২%)</td>
+                <td class="py-3 text-emerald-600 font-bold">✓ সুস্থ হয়ে উঠেছে (৫% নিচে)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           10. AI-GENERATED DISEASE REPORT (PDF DOWNLOAD)
+      ========================================================== -->
+      <section id="sec-report" class="cs-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-rose-600 dark:text-rose-400">AI-Generated Disease Diagnostic Report</h1>
+            <p class="text-xs text-slate-500">Uploaded Image • Crop & Disease Name • Confidence • Severity • Infected % • Explanation & Treatment (PDF)</p>
+          </div>
+          <button onclick="window.print()" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl">
+            🖨️ Download / Print PDF Report
+          </button>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border-2 border-rose-500/40 space-y-4 text-xs">
+          <div class="flex flex-wrap justify-between items-center border-b border-slate-200 dark:border-slate-800 pb-3">
+            <div>
+              <h2 class="text-lg font-bold text-rose-600">CropShield AI — Official Plant Health Diagnostic Report</h2>
+              <p class="text-slate-500">Report ID: CS-2026-9914 • কৃষক: আব্দুল করিম • বগুড়া সদর</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-rose-600 text-white font-bold">Confidence: 96.8%</span>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-3">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800"><strong>Detected Crop:</strong> ব্রি ধান-২৮ (Rice)</div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800"><strong>Detected Disease:</strong> Rice Leaf Blast</div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800"><strong>Severity & Infected Area:</strong> Moderate (28.4%)</div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800 space-y-1.5">
+            <p><strong>Disease Explanation:</strong> <em>Pyricularia oryzae</em> ছত্রাকজনিত কারণে পাতায় চোখের মতো ধূসর কেন্দ্রযুক্ত দাগ সৃষ্টি হয়েছে।</p>
+            <p><strong>Treatment Recommendation:</strong> ট্রাইসাইক্লাজল ৭৫ ডব্লিউপি (০.৮ গ্রাম/লিটার পানি) বিকেলে স্প্রে করুন এবং ইউরিয়া প্রয়োগ সাময়িক বন্ধ রাখুন।</p>
+            <p><strong>Prevention Guidelines:</strong> জমিতে সুষম পটাশ সার ব্যবহার করুন এবং ২–৩ ইঞ্চি পানি ধরে রাখুন।</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           11. AI PEST & DISEASE ASSISTANT (BANGLA & ENGLISH RAG + VOICE)
+      ========================================================== -->
+      <section id="sec-assistant" class="cs-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-emerald-700 dark:text-emerald-400">AI Pest & Disease Assistant (Bangla + English RAG)</h1>
+            <p class="text-xs text-slate-500">বাংলা বা ইংরেজিতে প্রশ্ন করুন • Voice-Based Questions • BARC & DAE RAG Knowledge Base</p>
+          </div>
+          <button onclick="speakCSAssistant()" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold rounded-xl">
+            🎙️ উত্তরটি বাংলায় শুনুন (Voice)
+          </button>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800 space-y-2 text-xs min-h-[130px]">
+            <p class="font-bold text-rose-600">🛡️ CropShield RAG Assistant (BARC & DAE Verified):</p>
+            <p id="cs-rag-answer" class="leading-relaxed">
+              আসসালামু আলাইকুম! আপনার ধানের পাতায় ব্লাস্ট রোগ শনাক্ত হয়েছে। এখনই জমিতে ইউরিয়া সার দেওয়া বন্ধ করুন এবং বিকেলে প্রতি লিটার পানিতে ০.৮ গ্রাম ট্রাইসাইক্লাজল ছত্রাকনাশক মিশিয়ে স্প্রে করুন।
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2 text-xs">
+            <button onclick="askCSAssistant('ব্লাস্ট রোগের ওষুধ কী?')" class="px-3 py-1.5 rounded-lg bg-rose-50 dark:bg-slate-800 border border-rose-300 dark:border-slate-700 font-semibold">💊 ব্লাস্ট রোগের সঠিক ওষুধ কী?</button>
+            <button onclick="askCSAssistant('মাজরা পোকা দমন')" class="px-3 py-1.5 rounded-lg bg-rose-50 dark:bg-slate-800 border border-rose-300 dark:border-slate-700 font-semibold">🐛 ধানের মাজরা পোকা কীভাবে দমন করব?</button>
+            <button onclick="askCSAssistant('How to prevent tomato blight?')" class="px-3 py-1.5 rounded-lg bg-rose-50 dark:bg-slate-800 border border-rose-300 dark:border-slate-700 font-semibold">🇬🇧 How to prevent tomato blight?</button>
+          </div>
+
+          <div class="flex gap-2">
+            <input id="cs-rag-input" type="text" placeholder="বাংলা বা English-এ রোগ বা পোকা সম্পর্কে প্রশ্ন লিখুন..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+            <button onclick="askCSAssistant()" class="px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl shrink-0">
+              জিজ্ঞাসা করুন
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           12. DISEASE & PEST KNOWLEDGE BASE
+      ========================================================== -->
+      <section id="sec-kb" class="cs-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">Crop Disease & Pest Knowledge Base (Bangladesh Guidelines)</h1>
+            <p class="text-xs text-slate-500">Crop Disease Library • Pest Library • Symptoms & Treatment Database • Seasonal Info & BARC/DAE Guidelines</p>
+          </div>
+          <input id="kbSearch" type="text" onkeyup="filterKB()" placeholder="🔍 রোগ বা ফসলের নাম খুঁজুন..." class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs" />
+        </div>
+
+        <div id="kbGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+          <div class="kb-card p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-600 font-bold">ধান (Rice) • বোরো ও আমন</span>
+            <h3 class="font-bold text-sm">ধানের পাতার ব্লাস্ট (Rice Blast)</h3>
+            <p class="text-slate-500"><strong>লক্ষণ:</strong> পাতায় চোখের মতো ধূসর কেন্দ্রযুক্ত দাগ।</p>
+            <p class="text-slate-500"><strong>BARC গাইডলাইন:</strong> ইউরিয়া কমানো ও ট্রাইসাইক্লাজল স্প্রে।</p>
+          </div>
+
+          <div class="kb-card p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-600 font-bold">আলু (Potato) • রবি মৌসুম</span>
+            <h3 class="font-bold text-sm">আলুর নাবি ধ্বসা (Late Blight)</h3>
+            <p class="text-slate-500"><strong>লক্ষণ:</strong> পাতার কিনারায় পানিভেজা কালচে পচন ও নিচে সাদা ছত্রাক।</p>
+            <p class="text-slate-500"><strong>DAE গাইডলাইন:</strong> কুয়াশাচ্ছন্ন আবহাওয়ায় ম্যানকোজেব + মেটালাক্সিল স্প্রে।</p>
+          </div>
+
+          <div class="kb-card p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <span class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-600 font-bold">ধান (Rice) • ক্ষতিকর পোকা</span>
+            <h3 class="font-bold text-sm">বাদামী গাছফড়িং (BPH)</h3>
+            <p class="text-slate-500"><strong>লক্ষণ:</strong> গাছের গোড়ায় ফড়িং ও দূর থেকে বাজপোড়া দাগ।</p>
+            <p class="text-slate-500"><strong>IPM গাইডলাইন:</strong> জমির পানি সরিয়ে দেওয়া ও আলোক ফাঁদ ব্যবহার।</p>
+          </div>
+
+          <div class="kb-card p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-600 font-bold">টমেটো (Tomato) • সব মৌসুম</span>
+            <h3 class="font-bold text-sm">পাতা কোঁকড়ানো ভাইরাস (Leaf Curl)</h3>
+            <p class="text-slate-500"><strong>লক্ষণ:</strong> পাতা কুঁকড়ে ছোট হয়ে যাওয়া ও গাছ খর্বাকৃতি হওয়া।</p>
+            <p class="text-slate-500"><strong>BARC গাইডলাইন:</strong> বাহক সাদা মাছি দমনে হলুদ আঠালো ফাঁদ ব্যবহার।</p>
+          </div>
+
+          <div class="kb-card p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <span class="px-2 py-0.5 rounded bg-purple-500/15 text-purple-600 font-bold">বেগুন (Brinjal) • ক্ষতিকর পোকা</span>
+            <h3 class="font-bold text-sm">ডগা ও ফল ছিদ্রকারী পোকা</h3>
+            <p class="text-slate-500"><strong>লক্ষণ:</strong> কচি ডগা নেতিয়ে পড়া এবং ফলের ভেতর ছিদ্র।</p>
+            <p class="text-slate-500"><strong>IPM গাইডলাইন:</strong> সেক্স ফেরোমন ফাঁদ ব্যবহার ও আক্রান্ত ডগা অপসারণ।</p>
+          </div>
+
+          <div class="kb-card p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <span class="px-2 py-0.5 rounded bg-teal-500/15 text-teal-600 font-bold">গম (Wheat) • রবি মৌসুম</span>
+            <h3 class="font-bold text-sm">গমের ব্লাস্ট (Wheat Blast)</h3>
+            <p class="text-slate-500"><strong>লক্ষণ:</strong> গমের শীষ আংশিক বা সম্পূর্ণ সাদা হয়ে শুকিয়ে যাওয়া।</p>
+            <p class="text-slate-500"><strong>BARC গাইডলাইন:</strong> প্রতিরোধী জাত বারি গম-৩৩ চাষ ও বীজ শোধন।</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // Sidebar Tab Switcher
+    function openCSTab(tabId) {
+      document.querySelectorAll('.cs-sec').forEach(s => s.classList.add('hidden'));
+      const target = document.getElementById('sec-' + tabId);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.cs-nav').forEach(btn => {
+        btn.className = 'cs-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition';
+      });
+      const active = document.getElementById('nav-' + tabId);
+      if (active) {
+        active.className = 'cs-nav w-full text-left px-3 py-2 rounded-xl text-xs font-bold bg-rose-600 text-white flex items-center gap-2 transition';
+      }
+      if (tabId === 'segmentation') renderLeafCanvas('spots');
+    }
+
+    // Section 1: Disease Detection Cases
+    function selectDiseaseCase(type) {
+      if (type === 'healthy') {
+        document.getElementById('det-status-badge').textContent = 'Healthy (সুস্থ পাতা)';
+        document.getElementById('det-status-badge').className = 'px-3 py-1 rounded-full bg-emerald-600 text-white font-bold';
+        document.getElementById('det-crop').textContent = 'ব্রি ধান-২৮ (Rice)';
+        document.getElementById('det-name').textContent = 'Healthy Leaf (কোনো রোগ নেই)';
+        document.getElementById('det-name').className = 'text-base font-bold text-emerald-600 mt-0.5';
+        document.getElementById('det-conf').textContent = '99.1%';
+      } else if (type === 'blight') {
+        document.getElementById('det-status-badge').textContent = 'Diseased (আক্রান্ত)';
+        document.getElementById('det-status-badge').className = 'px-3 py-1 rounded-full bg-rose-600 text-white font-bold';
+        document.getElementById('det-crop').textContent = 'ডায়মন্ড আলু (Potato)';
+        document.getElementById('det-name').textContent = 'Potato Late Blight';
+        document.getElementById('det-name').className = 'text-base font-bold text-rose-600 mt-0.5';
+        document.getElementById('det-conf').textContent = '95.9%';
+      } else {
+        document.getElementById('det-status-badge').textContent = 'Diseased (আক্রান্ত)';
+        document.getElementById('det-status-badge').className = 'px-3 py-1 rounded-full bg-rose-600 text-white font-bold';
+        document.getElementById('det-crop').textContent = 'ব্রি ধান-২৮ (Rice)';
+        document.getElementById('det-name').textContent = 'Rice Leaf Blast';
+        document.getElementById('det-name').className = 'text-base font-bold text-rose-600 mt-0.5';
+        document.getElementById('det-conf').textContent = '96.8%';
+      }
+    }
+
+    function handleLeafUpload(e) {
+      if (e.target.files && e.target.files.length > 0) selectDiseaseCase('blast');
+    }
+
+    // Section 2: Pest Detection Cases
+    function selectPestCase(pest) {
+      const data = {
+        bph: { title: 'বাদামী গাছফড়িং (Brown Planthopper — BPH)', conf: 'Confidence: 95.4%', sp: 'Nilaparvata lugens (ফড়িং বর্গ)', risk: 'উচ্চ ঝুঁকি (Hopperburn হতে পারে)', dmg: 'ক্ষতির ধরন: পোকাটি ধান গাছের গোড়ায় বসে রস শুষে খায়, ফলে গাছ পুড়ে যাওয়ার মতো হলুদ হয়ে শুকিয়ে যায়।' },
+        borer: { title: 'হলুদ মাজরা পোকা (Yellow Stem Borer)', conf: 'Confidence: 94.1%', sp: 'Scirpophaga incertulas', risk: 'মাঝারি-উচ্চ ঝুঁকি (মরা ডিগ ও সাদা শীষ)', dmg: 'ক্ষতির ধরন: কীড়া কাণ্ডের ভেতরে ঢুকে মাঝখানের ডগা খেয়ে ফেলে, ফলে কুশি পর্যায়ে মরা ডিগ ও শীষ পর্যায়ে সাদা শীষ হয়।' },
+        fruitfly: { title: 'ফলের মাছি পোকা (Cucurbit Fruit Fly)', conf: 'Confidence: 96.2%', sp: 'Zeugodacus cucurbitae', risk: 'উচ্চ ঝুঁকি (ফল পচে ঝরে যাওয়া)', dmg: 'ক্ষতির ধরন: স্ত্রী মাছি কচি ফলের গায়ে ডিম পাড়ে এবং কীড়া ভেতরের শাঁস খেয়ে ফল পচিয়ে ফেলে।' },
+        aphid: { title: 'জাব পোকা (Aphids)', conf: 'Confidence: 93.7%', sp: 'Aphis gossypii', risk: 'মাঝারি ঝুঁকি (ভাইরাস রোগ ছড়ায়)', dmg: 'ক্ষতির ধরন: কচি পাতা ও ডগার রস শুষে নেয় এবং পাতায় সুটি মোল্ড ছত্রাক জন্মায়।' }
+      };
+      const d = data[pest] || data.bph;
+      document.getElementById('pest-title').textContent = d.title;
+      document.getElementById('pest-conf').textContent = d.conf;
+      document.getElementById('pest-species').textContent = d.sp;
+      document.getElementById('pest-risk').textContent = d.risk;
+      document.getElementById('pest-damage').innerHTML = `<strong>${d.dmg.split(':')[0]}:</strong>${d.dmg.split(':')[1]}`;
+    }
+
+    // Section 7: Interactive Leaf Image Segmentation & Heatmap Canvas
+    function renderLeafCanvas(mode) {
+      const canvas = document.getElementById('segCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Draw Leaf Shape
+      ctx.fillStyle = mode === 'mask' ? '#10b981' : '#15803d';
+      ctx.beginPath();
+      ctx.moveTo(50, 130);
+      ctx.quadraticCurveTo(220, 20, 390, 130);
+      ctx.quadraticCurveTo(220, 240, 50, 130);
+      ctx.fill();
+
+      // Central Vein
+      ctx.strokeStyle = '#86efac';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(55, 130);
+      ctx.lineTo(385, 130);
+      ctx.stroke();
+
+      // Disease Spots Coordinates
+      const spots = [
+        { x: 145, y: 105, rx: 22, ry: 11 },
+        { x: 225, y: 148, rx: 28, ry: 13 },
+        { x: 295, y: 112, rx: 19, ry: 10 },
+        { x: 185, y: 120, rx: 16, ry: 9 }
+      ];
+
+      spots.forEach((s, idx) => {
+        if (mode === 'heatmap') {
+          const grad = ctx.createRadialGradient(s.x, s.y, 2, s.x, s.y, s.rx + 12);
+          grad.addColorStop(0, 'rgba(239, 68, 68, 0.95)');
+          grad.addColorStop(0.6, 'rgba(245, 158, 11, 0.75)');
+          grad.addColorStop(1, 'rgba(16, 185, 129, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.rx + 12, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          // Lesion spot
+          ctx.fillStyle = mode === 'mask' ? '#ef4444' : '#d6d3d1';
+          ctx.beginPath();
+          ctx.ellipse(s.x, s.y, s.rx, s.ry, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (mode === 'spots') {
+            ctx.strokeStyle = '#ef4444';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(s.x - s.rx - 4, s.y - s.ry - 4, (s.rx + 4) * 2, (s.ry + 4) * 2);
+            ctx.fillStyle = '#ef4444';
+            ctx.font = 'bold 10px sans-serif';
+            ctx.fillText(`Spot #${idx + 1}`, s.x - s.rx - 4, s.y - s.ry - 7);
+          }
+        }
+      });
+
+      const captions = {
+        spots: 'আক্রান্ত পাতার ওপর লাল বাউন্ডিং বক্স দিয়ে ৪টি Disease Spot আলাদাভাবে Highlight করা হয়েছে',
+        heatmap: 'Visual Disease Heatmap: লাল অংশে ছত্রাকের সংক্রমণ সবচেয়ে বেশি এবং হলুদ অংশে ছড়ানোর ঝুঁকি রয়েছে',
+        mask: 'Healthy vs Diseased Segmentation Mask: সবুজ অংশ (৭১.৬% সুস্থ) এবং লাল অংশ (২৮.৪% আক্রান্ত)'
+      };
+      document.getElementById('seg-caption').textContent = captions[mode];
+    }
+
+    // Section 11: Bangla & English RAG Assistant
+    function askCSAssistant(preset) {
+      const q = preset || document.getElementById('cs-rag-input').value.trim();
+      const ans = document.getElementById('cs-rag-answer');
+      if (q.toLowerCase().includes('tomato') || q.toLowerCase().includes('blight')) {
+        ans.textContent = 'To prevent Tomato Late Blight, ensure proper spacing for airflow, avoid overhead watering in the evening, and spray Mancozeb + Metalaxyl (2g/L water) preventively during foggy or humid weather.';
+      } else if (q.includes('মাজরা')) {
+        ans.textContent = 'মাজরা পোকা দমনে প্রাথমিক অবস্থায় মরা ডিগ তুলে ধ্বংস করুন, জমিতে ডালপালা পুঁতে পাখি বসার ব্যবস্থা করুন এবং আক্রমণ বেশি হলে কারটাপ বা ক্লোরানট্রানিলিপ্রোল গ্রুপের কীটনাশক অনুমোদিত মাত্রায় ব্যবহার করুন।';
+      } else {
+        ans.textContent = 'ধানের ব্লাস্ট রোগ দমনে প্রতি লিটার পানিতে ০.৮ গ্রাম ট্রাইসাইক্লাজল ৭৫ ডব্লিউপি (যেমন: ট্রুপার) মিশিয়ে বিকেলে স্প্রে করুন। পাশাপাশি সাময়িকভাবে ইউরিয়া সার বন্ধ রেখে পটাশ সার দিন।';
+      }
+      if (!preset) document.getElementById('cs-rag-input').value = '';
+    }
+
+    function speakCSAssistant() {
+      const text = document.getElementById('cs-rag-answer').textContent;
+      if ('speechSynthesis' in window) {
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'bn-BD';
+        window.speechSynthesis.speak(utter);
+      }
+      alert('🎙️ CropShield AI ভয়েস নির্দেশনা:\n' + text);
+    }
+
+    // Section 12: Knowledge Base Search Filter
+    function filterKB() {
+      const term = document.getElementById('kbSearch').value.toLowerCase();
+      document.querySelectorAll('.kb-card').forEach(card => {
+        card.classList.toggle('hidden', !card.textContent.toLowerCase().includes(term));
+      });
+    }
+  </script>
+</body>
+</html>

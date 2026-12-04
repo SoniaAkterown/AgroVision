@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="bn" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soil Intelligence Lab — AgroVision AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Hind Siliguri', 'sans-serif'],
+            bangla: ['Hind Siliguri', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-bangla transition-colors duration-200">
+
+  <!-- TOPBAR -->
+  <header class="sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <a href="index.html" class="flex items-center gap-2 font-bold text-lg text-emerald-700 dark:text-emerald-400">
+        <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-base">🌱</span>
+        AgroVision AI
+      </a>
+      <span class="hidden sm:inline-block text-slate-300 dark:text-slate-700">|</span>
+      <span class="px-3 py-1 rounded-lg bg-amber-100/80 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300 text-xs font-bold">
+        🧪 Soil & Fertilizer Intelligence Lab
+      </span>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button onclick="document.documentElement.classList.toggle('dark')" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs" title="Toggle Theme">🌓</button>
+      <a href="farmer.html" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Farmer Hub</a>
+      <a href="index.html" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">হোম</a>
+    </div>
+  </header>
+
+  <div class="max-w-[1440px] mx-auto grid lg:grid-cols-12 min-h-[calc(100vh-57px)]">
+    
+    <!-- LEFT NAVIGATION SIDEBAR (ONLY YOUR 8 SPECIFIED ITEMS) -->
+    <aside class="lg:col-span-3 xl:col-span-2 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-3 space-y-1.5">
+      <p class="px-3 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Soil & Fertilizer</p>
+
+      <button onclick="openSoilTab('analysis')" id="btn-analysis" class="soil-nav w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 text-white flex items-center gap-2 transition">
+        <span></span> Soil Analysis
+      </button>
+
+      <button onclick="openSoilTab('assessment')" id="btn-assessment" class="soil-nav w-full text-left px-3 py-2.5 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> AI Soil Health Assessment
+      </button>
+
+      <button onclick="openSoilTab('deficiency')" id="btn-deficiency" class="soil-nav w-full text-left px-3 py-2.5 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> Nutrient Deficiency Detection
+      </button>
+
+      <button onclick="openSoilTab('classification')" id="btn-classification" class="soil-nav w-full text-left px-3 py-2.5 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> Soil Classification
+      </button>
+
+      <button onclick="openSoilTab('salinity')" id="btn-salinity" class="soil-nav w-full text-left px-3 py-2.5 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> Soil Acidity & Salinity Analysis
+      </button>
+
+      <button onclick="openSoilTab('image')" id="btn-image" class="soil-nav w-full text-left px-3 py-2.5 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> Soil Sample Image Analysis
+      </button>
+
+      <button onclick="openSoilTab('history')" id="btn-history" class="soil-nav w-full text-left px-3 py-2.5 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> Historical Soil Health Comparison
+      </button>
+
+      <button onclick="openSoilTab('report')" id="btn-report" class="soil-nav w-full text-left px-3 py-2.5 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> AI-Generated Soil Health Report
+      </button>
+    </aside>
+
+    <!-- MAIN CONTENT AREA (SHOWS ONLY SELECTED ITEM) -->
+    <main class="lg:col-span-9 xl:col-span-10 p-5 md:p-7">
+
+      <!-- =========================================================
+           1. MULTI-PARAMETER SOIL ANALYSIS
+      ========================================================== -->
+      <section id="view-analysis" class="soil-view space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-emerald-700 dark:text-emerald-400">1. Multi-Parameter Soil Analysis</h1>
+            <p class="text-xs text-slate-500">NPK, pH, EC (লবণাক্ততা) এবং Soil Moisture-এর বিস্তারিত বিশ্লেষণ</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
+            জমি: বগুড়া সদর (২.৫ বিঘা)
+          </span>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6">
+          <!-- Input Panel -->
+          <div class="lg:col-span-6 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+            <h2 class="font-bold text-base">মাটির প্যারামিটার ইনপুট দিন (NPK, pH, EC, Moisture)</h2>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div>
+                <label class="font-semibold">নাইট্রোজেন (N) — ppm</label>
+                <input id="in-n" type="number" value="45" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold" />
+              </div>
+              <div>
+                <label class="font-semibold">ফসফরাস (P) — ppm</label>
+                <input id="in-p" type="number" value="22" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold" />
+              </div>
+              <div>
+                <label class="font-semibold">পটাশিয়াম (K) — ppm</label>
+                <input id="in-k" type="number" value="110" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold" />
+              </div>
+              <div>
+                <label class="font-semibold">মাটির pH মান (0–14)</label>
+                <input id="in-ph" type="number" step="0.1" value="6.4" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold" />
+              </div>
+              <div>
+                <label class="font-semibold">EC (Electrical Conductivity dS/m)</label>
+                <input id="in-ec" type="number" step="0.1" value="1.2" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold" />
+              </div>
+              <div>
+                <label class="font-semibold">Soil Moisture (আর্দ্রতা %)</label>
+                <input id="in-moisture" type="number" value="42" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-bold" />
+              </div>
+            </div>
+            <button onclick="runAllSoilCalculations()" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm transition">
+              সব প্যারামিটার বিশ্লেষণ করুন
+            </button>
+          </div>
+
+          <!-- Output Metrics -->
+          <div class="lg:col-span-6 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+            <h2 class="font-bold text-base">তাৎক্ষণিক প্যারামিটার স্ট্যাটাস</h2>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800">
+                <p class="text-slate-500">Nitrogen (N)</p>
+                <p id="out-n-status" class="text-base font-bold text-amber-600 mt-0.5">45 ppm (মাঝারি কম)</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800">
+                <p class="text-slate-500">Phosphorus (P) & Potassium (K)</p>
+                <p id="out-pk-status" class="text-base font-bold text-emerald-600 mt-0.5">P: 22 • K: 110 (আদর্শ)</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800">
+                <p class="text-slate-500">pH & EC Status</p>
+                <p id="out-phec-status" class="text-base font-bold text-emerald-600 mt-0.5">pH 6.4 • EC 1.2 dS/m</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800">
+                <p class="text-slate-500">Soil Moisture Level</p>
+                <p id="out-moist-status" class="text-base font-bold text-sky-600 mt-0.5">42% (ফসলের উপযোগী)</p>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-emerald-50/70 dark:bg-slate-800 border border-emerald-300 dark:border-slate-700 text-xs">
+              <p class="font-bold text-emerald-800 dark:text-emerald-400">সারসংক্ষেপ পরামর্শ:</p>
+              <p id="out-analysis-summary" class="mt-1 text-slate-600 dark:text-slate-300">মাটির pH, EC এবং আর্দ্রতা আদর্শ অবস্থায় আছে। শুধুমাত্র নাইট্রোজেনের (N) ঘাটতি পূরণে বিঘা প্রতি ১৭ কেজি ইউরিয়া সার প্রয়োগ করুন।</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           2. AI SOIL HEALTH ASSESSMENT
+      ========================================================== -->
+      <section id="view-assessment" class="soil-view hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h1 class="text-2xl font-bold text-emerald-700 dark:text-emerald-400">2. AI Soil Health Assessment</h1>
+          <p class="text-xs text-slate-500">সবগুলো রাসায়নিক ও ভৌত প্যারামিটার সমন্বয় করে ০–১০০ ভিত্তিক Soil Health Score তৈরি</p>
+        </div>
+
+        <div class="grid md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-5 p-6 rounded-2xl bg-white dark:bg-slate-900 border-2 border-emerald-500/40 text-center space-y-3">
+            <p class="text-xs uppercase tracking-wider text-slate-400 font-bold">Overall Soil Health Score</p>
+            <div id="health-score-num" class="text-6xl font-extrabold text-emerald-600">84<span class="text-2xl text-slate-400">/100</span></div>
+            <span id="health-score-grade" class="inline-block px-3.5 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold">Grade A — অত্যন্ত উর্বর মাটি</span>
+            <p class="text-xs text-slate-500">NPK ভারসাম্য, pH স্থিতিশীলতা এবং আর্দ্রতা সূচকের ভিত্তিতে গণনাকৃত</p>
+          </div>
+
+          <div class="md:col-span-7 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4 text-xs">
+            <h2 class="font-bold text-base">সাব-ইনডেক্স স্কোর বিশ্লেষণ</h2>
+            <div class="space-y-3">
+              <div>
+                <div class="flex justify-between mb-1"><span>পুষ্টি ভারসাম্য সূচক (Nutrient Balance Index)</span><strong>80%</strong></div>
+                <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full"><div class="h-2.5 bg-emerald-500 rounded-full" style="width: 80%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>অম্লতা ও লবণাক্ততা নিরাপত্তা (pH & EC Safety)</span><strong>92%</strong></div>
+                <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full"><div class="h-2.5 bg-sky-500 rounded-full" style="width: 92%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>মাটির আর্দ্রতা ও পানি ধারণক্ষমতা (Moisture Retention)</span><strong>85%</strong></div>
+                <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full"><div class="h-2.5 bg-teal-500 rounded-full" style="width: 85%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>জৈব পদার্থ সূচক (Organic Matter Health)</span><strong>76%</strong></div>
+                <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full"><div class="h-2.5 bg-amber-500 rounded-full" style="width: 76%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           3. NUTRIENT DEFICIENCY DETECTION
+      ========================================================== -->
+      <section id="view-deficiency" class="soil-view hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h1 class="text-2xl font-bold text-amber-600 dark:text-amber-400">3. Nutrient Deficiency Detection</h1>
+          <p class="text-xs text-slate-500">মাটিতে কোন কোন পুষ্টি উপাদানের ঘাটতি আছে তা শনাক্তকরণ এবং সঠিক সারের মাত্রা নির্ণয়</p>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-4 text-xs">
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-amber-400 space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-sm">নাইট্রোজেন (Nitrogen - N)</span>
+              <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-700 dark:text-amber-300 font-bold">ঘাটতি শনাক্ত (-১৮%)</span>
+            </div>
+            <p class="text-slate-500">বর্তমান মান: 45 ppm (আদর্শ: 55–75 ppm)</p>
+            <p class="font-semibold text-emerald-600 pt-1">সমাধান: বিঘা প্রতি ১৭ কেজি ইউরিয়া ২ কিস্তিতে প্রয়োগ করুন।</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-sm">ফসফরাস (Phosphorus - P)</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-600 font-bold">পর্যাপ্ত</span>
+            </div>
+            <p class="text-slate-500">বর্তমান মান: 22 ppm (আদর্শ: 18–25 ppm)</p>
+            <p class="font-semibold text-slate-600 dark:text-slate-300 pt-1">সমাধান: রক্ষণাবেক্ষণের জন্য শেষ চাষে ১০ কেজি TSP দিন।</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-sm">পটাশিয়াম (Potassium - K)</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-600 font-bold">পর্যাপ্ত</span>
+            </div>
+            <p class="text-slate-500">বর্তমান মান: 110 ppm (আদর্শ: 100–140 ppm)</p>
+            <p class="font-semibold text-slate-600 dark:text-slate-300 pt-1">সমাধান: দানা পুষ্ট করার জন্য বিঘা প্রতি ৭ কেজি MoP দিন।</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           4. SOIL CLASSIFICATION
+      ========================================================== -->
+      <section id="view-classification" class="soil-view hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h1 class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">4. Soil Classification</h1>
+          <p class="text-xs text-slate-500">মাটির কণার অনুপাত (বালি, পলি ও কাদা) বিশ্লেষণ করে মাটির শ্রেণি ও বুনট শনাক্তকরণ</p>
+        </div>
+
+        <div class="grid md:grid-cols-12 gap-6">
+          <div class="md:col-span-6 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4 text-xs">
+            <h2 class="font-bold text-base">মাটির বুনট (Soil Texture Triangle) বিশ্লেষণ</h2>
+            <div class="space-y-2.5">
+              <div>
+                <div class="flex justify-between mb-1"><span>বালি কণা (Sand %)</span><strong>42%</strong></div>
+                <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full"><div class="h-2.5 bg-amber-400 rounded-full" style="width: 42%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>পলি কণা (Silt %)</span><strong>38%</strong></div>
+                <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full"><div class="h-2.5 bg-emerald-500 rounded-full" style="width: 38%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>কাদা কণা (Clay %)</span><strong>20%</strong></div>
+                <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full"><div class="h-2.5 bg-indigo-500 rounded-full" style="width: 20%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="md:col-span-6 p-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-indigo-500/40 space-y-3 text-xs">
+            <span class="px-3 py-1 rounded-full bg-indigo-600 text-white font-bold">শনাক্তকৃত শ্রেণি: দোআঁশ মাটি (Loamy Soil)</span>
+            <h3 class="text-lg font-bold pt-1">বৈশিষ্ট্য ও উপযোগী ফসল</h3>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+              দোআঁশ মাটিতে বালি, পলি ও কাদার আদর্শ ভারসাম্য থাকায় এতে পানি নিষ্কাশন ও আর্দ্রতা ধারণক্ষমতা দুটোই চমৎকার থাকে। এই মাটিতে <strong>ব্রি ধান, আলু, গম, ভুট্টা এবং সব ধরনের শাকসবজি</strong> সর্বোচ্চ ফলন দেয়।
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           5. SOIL ACIDITY & SALINITY ANALYSIS
+      ========================================================== -->
+      <section id="view-salinity" class="soil-view hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h1 class="text-2xl font-bold text-rose-600 dark:text-rose-400">5. Soil Acidity & Salinity Analysis</h1>
+          <p class="text-xs text-slate-500">মাটির অম্লতা (Acidic pH) ও লবণাক্ততা (Saline EC) পরীক্ষা এবং সংশোধন গাইড</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 text-xs">
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+            <h2 class="font-bold text-base">🧪 অম্লতা পরীক্ষা (Acidity / pH Meter)</h2>
+            <p class="text-3xl font-extrabold text-emerald-600" id="sal-ph-display">pH 6.4 (নিরপেক্ষ ও নিরাপদ)</p>
+            <p class="text-slate-600 dark:text-slate-300">
+              <strong>গাইডলাইন:</strong> pH ৫.৮-এর নিচে নামলে মাটি অম্লীয় (Acidic) হয় এবং তখন ফসল রোপণের ১৫ দিন আগে প্রতি বিঘায় ১৩০ কেজি ডলোমাইট চুন (Lime) প্রয়োগ করতে হয়। বর্তমানে চুন দেওয়ার প্রয়োজন নেই।
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+            <h2 class="font-bold text-base">🌊 লবণাক্ততা পরীক্ষা (Salinity / EC Meter)</h2>
+            <p class="text-3xl font-extrabold text-sky-600" id="sal-ec-display">EC 1.2 dS/m (অ-লবণাক্ত)</p>
+            <p class="text-slate-600 dark:text-slate-300">
+              <strong>গাইডলাইন:</strong> EC ৪.০ dS/m-এর বেশি হলে মাটি লবণাক্ত (Saline) হিসেবে গণ্য হয়। লবণাক্ত জমিতে প্রতি বিঘায় ২০–২৫ কেজি জিপসাম, পর্যাপ্ত জৈব সার এবং লবণ-সহিষ্ণু জাত (যেমন: ব্রি ধান-৬৭) চাষ করতে হবে।
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           6. SOIL SAMPLE IMAGE ANALYSIS
+      ========================================================== -->
+      <section id="view-image" class="soil-view hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h1 class="text-2xl font-bold text-emerald-700 dark:text-emerald-400">6. Soil Sample Image Analysis (Computer Vision)</h1>
+          <p class="text-xs text-slate-500">মাটির নমুনার ছবি আপলোড করে মাটির ধরন, রঙ (Munsell Index), আর্দ্রতা ও লবণের আস্তরণ শনাক্তকরণ</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+            <label class="block p-6 border-2 border-dashed border-emerald-500 rounded-2xl text-center cursor-pointer hover:bg-emerald-50/40 dark:hover:bg-slate-800/50 transition">
+              <div class="text-4xl mb-2">📷</div>
+              <p class="font-bold text-sm">মাটির নমুনার ছবি তুলুন বা আপলোড করুন</p>
+              <p class="text-xs text-slate-500 mt-1">JPG / PNG ইমেজ সিলেক্ট করুন</p>
+              <input type="file" accept="image/*" onchange="analyzeSoilPhoto('loamy')" class="hidden" />
+            </label>
+
+            <div class="space-y-1.5 text-xs">
+              <p class="font-bold text-slate-500">অথবা স্যাম্পল ছবি দিয়ে পরীক্ষা করুন:</p>
+              <button onclick="analyzeSoilPhoto('loamy')" class="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-emerald-500 text-left font-semibold">🟫 স্যাম্পল ১: গাঢ় বাদামী দোআঁশ মাটি</button>
+              <button onclick="analyzeSoilPhoto('saline')" class="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-rose-500 text-left font-semibold">⬜ স্যাম্পল ২: সাদা লবণাক্ত ফাটল মাটি</button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4 text-xs">
+            <h2 class="font-bold text-base">ইমেজ অ্যানালাইসিস ফলাফল</h2>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800">
+                <p class="text-slate-500">সনাক্তকৃত মাটির ধরন</p>
+                <p id="img-soil-type" class="text-base font-bold text-emerald-600 mt-0.5">দোআঁশ মাটি (৯৪.২% নিশ্চিত)</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800">
+                <p class="text-slate-500">উপরিভাগের আর্দ্রতা</p>
+                <p id="img-soil-moist" class="text-base font-bold text-sky-600 mt-0.5">মাঝারি আর্দ্র (৪২%)</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800">
+                <p class="text-slate-500">Munsell Color & Organic Matter</p>
+                <p id="img-soil-om" class="text-base font-bold text-amber-600 mt-0.5">10YR 3/2 • জৈব পদার্থ ১.৮৫%</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800">
+                <p class="text-slate-500">Salinity Crusting Check</p>
+                <p id="img-soil-salt" class="text-base font-bold text-emerald-600 mt-0.5">কোনো লবণের আস্তরণ নেই</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           7. HISTORICAL SOIL HEALTH COMPARISON
+      ========================================================== -->
+      <section id="view-history" class="soil-view hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h1 class="text-2xl font-bold text-teal-600 dark:text-teal-400">7. Historical Soil Health Comparison</h1>
+          <p class="text-xs text-slate-500">আগের মৌসুমের রিপোর্টের সাথে বর্তমান মাটির স্বাস্থ্য ও পুষ্টি পরিবর্তনের তুলনা</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500">
+                <th class="py-3">প্যারামিটার (Parameter)</th>
+                <th class="py-3">আমন ২০২৫ (আগের রিপোর্ট)</th>
+                <th class="py-3">রবি ২০২৬ (বর্তমান রিপোর্ট)</th>
+                <th class="py-3">পরিবর্তন (Trend)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr>
+                <td class="py-3 font-bold">Soil Health Score</td>
+                <td class="py-3">৭৬ / ১০০</td>
+                <td class="py-3 font-bold text-emerald-600">৮৪ / ১০০</td>
+                <td class="py-3 text-emerald-600 font-bold">▲ +৮ পয়েন্ট উন্নত</td>
+              </tr>
+              <tr>
+                <td class="py-3 font-bold">মাটির pH মান</td>
+                <td class="py-3">৫.৯ (সামান্য অম্লীয়)</td>
+                <td class="py-3 font-bold text-emerald-600">৬.৪ (আদর্শ)</td>
+                <td class="py-3 text-emerald-600 font-bold">▲ +০.৫ স্থিতিশীল</td>
+              </tr>
+              <tr>
+                <td class="py-3 font-bold">জৈব পদার্থ (Organic Matter)</td>
+                <td class="py-3">১.৪৫%</td>
+                <td class="py-3 font-bold text-emerald-600">১.৮৫%</td>
+                <td class="py-3 text-emerald-600 font-bold">▲ +০.৪০% বৃদ্ধি</td>
+              </tr>
+              <tr>
+                <td class="py-3 font-bold">নাইট্রোজেন (Nitrogen)</td>
+                <td class="py-3">৫২ ppm</td>
+                <td class="py-3 font-bold text-amber-600">৪৫ ppm</td>
+                <td class="py-3 text-amber-600 font-bold">▼ -৭ ppm (ফসল শোষণ)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           8. AI-GENERATED SOIL HEALTH REPORT
+      ========================================================== -->
+      <section id="view-report" class="soil-view hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-emerald-700 dark:text-emerald-400">8. AI-Generated Soil Health Report</h1>
+            <p class="text-xs text-slate-500">সম্পূর্ণ ডিজিটাল সয়েল রিপোর্ট — প্রিন্ট বা PDF হিসেবে সংরক্ষণ করুন</p>
+          </div>
+          <button onclick="window.print()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl">
+            🖨️ Print / Download PDF Report
+          </button>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border-2 border-emerald-500/50 space-y-5 text-xs">
+          <div class="flex flex-wrap justify-between items-center border-b border-slate-200 dark:border-slate-800 pb-4">
+            <div>
+              <h2 class="text-lg font-bold text-emerald-700 dark:text-emerald-400">AgroVision AI — Official Digital Soil Health Card</h2>
+              <p class="text-slate-500">কৃষক: আব্দুল করিম • জমি: বগুড়া সদর (২.৫ বিঘা) • রিপোর্ট আইডি: SHC-2026-8841</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-600 text-white font-bold">Score: 84/100 (Grade A)</span>
+          </div>
+
+          <div class="grid sm:grid-cols-4 gap-3">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800"><span class="text-slate-500">Soil Type:</span><br><strong>দোআঁশ মাটি (Loamy)</strong></div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800"><span class="text-slate-500">pH & EC:</span><br><strong>pH 6.4 • EC 1.2 dS/m</strong></div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800"><span class="text-slate-500">NPK Status:</span><br><strong>N:45 • P:22 • K:110 ppm</strong></div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800"><span class="text-slate-500">Moisture:</span><br><strong>42% (Optimal)</strong></div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-emerald-50/70 dark:bg-slate-800 space-y-1.5">
+            <p class="font-bold text-sm text-emerald-800 dark:text-emerald-400">সার সুপারিশ (২.৫ বিঘা জমির জন্য মোট পরিমাণ):</p>
+            <p>• <strong>ইউরিয়া (Urea):</strong> ৪২ কেজি (২ কিস্তিতে উপরি প্রয়োগ)</p>
+            <p>• <strong>টিএসপি (TSP):</strong> ২৫ কেজি (শেষ চাষের সময়)</p>
+            <p>• <strong>এমওপি (MoP):</strong> ১৮ কেজি (শেষ চাষের সময়)</p>
+            <p>• <strong>জিপসাম ও জৈব সার:</strong> জিপসাম ১৫ কেজি + কম্পোস্ট ২৫০ কেজি</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // Switch between ONLY the 8 sidebar items
+    function openSoilTab(tabId) {
+      document.querySelectorAll('.soil-view').forEach(v => v.classList.add('hidden'));
+      const target = document.getElementById('view-' + tabId);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.soil-nav').forEach(btn => {
+        btn.className = 'soil-nav w-full text-left px-3 py-2.5 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition';
+      });
+      const activeBtn = document.getElementById('btn-' + tabId);
+      if (activeBtn) {
+        activeBtn.className = 'soil-nav w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 text-white flex items-center gap-2 transition';
+      }
+    }
+
+    // Interactive Multi-Parameter Calculation
+    function runAllSoilCalculations() {
+      const n = parseFloat(document.getElementById('in-n').value) || 45;
+      const p = parseFloat(document.getElementById('in-p').value) || 22;
+      const k = parseFloat(document.getElementById('in-k').value) || 110;
+      const ph = parseFloat(document.getElementById('in-ph').value) || 6.4;
+      const ec = parseFloat(document.getElementById('in-ec').value) || 1.2;
+      const moist = parseFloat(document.getElementById('in-moisture').value) || 42;
+
+      document.getElementById('out-n-status').textContent = n < 50 ? `${n} ppm (ঘাটতি আছে)` : `${n} ppm (পর্যাপ্ত)`;
+      document.getElementById('out-pk-status').textContent = `P: ${p} • K: ${k} ppm`;
+      document.getElementById('out-phec-status').textContent = `pH ${ph} • EC ${ec} dS/m`;
+      document.getElementById('out-moist-status').textContent = `${moist}% (${moist >= 38 ? 'আদর্শ আর্দ্রতা' : 'সেচ প্রয়োজন'})`;
+
+      // Update Score in Tab 2 & Acidity/Salinity in Tab 5
+      let score = 88;
+      if (ph < 5.8 || ph > 7.5) score -= 12;
+      if (ec > 4.0) score -= 18;
+      if (n < 50) score -= 4;
+      document.getElementById('health-score-num').innerHTML = `${score}<span class="text-2xl text-slate-400">/100</span>`;
+      document.getElementById('sal-ph-display').textContent = ph < 5.8 ? `pH ${ph} (অম্লীয় মাটি)` : `pH ${ph} (নিরপেক্ষ ও নিরাপদ)`;
+      document.getElementById('sal-ec-display').textContent = ec > 4.0 ? `EC ${ec} dS/m (লবণাক্ত মাটি)` : `EC ${ec} dS/m (অ-লবণাক্ত)`;
+    }
+
+    // Soil Sample Image Analysis Simulator
+    function analyzeSoilPhoto(type) {
+      if (type === 'saline') {
+        document.getElementById('img-soil-type').textContent = 'পলি-এঁটেল মাটি (৯১.৮% নিশ্চিত)';
+        document.getElementById('img-soil-moist').textContent = 'শুষ্ক ও ফাটলযুক্ত (১৮%)';
+        document.getElementById('img-soil-om').textContent = '2.5Y 6/2 • জৈব পদার্থ ০.৯৫%';
+        document.getElementById('img-soil-salt').textContent = '⚠️ সাদা লবণের আস্তরণ শনাক্ত';
+        document.getElementById('img-soil-salt').className = 'text-base font-bold text-rose-600 mt-0.5';
+      } else {
+        document.getElementById('img-soil-type').textContent = 'দোআঁশ মাটি (৯৪.২% নিশ্চিত)';
+        document.getElementById('img-soil-moist').textContent = 'মাঝারি আর্দ্র (৪২%)';
+        document.getElementById('img-soil-om').textContent = '10YR 3/2 • জৈব পদার্থ ১.৮৫%';
+        document.getElementById('img-soil-salt').textContent = 'কোনো লবণের আস্তরণ নেই';
+        document.getElementById('img-soil-salt').className = 'text-base font-bold text-emerald-600 mt-0.5';
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="bn" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Command Center — AgroVision AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Hind Siliguri', 'sans-serif'],
+            bangla: ['Hind Siliguri', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-bangla transition-colors duration-200 min-h-screen">
+
+  <!-- TOPBAR -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <a href="index.html" class="flex items-center gap-2 font-bold text-lg text-emerald-600 dark:text-emerald-400">
+        <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center">⚙️</span>
+        AgroVision AI Command Center
+      </a>
+      <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30 text-xs font-semibold">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        7 LangGraph Agents Active
+      </span>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2 text-xs">
+      <a href="farmer.html" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold">Farmer</a>
+      <a href="expert.html" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold">Expert</a>
+      <a href="buyer.html" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold">Marketplace</a>
+      <a href="admin.html" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold">Admin</a>
+      <button onclick="document.documentElement.classList.toggle('dark')" class="p-2 rounded-lg border border-slate-300 dark:border-slate-700" title="Theme">🌓</button>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto p-5 space-y-6">
+
+    <!-- SYSTEM TELEMETRY BAR -->
+    <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+        <p class="text-xs text-slate-500">Orchestration Latency</p>
+        <p class="text-2xl font-bold text-emerald-500 mt-1 font-mono">318 ms</p>
+        <span class="text-[11px] text-slate-400">LangGraph StateGraph v0.2</span>
+      </div>
+      <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+        <p class="text-xs text-slate-500">Vision Model (Edge FP16)</p>
+        <p class="text-2xl font-bold text-sky-500 mt-1 font-mono">0.86 MB</p>
+        <span class="text-[11px] text-slate-400">PhytoSpec-LiteNet • 405K Params</span>
+      </div>
+      <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+        <p class="text-xs text-slate-500">BARC / DAE RAG Faithfulness</p>
+        <p class="text-2xl font-bold text-amber-500 mt-1 font-mono">98.8%</p>
+        <span class="text-[11px] text-slate-400">ChromaDB Hybrid Search</span>
+      </div>
+      <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+        <p class="text-xs text-slate-500">HITL Pending Approvals</p>
+        <p id="hitl-count" class="text-2xl font-bold text-rose-500 mt-1 font-mono">02</p>
+        <span class="text-[11px] text-slate-400">Expert Verification Required</span>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE MULTI-AGENT ORCHESTRATION PIPELINE -->
+    <section class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold">🔄 Connected Multi-Agent Execution Pipeline</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">একটি জমির তথ্য কীভাবে ৭টি এজেন্টের মাধ্যমে স্বয়ংক্রিয়ভাবে প্রসেস হয় তা লাইভ চালিয়ে দেখুন</p>
+        </div>
+        <button onclick="runAgentSimulation()" id="simBtn" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow transition">
+          ▶ Simulate Connected Farm Event
+        </button>
+      </div>
+
+      <!-- 7 Agent Cards -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs">
+        <div id="agent-1" class="agent-card p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2 transition-all">
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-emerald-500">01. Soil Intelligence Agent</span>
+            <span class="status-badge px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 text-[10px] font-bold">READY</span>
+          </div>
+          <p class="text-slate-500 dark:text-slate-400">pH, NPK ও মাটির জৈব পদার্থ বিশ্লেষণ করে সার এজেন্টকে ট্রিগার করে।</p>
+          <p class="font-mono text-[11px] text-slate-400">Tools: soil_analyzer, npk_calc</p>
+        </div>
+
+        <div id="agent-2" class="agent-card p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2 transition-all">
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-amber-500">02. Fertilizer & Calendar Agent</span>
+            <span class="status-badge px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 text-[10px] font-bold">READY</span>
+          </div>
+          <p class="text-slate-500 dark:text-slate-400">সুষম সারের মাত্রা, খরচ ও ফসলভিত্তিক রিমাইন্ডার শিডিউল তৈরি করে।</p>
+          <p class="font-mono text-[11px] text-slate-400">Tools: dose_planner, calendar_sync</p>
+        </div>
+
+        <div id="agent-3" class="agent-card p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2 transition-all">
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-sky-500">03. Weather & Irrigation Agent</span>
+            <span class="status-badge px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 text-[10px] font-bold">READY</span>
+          </div>
+          <p class="text-slate-500 dark:text-slate-400">৭ দিনের বৃষ্টি ও মাটির আর্দ্রতা মিলিয়ে সেচ নিয়ন্ত্রণ ও দুর্যোগ সতর্কতা দেয়।</p>
+          <p class="font-mono text-[11px] text-slate-400">Tools: bmd_weather, et0_water</p>
+        </div>
+
+        <div id="agent-4" class="agent-card p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2 transition-all">
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-rose-500">04. CropShield Vision Agent</span>
+            <span class="status-badge px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 text-[10px] font-bold">READY</span>
+          </div>
+          <p class="text-slate-500 dark:text-slate-400">BioSpecNet-512 ও Grad-CAM XAI দিয়ে পাতার রোগ ও পোকা শনাক্ত করে।</p>
+          <p class="font-mono text-[11px] text-slate-400">Tools: leaf_classifier, gradcam_xai</p>
+        </div>
+
+        <div id="agent-5" class="agent-card p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2 transition-all">
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-indigo-500">05. Agronomic RAG Agent</span>
+            <span class="status-badge px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 text-[10px] font-bold">READY</span>
+          </div>
+          <p class="text-slate-500 dark:text-slate-400">BARC, BRRI ও DAE-এর যাচাইকৃত নির্দেশিকা থেকে বাংলায় সমাধান দেয়।</p>
+          <p class="font-mono text-[11px] text-slate-400">Tools: chromadb_retriever, bn_tts</p>
+        </div>
+
+        <div id="agent-6" class="agent-card p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2 transition-all">
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-teal-500">06. Yield & GrainGuard Agent</span>
+            <span class="status-badge px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 text-[10px] font-bold">READY</span>
+          </div>
+          <p class="text-slate-500 dark:text-slate-400">সম্ভাব্য ফলন, গুদামের পচন ঝুঁকি ও QR Quality Passport তৈরি করে।</p>
+          <p class="font-mono text-[11px] text-slate-400">Tools: yield_rf, qr_passport_gen</p>
+        </div>
+
+        <div id="agent-7" class="agent-card p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2 transition-all">
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-purple-500">07. FarmPulse & Finance Agent</span>
+            <span class="status-badge px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 text-[10px] font-bold">READY</span>
+          </div>
+          <p class="text-slate-500 dark:text-slate-400">সেরা বাজারদর, নিট লাভ-ক্ষতি ও ফসল বীমার ক্লেইম ডসিয়ার তৈরি করে।</p>
+          <p class="font-mono text-[11px] text-slate-400">Tools: mandi_optimizer, claim_pdf</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-gradient-to-br from-emerald-900/40 to-slate-900 border border-emerald-500/30 space-y-2 text-white">
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-emerald-300">🎙️ Bangla AgroVoice</span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">MULTIMODAL</span>
+          </div>
+          <p class="text-slate-300">কৃষকের আঞ্চলিক বাংলা ভয়েস কমান্ড বুঝে সরাসরি সংশ্লিষ্ট এজেন্টকে কল করে।</p>
+          <p class="font-mono text-[11px] text-emerald-300">WER: 6.8% • Latency: 420ms</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOWER GRID: HITL QUEUE & LIVE EXECUTION CONSOLE -->
+    <div class="grid lg:grid-cols-12 gap-5">
+
+      <!-- Left: Human-in-the-Loop (HITL) Approval Queue -->
+      <div class="lg:col-span-6 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+        <div class="flex justify-between items-center">
+          <h3 class="font-bold text-base">🛡️ Human-in-the-Loop (HITL) Safety Gate</h3>
+          <span class="text-xs text-slate-500">Expert & Admin Oversight</span>
+        </div>
+
+        <div id="hitl-item-1" class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-amber-500/40 space-y-2.5 text-xs">
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-amber-500">#HITL-409 • Regional Outbreak Alert</span>
+            <span class="px-2 py-0.5 bg-rose-500/15 text-rose-500 rounded font-semibold">High Impact</span>
+          </div>
+          <p><strong>Agent Chain:</strong> WeatherAgent + VisionAgent বগুড়া সদরে Rice Blast প্রাদুর্ভাবের ৭৮% ঝুঁকি শনাক্ত করেছে।</p>
+          <p><strong>Action:</strong> ১৪২ জন নিবন্ধিত কৃষকের মোবাইলে বাংলা ভয়েস সতর্কতা ও ছত্রাকনাশক গাইড পাঠানো।</p>
+          <div class="flex gap-2 pt-1">
+            <button onclick="resolveHITL('hitl-item-1', true)" class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg">✅ Approve & Broadcast</button>
+            <button onclick="resolveHITL('hitl-item-1', false)" class="px-3.5 py-1.5 bg-slate-200 dark:bg-slate-800 font-semibold rounded-lg">Reject</button>
+          </div>
+        </div>
+
+        <div id="hitl-item-2" class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-sky-500/40 space-y-2.5 text-xs">
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-sky-500">#HITL-410 • Insurance Claim Verification</span>
+            <span class="px-2 py-0.5 bg-sky-500/15 text-sky-500 rounded font-semibold">Finance Audit</span>
+          </div>
+          <p><strong>Agent Chain:</strong> WeatherAgent (বন্যা রেকর্ড) + VisionAgent (ফসল ক্ষতির ছবি) → ৳১৮,৫০০ বীমা ক্লেইম ডসিয়ার।</p>
+          <div class="flex gap-2 pt-1">
+            <button onclick="resolveHITL('hitl-item-2', true)" class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg">✅ Verify & Forward to Bank</button>
+            <button onclick="resolveHITL('hitl-item-2', false)" class="px-3.5 py-1.5 bg-slate-200 dark:bg-slate-800 font-semibold rounded-lg">Hold</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Live LangGraph Execution Terminal -->
+      <div class="lg:col-span-6 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between space-y-3">
+        <div class="flex justify-between items-center">
+          <h3 class="font-bold text-base">📜 Live LangGraph State & Tool Execution Logs</h3>
+          <button onclick="clearLogs()" class="text-xs text-slate-400 hover:text-emerald-500">Clear Logs</button>
+        </div>
+
+        <div id="terminalLogs" class="bg-slate-950 text-slate-300 p-4 rounded-xl font-mono text-[11px] space-y-2 h-72 overflow-y-auto border border-slate-800">
+          <p><span class="text-emerald-400">[SYSTEM]</span> LangGraph StateGraph initialized with 7 domain nodes.</p>
+          <p><span class="text-sky-400">[SoilAgent]</span> Farm #AV-8841 (বগুড়া) → pH: 6.4, N: 45ppm, P: 22ppm.</p>
+          <p><span class="text-amber-400">[FertilizerAgent]</span> Triggered by SoilAgent → Urea 42kg, Cost ৳2,450 synced.</p>
+          <p><span class="text-rose-400">[VisionAgent]</span> BioSpecNet-512 → Rice Blast detected (Conf: 96.4%, Grad-CAM saved).</p>
+          <p><span class="text-purple-400">[FinanceAgent]</span> Updated Net Profit projection to ৳68,500 for Bogura Mandi.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <script>
+    let pendingCount = 2;
+
+    function resolveHITL(elementId, approved) {
+      const el = document.getElementById(elementId);
+      if (approved) {
+        el.innerHTML = `<div class="text-emerald-500 font-bold">✅ Approved & Executed!</div><p class="text-slate-400 mt-1">অ্যাকশনটি সফলভাবে সম্পন্ন হয়েছে এবং অডিট লগে সংরক্ষিত হয়েছে।</p>`;
+      } else {
+        el.innerHTML = `<div class="text-slate-400 font-bold">⏸️ Action Rejected / Held by Supervisor</div>`;
+      }
+      pendingCount = Math.max(0, pendingCount - 1);
+      document.getElementById('hitl-count').textContent = '0' + pendingCount;
+    }
+
+    function clearLogs() {
+      document.getElementById('terminalLogs').innerHTML = '<p class="text-slate-500">// Logs cleared. Click "Simulate Connected Farm Event" to trace live execution...</p>';
+    }
+
+    async function runAgentSimulation() {
+      const btn = document.getElementById('simBtn');
+      const terminal = document.getElementById('terminalLogs');
+      btn.disabled = true;
+      btn.textContent = '⏳ Orchestrating Agents...';
+
+      const steps = [
+        { id: 'agent-1', color: 'text-emerald-400', msg: '[01. SoilAgent] New soil test received (pH 6.1, N=38ppm) → Passing state to FertilizerAgent...' },
+        { id: 'agent-2', color: 'text-amber-400', msg: '[02. FertilizerAgent] Calculated Urea 46kg (৳2,550) → Updating Smart Calendar & Finance...' },
+        { id: 'agent-3', color: 'text-sky-400', msg: '[03. WeatherAgent] Rain probability 70% tomorrow → Paused Irrigation schedule automatically.' },
+        { id: 'agent-4', color: 'text-rose-400', msg: '[04. VisionAgent] Leaf image scanned → Early Blight risk flagged (89.2%) → Triggering RAG...' },
+        { id: 'agent-5', color: 'text-indigo-400', msg: '[05. RAGAgent] Retrieved BARC Guideline #204 → Generated Bangla voice advice.' },
+        { id: 'agent-6', color: 'text-teal-400', msg: '[06. YieldAgent] Updated expected yield to 2.72 Ton → QR Passport #AV-992 ready.' },
+        { id: 'agent-7', color: 'text-purple-400', msg: '[07. FinanceAgent] Net Profit recalculated: ৳71,200 at Bogura Wholesale Mandi. [DONE]' }
+      ];
+
+      for (const step of steps) {
+        const card = document.getElementById(step.id);
+        card.classList.add('ring-2', 'ring-emerald-500');
+        const badge = card.querySelector('.status-badge');
+        badge.textContent = 'RUNNING';
+        badge.className = 'status-badge px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 text-[10px] font-bold';
+
+        const p = document.createElement('p');
+        p.innerHTML = `<span class="${step.color}">${step.msg}</span>`;
+        terminal.appendChild(p);
+        terminal.scrollTop = terminal.scrollHeight;
+
+        await new Promise(r => setTimeout(r, 550));
+
+        card.classList.remove('ring-2', 'ring-emerald-500');
+        badge.textContent = 'SYNCED';
+        badge.className = 'status-badge px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-bold';
+      }
+
+      btn.disabled = false;
+      btn.textContent = '▶ Simulate Connected Farm Event';
+    }
+  </script>
+</body>
+</html>
