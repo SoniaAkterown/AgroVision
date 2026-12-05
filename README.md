@@ -1,10 +1,10 @@
-Markdown<p align="center">
-  <img src="https://img.icons8.com/fluency/160/wheat.png" alt="AgroVision AI Logo" width="130">
+<p align="center">
+  <img src="" alt="AgroVision AI Logo" width="130">
 </p>
 
-<h1 align="center">AgroVision AI 🌾</h1>
+<h1 align="center">AgroVision AI </h1>
 
-<h3 align="center">Intelligent Agriculture & Supply Chain Ecosystem for Bangladesh (Multi-Agent, Satellite NDVI & Predictive ML)</h3>
+<h3 align="center">Intelligent Agriculture &amp; Supply Chain Ecosystem for Bangladesh (Multi-Agent, Satellite NDVI &amp; Predictive ML)</h3>
 
 <p align="center">
   <img src="https://img.shields.io/github/stars/SoniaAkterown/AgroVision?style=flat&logo=github&color=yellow" alt="Stars">
@@ -20,14 +20,15 @@ Markdown<p align="center">
 </p>
 
 <p align="center">
+  <a href="https://agrovision-9zrs.onrender.com"><strong>🌐 Live Web App</strong></a> •
+  <a href="https://agrovision-9zrs.onrender.com/docs"><strong>📡 FastAPI Swagger Docs</strong></a> •
   <a href="https://github.com/SoniaAkterown/AgroVision"><strong>📦 GitHub Repository</strong></a> •
-  <a href="#-a-to-z-system-workflow"><strong>🏗️ A-to-Z Architecture</strong></a> •
   <a href="#-judge--demo-walkthrough"><strong>🎮 Judge Demo Walkthrough</strong></a>
 </p>
 
----
+<hr>
 
-## Author & Maintainer 👩‍💻
+<h2>Author &amp; Maintainer 👩‍💻</h2>
 
 <p align="center">
   <a href="https://github.com/SoniaAkterown">
@@ -35,90 +36,300 @@ Markdown<p align="center">
   </a>
 </p>
 <p align="center">
-  <strong>Sonia Akter</strong> — Full-Stack AI Engineer & Deep Learning Researcher<br>
+  <strong>Sonia Akter</strong> — Full-Stack AI Engineer &amp; Deep Learning Researcher<br>
   <a href="https://soniaakterown.github.io/SoniaAkter.github.io/">Portfolio</a> •
   <a href="https://linkedin.com/in/sonia-akter-80747a392">LinkedIn</a> •
   <a href="https://www.youtube.com/@FailureCoder">Failure Coder (YouTube)</a>
 </p>
 
----
+<hr>
 
-# 🌾 AgroVision AI
+## Contributors 👥
 
-**AgroVision AI** is a **Bangladesh-centric, Zero-IoT Smart Agriculture & Supply Chain Platform** built around Bangladesh's **30 Agro-Ecological Zones (AEZ)**, local mandi ecosystems, and national agricultural research standards (**BARC, BRRI, BARI, DAE, DAM, BMD**). 
+<p align="center">
+  <a href="https://github.com/SoniaAkterown">
+    <img src="https://github.com/SoniaAkterown.png" width="65px;" style="border-radius: 50%;" alt="Sonia Akter"/>
+  </a>
+  <a href="https://github.com/ashfiqadnan">
+    <img src="https://github.com/ashfiqadnan.png" width="65px;" style="border-radius: 50%;" alt="Ashfiq Adnan"/>
+  </a>
+  <a href="https://github.com/mdshadin751">
+    <img src="https://github.com/mdshadin751.png" width="65px;" style="border-radius: 50%;" alt="Md Shadin"/>
+  </a>
+</p>
+<h1>AgroVision AI</h1>
 
-Instead of requiring expensive field hardware, AgroVision AI fuses **Sentinel-2 Satellite Remote Sensing (NDVI/NDWI)**, **Hierarchical Multi-Agent Orchestration (LangGraph + FastMCP)**, **Explainable Crop Vision (CNN + Grad-CAM++)**, **Time-Series Market Forecasting**, and **SHA-256 QR Grain Traceability** into a unified bilingual (**বাংলা & English**) ecosystem for farmers, buyers, agricultural officers, and administrators.
+<p><strong>AgroVision AI</strong> is a <strong>Bangladesh-centric, Smart Agriculture &amp; Supply Chain Ecosystem</strong> built around Bangladesh's <strong>30 Agro-Ecological Zones (AEZ)</strong>, local mandi networks, and national agricultural standards (<strong>BARC, BRRI, BARI, DAE, DAM, BMD</strong>).</p>
 
----
+<p>Eliminating the need for expensive field hardware, AgroVision AI unifies <strong>Sentinel-2 Satellite Remote Sensing (NDVI/NDWI)</strong>, <strong>Hierarchical Multi-Agent Orchestration (LangGraph + FastMCP)</strong>, <strong>Explainable Crop Vision (Tri-Backbone CNN + Grad-CAM++)</strong>, <strong>Time-Series Market Forecasting (TFT)</strong>, and <strong>SHA-256 QR Grain Traceability</strong> into an offline-capable bilingual (<strong>বাংলা &amp; English</strong>) platform for farmers, buyers, agricultural extension officers, and administrators.</p>
 
-## 🎯 Core 4-Pillar Innovation
+<blockquote>
+  <strong>🌐 Live Deployment:</strong> <a href="https://agrovision-9zrs.onrender.com">https://agrovision-9zrs.onrender.com</a><br>
+  <strong>📡 Interactive API Docs:</strong> <a href="https://agrovision-9zrs.onrender.com/docs">https://agrovision-9zrs.onrender.com/docs</a>
+</blockquote>
 
-1. **🛰️ Zero-IoT Satellite & Weather Intelligence:** Replaces costly ground sensors with **Sentinel-2 NDVI/NDWI** satellite indices, **FAO-56 Evapotranspiration**, and **PostGIS** district/upazila flood & drought heatmaps.
-2. **🤖 Agentic AI & MCP Mesh:** Orchestrates specialized agents via **LangGraph** and **FastMCP** with a **Critic Guardrail Agent** to prevent hallucinated pesticide/fertilizer dosages.
-3. **🔬 Explainable Deep Vision + Human-in-the-Loop:** Detects crop diseases with **Grad-CAM++** heatmaps and routes prescriptions to **DAE Agricultural Experts** for verification and **Active Learning**.
-4. **🔗 Farm-to-Mandi Trust & Parametric Insurance:** Issues tamper-proof **SHA-256 Merkle QR Grain Passports**, forecasts 30-day mandi prices, and automates **bKash/Nagad** crop insurance claims.
+<hr>
 
----
+<h2>🎯 Core 4-Pillar Innovation</h2>
 
-## 🏗️ A-to-Z System Workflow
+<ol>
+  <li><strong>🛰️  Satellite &amp; Weather Intelligence:</strong> Replaces costly ground sensors with <strong>Sentinel-2 NDVI/NDWI</strong> satellite indices, <strong>FAO-56 Evapotranspiration</strong>, and <strong>PostGIS</strong> 64-district flood &amp; drought heatmaps.</li>
+  <li><strong>🤖 Agentic AI &amp; MCP Mesh:</strong> Orchestrates specialized agents via <strong>LangGraph</strong> and <strong>FastMCP</strong> with a <strong>Critic Guardrail Agent</strong> to validate chemical dosages and eliminate hallucinations.</li>
+  <li><strong>🔬 Explainable Deep Vision + Human-in-the-Loop:</strong> Detects crop diseases with <strong>Grad-CAM++</strong> lesion heatmaps and routes prescriptions to <strong>DAE Agricultural Officers</strong> for verification and <strong>Active Learning</strong>.</li>
+  <li><strong>🔗 Farm-to-Mandi Trust &amp; Parametric Insurance:</strong> Mints tamper-proof <strong>SHA-256 Merkle QR Grain Passports</strong>, forecasts 30-day mandi prices, and automates <strong>bKash/Nagad</strong> crop insurance payouts.</li>
+</ol>
 
-```text
-[1. MULTIMODAL & OFFLINE-FIRST UI] (12 Bilingual Modules • Bangla Voice • Leaflet GeoJSON Maps)
+<hr>
+
+<h2>🇧🇩 Bangladesh National Agriculture Alignment</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th align="left">National Body / Standard</th>
+      <th align="left">Role in AgroVision AI Ecosystem</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>BARC</strong> <em>(Bangladesh Agricultural Research Council)</em></td>
+      <td><strong>30 Agro-Ecological Zones (AEZ)</strong> soil NPK/pH modeling &amp; balanced fertilizer dosing.</td>
+    </tr>
+    <tr>
+      <td><strong>BRRI</strong> <em>(Bangladesh Rice Research Institute)</em></td>
+      <td>Variety-specific advisory for <strong>BRRI Dhan-28, 29, 89, 92</strong> (Blast, Bacterial Leaf Blight).</td>
+    </tr>
+    <tr>
+      <td><strong>BARI</strong> <em>(Bangladesh Agricultural Research Institute)</em></td>
+      <td>Cultivation &amp; disease protocols for <strong>Diamant Potato, BARI Gom-33, Maize &amp; Vegetables</strong>.</td>
+    </tr>
+    <tr>
+      <td><strong>DAE</strong> <em>(Department of Agricultural Extension)</em></td>
+      <td>Upazila agricultural officer prescription verification (<code>expert.html</code>) &amp; field alerts.</td>
+    </tr>
+    <tr>
+      <td><strong>DAM</strong> <em>(Department of Agricultural Marketing)</em></td>
+      <td>Live per-maund (<code>মণ</code>) pricing across local mandis (<strong>Sherpur, Mahasthangarh, Naogaon, Dinajpur</strong>).</td>
+    </tr>
+    <tr>
+      <td><strong>BMD &amp; FFWC</strong> <em>(Meteorological &amp; Flood Forecasting)</em></td>
+      <td>64-district &amp; 495-upazila flash flood, waterlogging, and cold-wave early warnings (<code>weather.html</code>).</td>
+    </tr>
+    <tr>
+      <td><strong>Local Units &amp; FinTech</strong></td>
+      <td>Native <strong>Bigha / Decimal (<code>বিঘা/শতাংশ</code>)</strong>, <strong>Maund (<code>মণ</code>)</strong>, and <strong>bKash / Nagad / Rocket</strong> claim settlements.</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr>
+
+<h2>🏗️ A-to-Z System Workflow</h2>
+
+<pre><code>[1. MULTIMODAL &amp; OFFLINE-FIRST UI] (12 Bilingual Modules • Bangla Voice ASR • Leaflet GeoJSON Maps)
                       │
                       ▼ (REST JSON / Multipart Image / WebSockets)
-[2. FASTAPI GATEWAY & ASYNC EVENT BUS] (JWT Auth • Redis Queue • Background Satellite & QR Workers)
+[2. FASTAPI GATEWAY &amp; ASYNC EVENT BUS] (JWT Auth • Redis Queue • Background Satellite &amp; QR Workers)
                       │
                       ▼
-[3. LANGGRAPH SUPERVISOR & FASTMCP TOOL SERVER]
-   ├──► [MCP Tool: Satellite & Weather] ──► Sentinel-2 (NDVI/NDWI) + BMD/Open-Meteo + PostGIS Map
-   ├──► [Agent: Graph-RAG & LLM] ─────────► Neo4j + pgvector (BARC/BRRI/BARI Manuals) + Gemini/Llama
-   ├──► [Agent: Vision & XAI] ────────────► Tri-Backbone CNN + Grad-CAM++ (Leaf Disease & Flood Damage)
+[3. LANGGRAPH SUPERVISOR &amp; FASTMCP TOOL SERVER]
+   ├──► [MCP Tool: Satellite &amp; Weather] ──► Sentinel-2 (NDVI/NDWI) + BMD/Open-Meteo + PostGIS Map
+   ├──► [Agent: Graph-RAG &amp; LLM] ─────────► Neo4j + pgvector (BARC/BRRI/BARI Manuals) + Gemini/Llama
+   ├──► [Agent: Vision &amp; XAI] ────────────► Tri-Backbone CNN + Grad-CAM++ (Leaf Disease &amp; Flood Damage)
    └──► [Agent: Agro-Quant ML] ───────────► XGBoost (Soil/Irrigation) + TFT (Price) + Survival ML (Grain)
                       │
                       ▼
-[4. CRITIC GUARDRAIL & HUMAN-IN-THE-LOOP (DAE EXPERT)]
-   ├──► Critic Agent: Validates safe chemical dosages & verifies facts against BARC/BRRI guidelines
+[4. CRITIC GUARDRAIL &amp; HUMAN-IN-THE-LOOP (DAE EXPERT)]
+   ├──► Critic Agent: Validates safe chemical dosages &amp; cross-checks facts against BARC/BRRI rules
    └──► Expert Portal (expert.html): Officer approval ──► Active Learning model refinement loop
                       │
                       ▼
-[5. END-TO-END ACTION & TRACEABILITY]
-   ├──► Farmer: Bangla voice/text advisory, irrigation schedule & instant bKash/Nagad claim payout
-   ├──► Buyer: Scans SHA-256 QR Passport to verify moisture/grade & places digital escrow orders
-   └──► Admin: Monitors SIR epidemic disease outbreak clusters & flood zones across 64 districts
-✨ 12 Integrated Modules (Bilingual বাংলা / EN + Dark/Light Mode)Role / DomainModules & Capabilities1. Smart Cultivationindex.html (Landing & Role Hub) • farmer.html (Plot & Voice Dashboard) • soil.html (AEZ NPK/pH & XGBoost Fertilizer Dose) • Smart Irrigation.html (FAO-56 & RL Schedule)2. Vision & Climatecropshield.html (Leaf Disease CNN + Grad-CAM++ XAI) • weather.html (64-District PostGIS Flood/Drought Risk Map)3. Market & Traceabilitygrain.html (GrainGuard Grading + Survival Spoilage ML + SHA-256 QR) • farmpulse.html (DAM Live Mandi Prices + 30-Day TFT Forecast) • buyer.html (QR Verification & Escrow Orders)4. Finance, Ops & AIInsurance.html (VLM + Satellite Parametric Claim & bKash/Nagad Payout) • expert.html (DAE Officer Verification Queue) • admin.html (SIR Outbreak Heatmap) • ai-center.html (Multi-Agent RAG Hub)🛠️ Complete Technology StackBackend & Async: Python 3.11+, FastAPI 0.115.0, Uvicorn 0.30.6, Pydantic 2.9.2, Redis, CeleryAgentic AI & MCP: LangGraph, FastMCP (Model Context Protocol), Critic Guardrail AgentGenerative AI & RAG: Gemini / Llama-3.3, Graph-RAG (Neo4j + pgvector), BGE-M3 Embeddings, Whisper Bangla ASRML, Vision & Remote Sensing: PyTorch / ONNX (Tri-Backbone CNN + Swin Transformer + Grad-CAM++), XGBoost, Temporal Fusion Transformer (TFT), Cox Survival ML, Sentinel-2 API (NDVI/NDWI), FAO-56Database & Geospatial: PostgreSQL (PostGIS + pgvector), SQLAlchemy 2.0.35, SQLite fallback, Leaflet.js / GeoJSON, Chart.jsFrontend & DevOps: HTML5, Tailwind CSS, ES6+ PWA (IndexedDB Offline Sync), Docker, Render Cloud📁 Repository StructurePlaintextAgroVision/
+[5. END-TO-END ACTION &amp; TRACEABILITY]
+   ├──► Farmer: Bangla voice/text advisory, irrigation schedule &amp; instant bKash/Nagad claim payout
+   ├──► Buyer: Scans SHA-256 QR Passport to verify moisture/grade &amp; places digital escrow orders
+   └──► Admin: Monitors SIR epidemic disease outbreak clusters &amp; flood zones across 64 districts</code></pre>
+
+<hr>
+
+<h2>✨ 12 Integrated Modules (Bilingual বাংলা / EN + Dark/Light Mode)</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th align="left">Role / Domain</th>
+      <th align="left">Modules &amp; Core Capabilities</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>1. Smart Cultivation</strong></td>
+      <td>
+        • <code>index.html</code> — Landing &amp; Role Hub<br>
+        • <code>farmer.html</code> — Plot &amp; Bangla Voice Dashboard<br>
+        • <code>soil.html</code> — AEZ NPK/pH &amp; XGBoost Fertilizer Dose<br>
+        • <code>Smart Irrigation.html</code> — FAO-56 &amp; RL Schedule
+      </td>
+    </tr>
+    <tr>
+      <td><strong>2. Vision &amp; Climate</strong></td>
+      <td>
+        • <code>cropshield.html</code> — Leaf Disease CNN + Grad-CAM++ XAI<br>
+        • <code>weather.html</code> — 64-District PostGIS Flood/Drought Risk Map
+      </td>
+    </tr>
+    <tr>
+      <td><strong>3. Market &amp; Traceability</strong></td>
+      <td>
+        • <code>grain.html</code> — GrainGuard Grading + Survival Spoilage ML + SHA-256 QR<br>
+        • <code>farmpulse.html</code> — DAM Live Mandi Prices + 30-Day TFT Forecast<br>
+        • <code>buyer.html</code> — QR Verification &amp; Escrow Orders
+      </td>
+    </tr>
+    <tr>
+      <td><strong>4. Finance, Ops &amp; AI</strong></td>
+      <td>
+        • <code>Insurance.html</code> — VLM + Satellite Parametric Claim &amp; bKash/Nagad Payout<br>
+        • <code>expert.html</code> — DAE Officer Verification Queue<br>
+        • <code>admin.html</code> — SIR Outbreak Heatmap<br>
+        • <code>ai-center.html</code> — Multi-Agent Graph-RAG Hub
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<hr>
+
+<h2>🛠️ Complete Zero-IoT Technology Stack</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th align="left">Layer</th>
+      <th align="left">Technologies &amp; Models</th>
+      <th align="left">Engineering Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Frontend &amp; Offline PWA</strong></td>
+      <td>HTML5, Tailwind CSS, ES6+, IndexedDB, Chart.js</td>
+      <td>12 bilingual modules, dark/light theme, offline field sync &amp; market charts.</td>
+    </tr>
+    <tr>
+      <td><strong>Geospatial &amp; Voice</strong></td>
+      <td>Leaflet.js / Mapbox GL, GeoJSON, Whisper ASR</td>
+      <td>64-district flood/outbreak maps &amp; Bangla voice-to-action assistant.</td>
+    </tr>
+    <tr>
+      <td><strong>Backend &amp; Event Bus</strong></td>
+      <td>Python 3.11+, FastAPI 0.115.0, Uvicorn, Redis, Celery</td>
+      <td>Async REST APIs, WebSocket alerts &amp; background satellite/QR workers.</td>
+    </tr>
+    <tr>
+      <td><strong>Agentic AI &amp; MCP</strong></td>
+      <td>LangGraph, FastMCP (Model Context Protocol)</td>
+      <td>Hierarchical Planner/Critic agents &amp; standardized DB/Weather/Mandi tool calls.</td>
+    </tr>
+    <tr>
+      <td><strong>GenAI &amp; Graph-RAG</strong></td>
+      <td>Gemini / Llama-3.3, Neo4j + pgvector, BGE-M3</td>
+      <td>Hybrid semantic + knowledge-graph retrieval over BARC/BRRI/BARI manuals.</td>
+    </tr>
+    <tr>
+      <td><strong>Vision &amp; Predictive ML</strong></td>
+      <td>PyTorch/ONNX (Tri-Backbone CNN + Swin + Grad-CAM++), XGBoost, TFT, Cox Survival ML</td>
+      <td>Disease XAI, fertilizer dosing, 30-day mandi price forecast &amp; grain shelf-life prediction.</td>
+    </tr>
+    <tr>
+      <td><strong>Remote Sensing</strong></td>
+      <td>Sentinel-2 Satellite API (NDVI/NDWI), Open-Meteo, FAO-56</td>
+      <td>Zero-hardware crop vigor, flood water index &amp; evapotranspiration irrigation.</td>
+    </tr>
+    <tr>
+      <td><strong>Database &amp; DevOps</strong></td>
+      <td>PostgreSQL (PostGIS + pgvector), SQLAlchemy 2.0.35, Docker, Render</td>
+      <td>Spatial polygons, vector embeddings, SHA-256 QR ledger &amp; cloud deployment.</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr>
+
+<h2>📁 Repository Structure</h2>
+
+<pre><code>AgroVision/
 ├── frontend/
-│   ├── index.html              # Public portal & role switcher
-│   ├── farmer.html             # Farmer plot overview & Bangla voice assistant
-│   ├── soil.html               # AEZ soil health analyzer & fertilizer predictor
+│   ├── index.html              # Public landing portal &amp; role switcher
+│   ├── farmer.html             # Farmer plot overview &amp; Bangla voice assistant
+│   ├── soil.html               # AEZ soil health analyzer &amp; fertilizer predictor
 │   ├── Smart Irrigation.html   # Zero-IoT evapotranspiration irrigation planner
 │   ├── cropshield.html         # Crop disease scanner + Grad-CAM++ heatmap
 │   ├── weather.html            # Bangladesh district flood/drought risk map
-│   ├── farmpulse.html          # Live mandi prices & 30-day price forecast
-│   ├── grain.html              # Grain quality grading & SHA-256 QR generator
-│   ├── Insurance.html          # AI damage assessment & bKash/Nagad claim portal
-│   ├── buyer.html              # QR passport verifier & bulk marketplace
+│   ├── farmpulse.html          # Live mandi prices &amp; 30-day price forecast
+│   ├── grain.html              # Grain quality grading &amp; SHA-256 QR generator
+│   ├── Insurance.html          # AI damage assessment &amp; bKash/Nagad claim portal
+│   ├── buyer.html              # QR passport verifier &amp; bulk marketplace
 │   ├── expert.html             # DAE agricultural officer verification queue
-│   ├── admin.html              # National outbreak map & platform analytics
+│   ├── admin.html              # National outbreak map &amp; platform analytics
 │   ├── ai-center.html          # Unified LangGraph + Graph-RAG chat hub
-│   └── api-client.js           # Central REST, Map & Agent API client
+│   └── api-client.js           # Central REST, Map &amp; Agent API client
 ├── backend/
-│   ├── main.py                 # FastAPI routes, auth & static frontend hosting
-│   ├── database.py             # PostgreSQL / SQLite connection & session manager
+│   ├── main.py                 # FastAPI routes, auth &amp; static frontend hosting
+│   ├── database.py             # PostgreSQL / SQLite connection &amp; session manager
 │   ├── models.py               # SQLAlchemy schemas (Users, Plots, Grain, Claims, Orders)
-│   ├── agents.py               # LangGraph Supervisor, Critic & specialist sub-agents
-│   ├── mcp_server.py           # FastMCP server for DB, Satellite, Weather & Mandi tools
-│   ├── rag_engine.py           # BARC, BRRI & BARI hybrid Graph-RAG retrieval
-│   ├── ml_predictor.py         # XGBoost, TFT price & Survival spoilage models
-│   ├── vision_xai.py           # ONNX leaf disease inference & Grad-CAM++ overlay
+│   ├── agents.py               # LangGraph Supervisor, Critic &amp; specialist sub-agents
+│   ├── mcp_server.py           # FastMCP server for DB, Satellite, Weather &amp; Mandi tools
+│   ├── rag_engine.py           # BARC, BRRI &amp; BARI hybrid Graph-RAG retrieval
+│   ├── ml_predictor.py         # XGBoost, TFT price &amp; Survival spoilage models
+│   ├── vision_xai.py           # ONNX leaf disease inference &amp; Grad-CAM++ overlay
 │   └── requirements.txt        # Pinned Python dependencies
 ├── Dockerfile                  # Production multi-directory container build
 ├── render.yaml                 # Render Web Service + Managed PostgreSQL Blueprint
 ├── LICENSE                     # MIT License (Copyright 2026 Sonia Akter)
-└── SECURITY.md                 # Vulnerability disclosure policy
-🚀 Quick Start (Local & Cloud)Local SetupBashgit clone [https://github.com/SoniaAkterown/AgroVision.git](https://github.com/SoniaAkterown/AgroVision.git)
+└── SECURITY.md                 # Vulnerability disclosure policy</code></pre>
+
+<hr>
+
+<h2>🚀 Quick Start (Local &amp; Cloud)</h2>
+
+<h3>1. Local Setup</h3>
+
+<pre><code class="language-bash">git clone https://github.com/SoniaAkterown/AgroVision.git
 cd AgroVision/backend
 python -m venv venv
 source venv/bin/activate  # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-uvicorn main:app --reload
-Web App: http://127.0.0.1:8000Swagger API Docs: http://127.0.0.1:8000/docsOne-Click Render DeploymentPush to main with render.yaml and Dockerfile in the root directory—Render automatically provisions the Python Web Service and agrovision-db PostgreSQL instance with /health monitoring.🎮 Judge & Demo WalkthroughAEZ Soil & Zero-IoT Irrigation (soil.html & Smart Irrigation.html): Input NPK/pH values (e.g., Bogura AEZ) to generate BARC-aligned fertilizer doses and weather-adjusted irrigation schedules without any field hardware.Explainable Disease Triage (cropshield.html ➔ expert.html): Upload a potato/rice leaf photo to view AI disease confidence, Grad-CAM++ lesion focus, and approve the prescription from the DAE Expert Portal.SHA-256 Grain Passport (grain.html ➔ buyer.html): Grade a batch of BRRI Dhan-28 (12.1% moisture) to mint a cryptographic QR code (AV-BRRI28-902), then verify its authenticity and place a bulk order in the Buyer Portal.Parametric Crop Insurance (Insurance.html): Simulate flood/blight crop damage to generate an AI damage assessment and submit a claim for bKash/Nagad disbursement.Multi-Agent Bangla RAG (ai-center.html): Ask in Bangla—"আগামীকাল বৃষ্টি হলে আলু ক্ষেতে সার দেব কি না এবং এখন বাজারদর কত?"—to watch the Supervisor Agent combine live weather, BARC rules, and mandi prices.📜 License & SecurityLicense: Released under the MIT License.Security: See SECURITY.md for responsible vulnerability reporting.
+uvicorn main:app --reload</code></pre>
+
+<ul>
+  <li><strong>Local Web App:</strong> <a href="http://127.0.0.1:8000">http://127.0.0.1:8000</a></li>
+  <li><strong>Local Swagger API Docs:</strong> <a href="http://127.0.0.1:8000/docs">http://127.0.0.1:8000/docs</a></li>
+  <li><strong>Live Cloud App:</strong> <a href="https://agrovision-9zrs.onrender.com">https://agrovision-9zrs.onrender.com</a></li>
+</ul>
+
+<h3>2. One-Click Render Deployment</h3>
+
+<p>Push to <code>main</code> with <code>render.yaml</code> and <code>Dockerfile</code> in the root directory—Render automatically provisions the Python Web Service and <code>agrovision-db</code> PostgreSQL instance with <code>/health</code> monitoring.</p>
+
+<hr>
+
+<h2>🎮 Judge &amp; Demo Walkthrough</h2>
+
+<p>Test the live platform directly at <a href="https://agrovision-9zrs.onrender.com">https://agrovision-9zrs.onrender.com</a>:</p>
+
+<ol>
+  <li><strong>AEZ Soil &amp; Zero-IoT Irrigation (<code>soil.html</code> &amp; <code>Smart Irrigation.html</code>):</strong> Input NPK/pH values (e.g., Bogura AEZ) to generate BARC-aligned fertilizer doses and weather-adjusted irrigation schedules without any field hardware.</li>
+  <li><strong>Explainable Disease Triage (<code>cropshield.html</code> ➔ <code>expert.html</code>):</strong> Upload a potato/rice leaf photo to inspect AI disease confidence, Grad-CAM++ lesion focus, and approve the prescription from the <strong>DAE Expert Portal</strong>.</li>
+  <li><strong>SHA-256 Grain Passport (<code>grain.html</code> ➔ <code>buyer.html</code>):</strong> Grade a batch of <em>BRRI Dhan-28</em> (<code>12.1%</code> moisture) to mint a cryptographic QR code (<code>AV-BRRI28-902</code>), then verify its authenticity and place a bulk order in the <strong>Buyer Portal</strong>.</li>
+  <li><strong>Parametric Crop Insurance (<code>Insurance.html</code>):</strong> Simulate flood/blight crop damage to generate an AI damage assessment and submit a claim for <strong>bKash/Nagad</strong> disbursement.</li>
+  <li><strong>Multi-Agent Bangla RAG (<code>ai-center.html</code>):</strong> Ask in Bangla—<em>"আগামীকাল বৃষ্টি হলে আলু ক্ষেতে সার দেব কি না এবং এখন বাজারদর কত?"</em>—to watch the Supervisor Agent combine live weather, BARC guidelines, and mandi prices.</li>
+</ol>
+
+<hr>
+
+<h2>📜 License &amp; Security</h2>
+
+<ul>
+  <li><strong>License:</strong> Released under the <a href="LICENSE">MIT License</a>.</li>
+  <li><strong>Security:</strong> See <a href="SECURITY.md">SECURITY.md</a> for responsible vulnerability reporting.</li>
+</ul>
