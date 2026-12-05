@@ -133,7 +133,4 @@ AgroVision is a demonstration project. Do not submit real passwords, identity nu
 
 Please report security issues privately through GitHub's private vulnerability reporting for this repository, if enabled. Avoid posting vulnerability details or sensitive data in a public issue.
 
-## License
 
-This project is licensed under the Apache License, Version 2.0. See the
-[full license text](https://www.apache.org/licenses/LICENSE-2.0).
