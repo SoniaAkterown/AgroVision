@@ -1,12 +1,11 @@
-import os
 import hashlib
 import random
 from datetime import datetime
+from pathlib import Path
 from typing import Optional
 from fastapi import FastAPI, Depends, HTTPException, UploadFile, File, Form
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 from passlib.context import CryptContext
@@ -191,6 +190,10 @@ def get_dashboard_overview(db: Session = Depends(get_db)):
         "weather": {"temp_c": 27.5, "humidity": 78, "rain_forecast_mm": 18, "alert": "আগামীকাল বিকেলে বৃষ্টির সম্ভাবনা"}
     }
 
+@app.get("/health")
+def health_check():
+    return {"status": "ok"}
+
 # ==============================================================================
 # 2. SOIL & FERTILIZER INTELLIGENCE (soil.html)
 # ==============================================================================
@@ -262,7 +265,7 @@ def calculate_irrigation(data: IrrigationCalcSchema):
     }
 
 # ==============================================================================
-# 4. CROPSHIELD AI & EXPERT VERIFICATION (cropsheild.html & expert.html)
+# 4. CROPSHIELD AI & EXPERT VERIFICATION (cropshield.html & expert.html)
 # ==============================================================================
 @app.post("/api/cropshield/diagnose")
 async def diagnose_crop_disease(
@@ -490,5 +493,5 @@ def unified_rag_assistant(data: RAGQuerySchema):
 # ==============================================================================
 # SERVE FRONTEND STATIC HTML FILES (Render Single-Service Hosting)
 # ==============================================================================
-if os.path.exists("static"):
-    app.mount("/", StaticFiles(directory="static", html=True), name="static")
+frontend_dir = Path(__file__).resolve().parent.parent / "frontend"
+app.mount("/", StaticFiles(directory=frontend_dir, html=True), name="static")
