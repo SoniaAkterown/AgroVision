@@ -4,7 +4,7 @@ Markdown<p align="center">
 
 <h1 align="center">AgroVision AI 🌾</h1>
 
-<h3 align="center">Zero-IoT Intelligent Agriculture & Supply Chain Ecosystem for Bangladesh (Multi-Agent, Satellite NDVI & Predictive ML)</h3>
+<h3 align="center">Intelligent Agriculture & Supply Chain Ecosystem for Bangladesh (Multi-Agent, Satellite NDVI & Predictive ML)</h3>
 
 <p align="center">
   <img src="https://img.shields.io/github/stars/SoniaAkterown/AgroVision?style=flat&logo=github&color=yellow" alt="Stars">
