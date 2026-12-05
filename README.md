@@ -124,7 +124,7 @@
 
 <hr>
 
-<h2>🏗️ A-to-Z System Workflow</h2>
+<h2>🏗️ System Workflow</h2>
 
 <pre><code>[1. MULTIMODAL &amp; OFFLINE-FIRST UI] (12 Bilingual Modules • Bangla Voice ASR • Leaflet GeoJSON Maps)
                       │
