@@ -1,6 +1,5 @@
 <p align="center">
-  <img src="https://cdn.vectorstock.com/i/500p/69/24/farm-amp-gear-logo-icon-vector-47296924.jpg" alt="AgroVision AI Logo" width="130" style="border-radius: 20px;">
-</p>" alt="AgroVision AI Logo" width="130">
+  <img src="photo_2026-12-06_02-29-10.jpg" alt="AgroVision AI Logo" width="130" style="border-radius: 20px;">
 </p>
 
 <h1 align="center">AgroVision AI </h1>
