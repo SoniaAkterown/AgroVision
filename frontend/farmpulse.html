@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="bn" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FarmPulse Market — Agricultural Market, Price & Net Profit Intelligence</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Hind Siliguri', 'sans-serif'],
+            bangla: ['Hind Siliguri', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-bangla transition-colors duration-200">
+
+  <!-- TOPBAR -->
+  <header class="sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <a href="index.html" class="flex items-center gap-2 font-bold text-lg text-emerald-700 dark:text-emerald-400">
+        <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-base">🌱</span>
+        AgroVision 
+      </a>
+      <span class="hidden sm:inline-block text-slate-300 dark:text-slate-700">|</span>
+      <span class="px-3 py-1 rounded-lg bg-teal-100/80 dark:bg-teal-900/30 text-teal-800 dark:text-teal-300 text-xs font-bold">
+        📈 FarmPulse Market — Mandi Price, Route & Net Profit Intelligence
+      </span>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button onclick="document.documentElement.classList.toggle('dark')" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs" title="Toggle Theme">🌓</button>
+      <a href="farmer.html" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Farmer Hub</a>
+      <a href="index.html" class="px-3 py-1.5 rounded-lg bg-teal-600 text-white text-xs font-semibold hover:bg-teal-700">হোম</a>
+    </div>
+  </header>
+
+  <div class="max-w-[1440px] mx-auto grid lg:grid-cols-12 min-h-[calc(100vh-57px)]">
+    
+    <!-- LEFT NAVIGATION SIDEBAR -->
+    <aside class="lg:col-span-3 xl:col-span-2 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-2.5 space-y-1 overflow-y-auto">
+      <p class="px-3 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">FarmPulse Market</p>
+
+      <button onclick="openFPTab('finder')" id="nav-finder" class="fp-nav w-full text-left px-3 py-2 rounded-xl text-xs font-bold bg-teal-600 text-white flex items-center gap-2 transition">
+        <span></span> Nearby Agricultural Market Finder
+      </button>
+
+      <button onclick="openFPTab('prices')" id="nav-prices" class="fp-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> Live Agricultural Market Price Intelligence
+      </button>
+
+      <button onclick="openFPTab('bestmarket')" id="nav-bestmarket" class="fp-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> AI-Based Best Market Recommendation
+      </button>
+
+      <button onclick="openFPTab('profitcalc')" id="nav-profitcalc" class="fp-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> AI-Based Net Profit Calculator
+      </button>
+
+      <button onclick="openFPTab('prediction')" id="nav-prediction" class="fp-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> AI-Based Crop Price Prediction
+      </button>
+
+      <button onclick="openFPTab('demand')" id="nav-demand" class="fp-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> Market Demand & Supply Intelligence
+      </button>
+
+      <button onclick="openFPTab('transport')" id="nav-transport" class="fp-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> Smart Transportation & Route Cost Intelligence
+      </button>
+
+      <button onclick="openFPTab('marketplace')" id="nav-marketplace" class="fp-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> Farmer-to-Buyer Marketplace
+      </button>
+
+      <button onclick="openFPTab('selltime')" id="nav-selltime" class="fp-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> AI-Based Crop Selling Time Recommendation
+      </button>
+
+      <button onclick="openFPTab('simulator')" id="nav-simulator" class="fp-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> Profit Simulator
+      </button>
+
+      <button onclick="openFPTab('risk')" id="nav-risk" class="fp-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span>⚠️</span> AI-Based Market Risk Prediction
+      </button>
+
+      <button onclick="openFPTab('report')" id="nav-report" class="fp-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span>📄</span> AI-Generated Farmer Profit Report
+      </button>
+
+      <button onclick="openFPTab('assistant')" id="nav-assistant" class="fp-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span>🎙️</span> FarmPulse AI Assistant
+      </button>
+    </aside>
+
+    <!-- MAIN CONTENT WORKSPACE -->
+    <main class="lg:col-span-9 xl:col-span-10 p-5 md:p-7">
+
+      <!-- =========================================================
+           1. NEARBY AGRICULTURAL MARKET FINDER
+      ========================================================== -->
+      <section id="sec-finder" class="fp-sec space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-teal-600 dark:text-teal-400">Nearby Agricultural Market Finder</h1>
+            <p class="text-xs text-slate-500">Current Location Detection (GPS) • District/Upazila Search • Wholesale/Retail Categories • Distance & Favorite Markets</p>
+          </div>
+          <button onclick="detectMarketGPS()" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">
+            📍 Detect My GPS Location
+          </button>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-3 text-xs">
+          <select id="mf-district" onchange="filterMarkets()" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold">
+            <option value="Bogura">জেলা: বগুড়া (শেরপুর / সদর)</option>
+            <option value="Jashore">জেলা: যশোর (মনিরামপুর / সদর)</option>
+            <option value="Munshiganj">জেলা: মুন্সীগঞ্জ (টঙ্গীবাড়ী)</option>
+          </select>
+          <select id="mf-type" onchange="filterMarkets()" class="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold">
+            <option value="all">সব বাজার (Wholesale + Retail)</option>
+            <option value="Wholesale">পাইকারি আড়ত (Wholesale Market)</option>
+            <option value="Retail">খুচরা বাজার (Retail Market)</option>
+          </select>
+          <div id="mf-gps-status" class="px-3 py-2.5 rounded-xl bg-emerald-50 dark:bg-slate-800 border border-emerald-300 dark:border-slate-700 font-semibold flex items-center">
+            📡 অবস্থান: শেরপুর, বগুড়া (২৪.৬৭° N, ৮৯.৪২° E)
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-5">
+          <!-- Interactive SVG Market Map -->
+          <div class="lg:col-span-5 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+            <h2 class="font-bold text-sm">Interactive Nearby Market Map (GPS Radius: 30 km)</h2>
+            <div class="rounded-xl bg-teal-50 dark:bg-slate-800 border border-teal-200 dark:border-slate-700 p-3">
+              <svg viewBox="0 0 320 190" class="w-full h-44">
+                <circle cx="160" cy="95" r="80" fill="none" stroke="#14b8a6" stroke-dasharray="4 4"/>
+                <circle cx="160" cy="95" r="45" fill="none" stroke="#14b8a6" stroke-dasharray="2 2"/>
+                <line x1="160" y1="95" x2="115" y2="65" stroke="#0d9488" stroke-width="2"/>
+                <line x1="160" y1="95" x2="235" y2="55" stroke="#f59e0b" stroke-width="2"/>
+                <line x1="160" y1="95" x2="195" y2="145" stroke="#6366f1" stroke-width="2"/>
+                <!-- Farmer Location -->
+                <circle cx="160" cy="95" r="7" fill="#059669"/>
+                <text x="142" y="114" font-size="9" font-weight="bold" fill="#059669">আপনি (Farm)</text>
+                <!-- Markets -->
+                <circle cx="115" cy="65" r="6" fill="#0d9488"/>
+                <text x="65" y="55" font-size="8.5" font-weight="bold" fill="#0f766e">শেরপুর হাট (4.5 km)</text>
+                <circle cx="235" cy="55" r="7" fill="#d97706"/>
+                <text x="195" y="42" font-size="8.5" font-weight="bold" fill="#b45309">মহাস্থান আড়ত (18 km)</text>
+                <circle cx="195" cy="145" r="6" fill="#4f46e5"/>
+                <text x="170" y="162" font-size="8.5" font-weight="bold" fill="#4338ca">বগুড়া সদর (14 km)</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Market Directory List -->
+          <div id="mf-list" class="lg:col-span-7 space-y-3 text-xs">
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-wrap justify-between items-center gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <h3 class="font-bold text-sm">মহাস্থানগড় পাইকারি সবজি ও শস্য আড়ত</h3>
+                  <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-600 font-bold">Wholesale</span>
+                </div>
+                <p class="text-slate-500 mt-0.5">📍 দূরত্ব: ১৮.২ কিমি • ক্যাটাগরি: ধান, আলু, সবজি • যোগাযোগ: ০১৭১১-XXXXXX</p>
+              </div>
+              <button onclick="saveFavMarket(this)" class="px-3 py-1.5 rounded-lg border border-teal-600 text-teal-600 font-bold hover:bg-teal-50">⭐ Save Favorite</button>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-wrap justify-between items-center gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <h3 class="font-bold text-sm">শেরপুর উপজেলা কৃষি বাজার (Nearest)</h3>
+                  <span class="px-2 py-0.5 rounded bg-teal-500/15 text-teal-600 font-bold">Wholesale & Retail</span>
+                </div>
+                <p class="text-slate-500 mt-0.5">📍 দূরত্ব: ৪.৫ কিমি (নিকটতম) • ক্যাটাগরি: চাল, ধান, শাকসবজি • যোগাযোগ: ০১৮১২-XXXXXX</p>
+              </div>
+              <button onclick="saveFavMarket(this)" class="px-3 py-1.5 rounded-lg border border-teal-600 text-teal-600 font-bold hover:bg-teal-50">⭐ Save Favorite</button>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-wrap justify-between items-center gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <h3 class="font-bold text-sm">বগুড়া রাজাবাজার ও ফতেহ আলী বাজার</h3>
+                  <span class="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-600 font-bold">Retail + Wholesale</span>
+                </div>
+                <p class="text-slate-500 mt-0.5">📍 দূরত্ব: ১৪.০ কিমি • ক্যাটাগরি: সবজি, ফল, ধান ও ডাল • যোগাযোগ: ০১৯১৩-XXXXXX</p>
+              </div>
+              <button onclick="saveFavMarket(this)" class="px-3 py-1.5 rounded-lg border border-teal-600 text-teal-600 font-bold hover:bg-teal-50">⭐ Save Favorite</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           2. LIVE AGRICULTURAL MARKET PRICE INTELLIGENCE
+      ========================================================== -->
+      <section id="sec-prices" class="fp-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-teal-600 dark:text-teal-400">Live Agricultural Market Price Intelligence</h1>
+            <p class="text-xs text-slate-500">Crop-Wise, District & Upazila Price Comparison • Wholesale vs Retail Tracking • Daily & Historical Trend</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold">● Live DAM / Mandi Feed Updated Today</span>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500">
+                <th class="py-3">ফসলের নাম (Crop)</th>
+                <th class="py-3">বাজার ও জেলা</th>
+                <th class="py-3">পাইকারি দর (Wholesale)</th>
+                <th class="py-3">খুচরা দর (Retail)</th>
+                <th class="py-3">গত ৭ দিনের পরিবর্তন</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr>
+                <td class="py-3 font-bold">🌾 ব্রি ধান-২৮ (শুকনো)</td>
+                <td class="py-3">মহাস্থান আড়ত, বগুড়া</td>
+                <td class="py-3 font-bold text-emerald-600">৳ ১,৩৮০ / মণ (৳ ৩৪.৫/কেজি)</td>
+                <td class="py-3">৳ ১,৪৫০ / মণ</td>
+                <td class="py-3 text-emerald-600 font-bold">▲ +৳ ৬০ (+4.5%)</td>
+              </tr>
+              <tr>
+                <td class="py-3 font-bold">🌾 ব্রি ধান-২৮ (শুকনো)</td>
+                <td class="py-3">শেরপুর উপজেলা বাজার</td>
+                <td class="py-3 font-bold">৳ ১,২৯০ / মণ (৳ ৩২.২৫/কেজি)</td>
+                <td class="py-3">৳ ১,৩৬০ / মণ</td>
+                <td class="py-3 text-emerald-600 font-bold">▲ +৳ ২০ (+1.6%)</td>
+              </tr>
+              <tr>
+                <td class="py-3 font-bold">🥔 ডায়মন্ড আলু</td>
+                <td class="py-3">টঙ্গীবাড়ী আড়ত, মুন্সীগঞ্জ</td>
+                <td class="py-3 font-bold text-emerald-600">৳ ১,০৫০ / মণ (৳ ২৬.২৫/কেজি)</td>
+                <td class="py-3">৳ ১,১৮০ / মণ</td>
+                <td class="py-3 text-amber-600 font-bold">▼ -৳ ১৫ (-1.4%)</td>
+              </tr>
+              <tr>
+                <td class="py-3 font-bold">🍅 হাইব্রিড টমেটো</td>
+                <td class="py-3">মনিরামপুর আড়ত, যশোর</td>
+                <td class="py-3 font-bold text-emerald-600">৳ ১,৬০০ / মণ (৳ ৪০.০/কেজি)</td>
+                <td class="py-3">৳ ১,৮৫০ / মণ</td>
+                <td class="py-3 text-emerald-600 font-bold">▲ +৳ ১২০ (+8.1%)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           3. AI-BASED BEST MARKET RECOMMENDATION
+      ========================================================== -->
+      <section id="sec-bestmarket" class="fp-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-emerald-700 dark:text-emerald-400">AI-Based Best Market Recommendation</h1>
+            <p class="text-xs text-slate-500">Net Profit-Based Ranking • Price, Distance, Transport Cost & Demand-Based Market Scoring</p>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-full bg-emerald-600 text-white text-xs font-bold">
+            🏆 #1 AI Recommended: মহাস্থানগড় পাইকারি আড়ত
+          </span>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4 text-xs">
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-emerald-500 space-y-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white font-bold">Rank #1 • সর্বোচ্চ নিট লাভ</span>
+            <h3 class="text-lg font-bold">মহাস্থানগড় পাইকারি আড়ত</h3>
+            <p class="text-slate-500">দূরত্ব: ১৮.২ কিমি • পরিবহন খরচ: ৳ ১,৮০০ (মিনি ট্রাক)</p>
+            <p class="text-base font-extrabold text-emerald-600">বিক্রয় দর: ৳ ১,৩৮০ / মণ</p>
+            <p class="p-2.5 rounded-xl bg-emerald-50 dark:bg-slate-800 font-semibold">১০০ মণ ধানে পরিবহন বাদে নিট লাভ: <strong>+৳ ৭,২০০ বেশি</strong> (স্থানীয় বাজারের তুলনায়)</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-600 font-bold">Rank #2 • দ্রুত বিক্রি</span>
+            <h3 class="text-lg font-bold">বগুড়া সদর ফতেহ আলী আড়ত</h3>
+            <p class="text-slate-500">দূরত্ব: ১৪.০ কিমি • পরিবহন খরচ: ৳ ১,৪০০</p>
+            <p class="text-base font-extrabold text-sky-600">বিক্রয় দর: ৳ ১,৩৪০ / মণ</p>
+            <p class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800">চাহিদা স্কোর: ৮৮/১০০ • প্রতিযোগিতা মাঝারি</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-slate-500/15 text-slate-500 font-bold">Rank #3 • নিকটতম</span>
+            <h3 class="text-lg font-bold">শেরপুর উপজেলা হাট</h3>
+            <p class="text-slate-500">দূরত্ব: ৪.৫ কিমি • পরিবহন খরচ: ৳ ৫০০ (ভ্যান)</p>
+            <p class="text-base font-extrabold">বিক্রয় দর: ৳ ১,২৯০ / মণ</p>
+            <p class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800">অল্প পরিমাণ (৫–১০ মণ) বিক্রির জন্য উপযুক্ত</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           4. AI-BASED NET PROFIT CALCULATOR (ALL COSTS INCLUDED)
+      ========================================================== -->
+      <section id="sec-profitcalc" class="fp-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-emerald-700 dark:text-emerald-400">AI-Based Net Profit Calculator</h1>
+            <p class="text-xs text-slate-500">Seed, Fertilizer, Pesticide, Labor, Irrigation, Harvesting, Packaging, Transport, Loading & Commission</p>
+          </div>
+          <span id="np-margin-badge" class="px-3.5 py-1.5 rounded-full bg-emerald-600 text-white text-xs font-bold">
+            Net Profit Margin: +37.5%
+          </span>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3 text-xs">
+            <h2 class="font-bold text-base">উৎপাদন ও বাজারজাতকরণের সব খরচ লিখুন (৳)</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              <div><label class="font-semibold">ফসলের পরিমাণ (মণ)</label><input id="np-qty" type="number" value="100" oninput="calcNetProfit()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold" /></div>
+              <div><label class="font-semibold">বিক্রয় দর (৳/মণ)</label><input id="np-price" type="number" value="1380" oninput="calcNetProfit()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold" /></div>
+              <div><label class="font-semibold">বীজ খরচ (Seed)</label><input id="np-seed" type="number" value="4500" oninput="calcNetProfit()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold" /></div>
+              <div><label class="font-semibold">সার খরচ (Fertilizer)</label><input id="np-fert" type="number" value="14000" oninput="calcNetProfit()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold" /></div>
+              <div><label class="font-semibold">কীটনাশক (Pesticide)</label><input id="np-pest" type="number" value="3500" oninput="calcNetProfit()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold" /></div>
+              <div><label class="font-semibold">শ্রমিক খরচ (Labor)</label><input id="np-labor" type="number" value="22000" oninput="calcNetProfit()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold" /></div>
+              <div><label class="font-semibold">সেচ খরচ (Irrigation)</label><input id="np-irrig" type="number" value="11000" oninput="calcNetProfit()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold" /></div>
+              <div><label class="font-semibold">ফসল কাটা ও মাড়াই</label><input id="np-harv" type="number" value="15000" oninput="calcNetProfit()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold" /></div>
+              <div><label class="font-semibold">বস্তা ও প্যাকিং</label><input id="np-pack" type="number" value="3000" oninput="calcNetProfit()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold" /></div>
+              <div><label class="font-semibold">পরিবহন (Transport)</label><input id="np-trans" type="number" value="4500" oninput="calcNetProfit()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold" /></div>
+              <div><label class="font-semibold">লোডিং / আনলোডিং</label><input id="np-load" type="number" value="2500" oninput="calcNetProfit()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold" /></div>
+              <div><label class="font-semibold">আড়ত কমিশন / খাজনা</label><input id="np-comm" type="number" value="6200" oninput="calcNetProfit()" class="w-full mt-1 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold" /></div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-3 text-xs">
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <p class="text-slate-500">মোট বিক্রয় আয় (Total Revenue)</p>
+              <p id="np-rev" class="text-2xl font-extrabold text-sky-600 mt-1">৳ ১,৩৮,০০০</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <p class="text-slate-500">মোট উৎপাদন ও বিপণন খরচ (Total Cost)</p>
+              <p id="np-cost" class="text-2xl font-extrabold text-rose-600 mt-1">৳ ৮৬,২০০</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-slate-800 border-2 border-emerald-500">
+              <p class="text-emerald-800 dark:text-emerald-300 font-bold">প্রকৃত নিট লাভ (Net Profit)</p>
+              <p id="np-profit" class="text-3xl font-extrabold text-emerald-600 mt-1">৳ ৫১,৮০০</p>
+              <p id="np-per-maund" class="text-slate-600 dark:text-slate-300 mt-1">প্রতি মণে নিট লাভ: ৳ ৫১৮</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           5. AI-BASED CROP PRICE PREDICTION
+      ========================================================== -->
+      <section id="sec-prediction" class="fp-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">AI-Based Crop Price Prediction (7-Day & 15-Day Forecast)</h1>
+            <p class="text-xs text-slate-500">7-Day & 15-Day Price Trend • Seasonal & Harvest-Time Forecasting • Price Fluctuation Alert</p>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-full bg-emerald-600 text-white text-xs font-bold">
+            📈 15-Day Forecast: +6.5% Upward Trend
+          </span>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">আজকের বাজারদর (Today)</p>
+            <p class="text-2xl font-extrabold mt-1">৳ ১,৩৮০ / মণ</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">৭ দিন পর সম্ভাব্য দাম (7-Day AI)</p>
+            <p class="text-2xl font-extrabold text-sky-600 mt-1">৳ ১,৪২০ / মণ (+৳ ৪০)</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-500">
+            <p class="text-slate-500">১৫ দিন পর সম্ভাব্য দাম (15-Day AI)</p>
+            <p class="text-2xl font-extrabold text-emerald-600 mt-1">৳ ১,৪৭০ / মণ (+৳ ৯০)</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           6. MARKET DEMAND & SUPPLY INTELLIGENCE
+      ========================================================== -->
+      <section id="sec-demand" class="fp-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h1 class="text-2xl font-bold text-teal-600 dark:text-teal-400">Market Demand & Supply Intelligence</h1>
+          <p class="text-xs text-slate-500">High-Demand Crop Identification • Low-Supply Market Detection • Wholesale Buyer Demand & Opportunity Score</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4 text-xs">
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-600 font-bold">Opportunity Score: 93/100</span>
+            <h3 class="font-bold text-base">ব্রি ধান-২৮ ও মিনিকেট</h3>
+            <p class="text-slate-500">চাহিদা: অত্যন্ত বেশি • সরবরাহ: কম (Low-Supply Market)</p>
+            <p class="text-emerald-600 font-semibold">অটো রাইস মিলগুলোর ক্রয় চাহিদা ২২% বেড়েছে।</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-600 font-bold">Opportunity Score: 86/100</span>
+            <h3 class="font-bold text-base">হাইব্রিড টমেটো ও কাঁচা মরিচ</h3>
+            <p class="text-slate-500">চাহিদা: উচ্চ (ঢাকা ও চট্টগ্রাম পাইকারি বাজার)</p>
+            <p class="text-sky-600 font-semibold">সুপারশপ ও ক্যাটারিং বায়ারদের সরাসরি অর্ডার রয়েছে।</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-600 font-bold">Opportunity Score: 64/100</span>
+            <h3 class="font-bold text-base">ডায়মন্ড আলু</h3>
+            <p class="text-slate-500">চাহিদা: স্বাভাবিক • সরবরাহ: পর্যাপ্ত</p>
+            <p class="text-amber-600 font-semibold">কোল্ড স্টোরেজ থেকে ধাপে ধাপে ছাড়া লাভজনক।</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           7. SMART TRANSPORTATION & ROUTE COST INTELLIGENCE
+      ========================================================== -->
+      <section id="sec-transport" class="fp-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h1 class="text-2xl font-bold text-amber-600 dark:text-amber-400">Smart Transportation & Route Cost Intelligence</h1>
+          <p class="text-xs text-slate-500">Distance • Travel Time • Vehicle Type • Fuel Cost • Delivery Cost Per KG & Route Profit Comparison</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4 text-xs">
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-emerald-500 space-y-1.5">
+            <span class="px-2 py-0.5 rounded bg-emerald-600 text-white font-bold">Recommended Route (NH-5)</span>
+            <h3 class="font-bold text-base">শেরপুর → মহাস্থানগড় আড়ত</h3>
+            <p class="text-slate-500">দূরত্ব: ১৮.২ কিমি • সময়: ৩২ মিনিট</p>
+            <p class="text-slate-500">প্রস্তাবিত যান: ১.৫ টন পিকআপ ভ্যান</p>
+            <p class="text-base font-extrabold text-emerald-600">ভাড়া: ৳ ১,৮০০ (৳ ০.৪৫ / কেজি)</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-600 font-bold">Short Route</span>
+            <h3 class="font-bold text-base">শেরপুর → বগুড়া সদর</h3>
+            <p class="text-slate-500">দূরত্ব: ১৪.০ কিমি • সময়: ২৫ মিনিট</p>
+            <p class="text-slate-500">প্রস্তাবিত যান: নসিমন / মিনি পিকআপ</p>
+            <p class="text-base font-extrabold text-sky-600">ভাড়া: ৳ ১,৪০০ (৳ ০.৩৫ / কেজি)</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <span class="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-600 font-bold">Long-Haul Bulk</span>
+            <h3 class="font-bold text-base">বগুড়া → কারওয়ান বাজার (ঢাকা)</h3>
+            <p class="text-slate-500">দূরত্ব: ১৯৬ কিমি • সময়: ৪ ঘণ্টা ৩০ মিনিট</p>
+            <p class="text-slate-500">প্রস্তাবিত যান: ৫ টন ট্রাক (শেয়ার্ড লোড)</p>
+            <p class="text-base font-extrabold text-indigo-600">ভাড়া: ৳ ৯,৫০০ (৳ ১.৯০ / কেজি)</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           8. FARMER-TO-BUYER MARKETPLACE (DIRECT LISTING & OFFERS)
+      ========================================================== -->
+      <section id="sec-marketplace" class="fp-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-emerald-700 dark:text-emerald-400">Farmer-to-Buyer Direct Marketplace & Negotiation</h1>
+            <p class="text-xs text-slate-500">Farmer Product Listing • Wholesale Buyer Discovery • Direct Offer & Bulk Order Management</p>
+          </div>
+          <a href="buyer.html" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700">
+            Buyer Portal ওপেন করুন →
+          </a>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6 text-xs">
+          <div class="lg:col-span-5 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+            <h2 class="font-bold text-base">নতুন ফসল বিক্রির বিজ্ঞাপন দিন</h2>
+            <input id="fp-list-crop" type="text" value="ব্রি ধান-২৮ (QR Grade A+)" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="fp-list-qty" type="text" value="১০০ মণ (৩.৫ টন)" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold" />
+              <input id="fp-list-price" type="text" value="৳ ১,৪০০ / মণ" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold" />
+            </div>
+            <button onclick="postFarmerListing()" class="w-full py-2.5 bg-teal-600 hover:bg-teal-700 text-white font-bold rounded-xl">
+              + মার্কেটপ্লেসে লিস্টিং প্রকাশ করুন
+            </button>
+          </div>
+
+          <div id="fp-offers-list" class="lg:col-span-7 space-y-3">
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-500 flex flex-wrap justify-between items-center gap-2">
+              <div>
+                <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-600 font-bold">Verified Wholesale Buyer</span>
+                <h3 class="font-bold text-sm mt-1">মেসার্স যমুনা অটো রাইস মিল (বগুড়া)</h3>
+                <p class="text-slate-500">অফার: ১০০ মণ ব্রি ধান-২৮ @ <strong>৳ ১,৩৯০ / মণ</strong> (নিজস্ব ট্রাকে পরিবহন)</p>
+              </div>
+              <button onclick="this.textContent='✓ Offer Accepted'; this.className='px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold'" class="px-3 py-1.5 rounded-lg bg-teal-600 text-white font-bold">Accept Offer</button>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-wrap justify-between items-center gap-2">
+              <div>
+                <span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-600 font-bold">Food Processing Company</span>
+                <h3 class="font-bold text-sm mt-1">প্রাণ এগ্রো কালেকশন সেন্টার (নাটোর)</h3>
+                <p class="text-slate-500">অফার: ৫০ মণ হাইব্রিড টমেটো @ <strong>৳ ১,৬২০ / মণ</strong></p>
+              </div>
+              <button onclick="this.textContent='✓ Offer Accepted'; this.className='px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold'" class="px-3 py-1.5 rounded-lg bg-teal-600 text-white font-bold">Accept Offer</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           9. AI-BASED CROP SELLING TIME RECOMMENDATION
+      ========================================================== -->
+      <section id="sec-selltime" class="fp-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">AI-Based Crop Selling Time Recommendation (Sell Now vs Sell Later)</h1>
+            <p class="text-xs text-slate-500">Best Selling Date Prediction • Storage Cost & Loss Risk Integration • Expected Future Revenue</p>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-full bg-indigo-600 text-white text-xs font-bold">
+            AI Advice: ১৫ দিন সংরক্ষণ করে বিক্রি করুন (+৳ ৭,৫০০ নিট বাড়তি লাভ)
+          </span>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-5 text-xs">
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+            <h3 class="font-bold text-base">Option A: আজই বিক্রি করলে (Sell Now)</h3>
+            <p>বিক্রয় দর: <strong>৳ ১,৩৮০ / মণ</strong> (১০০ মণ = ৳ ১,৩৮,০০০)</p>
+            <p>সংরক্ষণ খরচ ও ঝুঁকি: ৳ ০</p>
+            <p class="text-lg font-bold text-slate-600 dark:text-slate-300 pt-1">মোট আয়: ৳ ১,৩৮,০০০</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-emerald-500 space-y-2">
+            <h3 class="font-bold text-base text-emerald-600">Option B: ১৫ দিন পর বিক্রি করলে (Sell Later — Recommended)</h3>
+            <p>পূর্বাভাসিত দর: <strong>৳ ১,৪৭০ / মণ</strong> (১০০ মণ = ৳ ১,৪৭,০০০)</p>
+            <p>১৫ দিনের গুদাম খরচ ও আর্দ্রতা সমন্বয়: -৳ ১,৫০০</p>
+            <p class="text-lg font-extrabold text-emerald-600 pt-1">নিট ভবিষ্যৎ আয়: ৳ ১,৪৫,৫০০ (+৳ ৭,৫০০ বেশি)</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           10. PROFIT SIMULATOR (WHAT-IF INTERACTIVE SLIDERS)
+      ========================================================== -->
+      <section id="sec-simulator" class="fp-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h1 class="text-2xl font-bold text-teal-600 dark:text-teal-400">Interactive Profit Simulator (What-If Scenario Testing)</h1>
+          <p class="text-xs text-slate-500">Selling Price Simulator • Quantity Change • Transportation & Production Cost Simulator</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6 text-xs">
+          <div class="lg:col-span-6 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+            <div>
+              <div class="flex justify-between font-bold"><span>বিক্রয় মূল্য পরিবর্তন (৳/মণ)</span><span id="sim-price-val" class="text-emerald-600">৳ ১,৪০০</span></div>
+              <input id="sim-price" type="range" min="1100" max="1700" step="10" value="1400" oninput="runProfitSim()" class="w-full accent-teal-600 mt-1" />
+            </div>
+            <div>
+              <div class="flex justify-between font-bold"><span>বিক্রয়ের পরিমাণ (মণ)</span><span id="sim-qty-val" class="text-sky-600">১০০ মণ</span></div>
+              <input id="sim-qty" type="range" min="20" max="300" step="10" value="100" oninput="runProfitSim()" class="w-full accent-teal-600 mt-1" />
+            </div>
+            <div>
+              <div class="flex justify-between font-bold"><span>পরিবহন ও বাজার খরচ (৳)</span><span id="sim-trans-val" class="text-amber-600">৳ ৮,০০০</span></div>
+              <input id="sim-trans" type="range" min="1000" max="25000" step="500" value="8000" oninput="runProfitSim()" class="w-full accent-teal-600 mt-1" />
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 p-6 rounded-2xl bg-emerald-50 dark:bg-slate-800 border-2 border-emerald-500 flex flex-col justify-center space-y-2">
+            <p class="font-bold text-emerald-800 dark:text-emerald-300">Simulated Best Profit Scenario</p>
+            <p id="sim-rev" class="text-base font-bold">মোট বিক্রয় আয়: ৳ ১,৪০,০০০</p>
+            <p id="sim-net" class="text-3xl font-extrabold text-emerald-600">সিমুলেটেড নিট লাভ: ৳ ৫৯,০০০</p>
+            <p class="text-slate-500">গড় উৎপাদন খরচ ৳ ৭৩০/মণ ধরে হিসাবকৃত</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           11. AI-BASED MARKET RISK PREDICTION
+      ========================================================== -->
+      <section id="sec-risk" class="fp-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h1 class="text-2xl font-bold text-rose-600 dark:text-rose-400">AI-Based Market Risk Prediction</h1>
+          <p class="text-xs text-slate-500">Price Drop Risk • Market Oversupply Risk • Perishable Crop Selling Alert & Volatility Analysis</p>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border-l-4 border-emerald-500">
+            <h3 class="font-bold text-sm">🌾 ধান ও চাল (Low Risk: 14%)</h3>
+            <p class="text-slate-500 mt-1">বাজারে অতিরিক্ত সরবরাহের ঝুঁকি নেই; দাম স্থিতিশীল ও ঊর্ধ্বমুখী।</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border-l-4 border-amber-500">
+            <h3 class="font-bold text-sm">🥔 আলু (Moderate Oversupply: 42%)</h3>
+            <p class="text-slate-500 mt-1">একসাথে বেশি আলু বাজারে এলে দাম ১০% কমতে পারে; আড়ত ভাগ করে বিক্রি করুন।</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border-l-4 border-rose-500">
+            <h3 class="font-bold text-sm">🍅 টমেটো (Perishable Alert: High)</h3>
+            <p class="text-slate-500 mt-1">পচনশীল ফসল হওয়ায় সংগ্রহের ৪৮ ঘণ্টার মধ্যে নিকটস্থ পাইকারি বাজারে বিক্রি করুন।</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           12. AI-GENERATED FARMER PROFIT REPORT (PDF DOWNLOAD)
+      ========================================================== -->
+      <section id="sec-report" class="fp-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-teal-600 dark:text-teal-400">AI-Generated Farmer Profit Report</h1>
+            <p class="text-xs text-slate-500">Production Cost • Market-Wise Revenue • Net Profit • Profit Margin & Downloadable PDF</p>
+          </div>
+          <button onclick="window.print()" class="px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold rounded-xl">
+            🖨️ Download / Print PDF Profit Report
+          </button>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border-2 border-teal-500/40 space-y-4 text-xs">
+          <div class="flex flex-wrap justify-between items-center border-b border-slate-200 dark:border-slate-800 pb-3">
+            <div>
+              <h2 class="text-lg font-bold text-teal-700 dark:text-teal-400">FarmPulse Market — Seasonal Farmer Financial & Profit Statement</h2>
+              <p class="text-slate-500">কৃষক: আব্দুল করিম • জেলা: বগুড়া • মৌসুম: ২০২৬</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-600 text-white font-bold">Net Margin: +37.5%</span>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-3">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800"><strong>Total Revenue:</strong> ৳ ১,৩৮,০০০ (১০০ মণ ধান)</div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800"><strong>Total Cost (Prod + Market):</strong> ৳ ৮৬,২০০</div>
+            <div class="p-3 rounded-xl bg-emerald-50 dark:bg-slate-800 text-emerald-700 dark:text-emerald-300"><strong>Verified Net Profit:</strong> ৳ ৫১,৮০০</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           13. FARMPULSE AI ASSISTANT (BANGLA & ENGLISH RAG + VOICE)
+      ========================================================== -->
+      <section id="sec-assistant" class="fp-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-teal-600 dark:text-teal-400">FarmPulse AI Assistant (Bangla + English Market RAG)</h1>
+            <p class="text-xs text-slate-500">বাংলা ও ইংরেজিতে বাজারদর, নিকটস্থ আড়ত, নিট লাভ ও ফসল বিক্রির সেরা সময় সম্পর্কে প্রশ্ন করুন</p>
+          </div>
+          <button onclick="speakFarmPulse()" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold rounded-xl">
+            🎙️ উত্তরটি বাংলায় শুনুন (Voice)
+          </button>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800 space-y-2 text-xs min-h-[130px]">
+            <p class="font-bold text-teal-600">📈 FarmPulse Market RAG Assistant (DAM & Live Mandi Intelligence):</p>
+            <p id="fp-rag-answer" class="leading-relaxed">
+              আসসালামু আলাইকুম! আজ বগুড়ার মহাস্থানগড় পাইকারি আড়তে ব্রি ধান-২৮ প্রতি মণ ৳ ১,৩৮০ টাকায় বিক্রি হচ্ছে, যা আপনার স্থানীয় হাটের চেয়ে মণপ্রতি ৳ ৯০ বেশি। ১০০ মণ ধান মহাস্থান আড়তে নিয়ে গেলে পরিবহন খরচ বাদেও ৳ ৭,২০০ বেশি নিট লাভ হবে।
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2 text-xs">
+            <button onclick="askFarmPulse('কোন বাজারে ধান বিক্রি করলে বেশি লাভ হবে?')" class="px-3 py-1.5 rounded-lg bg-teal-50 dark:bg-slate-800 border border-teal-300 dark:border-slate-700 font-semibold">🏆 কোন বাজারে ধান বিক্রি করলে বেশি লাভ?</button>
+            <button onclick="askFarmPulse('আজ বিক্রি করব নাকি ১৫ দিন অপেক্ষা করব?')" class="px-3 py-1.5 rounded-lg bg-teal-50 dark:bg-slate-800 border border-teal-300 dark:border-slate-700 font-semibold">⏳ আজ বিক্রি করব নাকি ১৫ দিন অপেক্ষা করব?</button>
+            <button onclick="askFarmPulse('How to calculate net profit per maund?')" class="px-3 py-1.5 rounded-lg bg-teal-50 dark:bg-slate-800 border border-teal-300 dark:border-slate-700 font-semibold">🇬🇧 How to calculate net profit per maund?</button>
+          </div>
+
+          <div class="flex gap-2">
+            <input id="fp-rag-input" type="text" placeholder="বাংলা বা English-এ বাজারদর বা লাভ সম্পর্কে প্রশ্ন লিখুন..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+            <button onclick="askFarmPulse()" class="px-5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold rounded-xl shrink-0">
+              জিজ্ঞাসা করুন
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    function openFPTab(tabId) {
+      document.querySelectorAll('.fp-sec').forEach(s => s.classList.add('hidden'));
+      const target = document.getElementById('sec-' + tabId);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.fp-nav').forEach(btn => {
+        btn.className = 'fp-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition';
+      });
+      const active = document.getElementById('nav-' + tabId);
+      if (active) {
+        active.className = 'fp-nav w-full text-left px-3 py-2 rounded-xl text-xs font-bold bg-teal-600 text-white flex items-center gap-2 transition';
+      }
+    }
+
+    // Section 1: GPS & Favorite Market
+    function detectMarketGPS() {
+      const el = document.getElementById('mf-gps-status');
+      el.textContent = '📡 GPS অবস্থান নিশ্চিত হয়েছে: শেরপুর, বগুড়া (৩টি নিকটস্থ বাজার শনাক্ত)';
+    }
+
+    function saveFavMarket(btn) {
+      btn.textContent = '★ Saved Favorite';
+      btn.className = 'px-3 py-1.5 rounded-lg bg-teal-600 text-white font-bold';
+    }
+
+    // Section 4: Net Profit Calculator
+    function calcNetProfit() {
+      const qty = parseFloat(document.getElementById('np-qty').value) || 0;
+      const price = parseFloat(document.getElementById('np-price').value) || 0;
+      const costs = ['np-seed','np-fert','np-pest','np-labor','np-irrig','np-harv','np-pack','np-trans','np-load','np-comm']
+        .reduce((sum, id) => sum + (parseFloat(document.getElementById(id).value) || 0), 0);
+
+      const rev = qty * price;
+      const profit = rev - costs;
+      const margin = rev > 0 ? ((profit / rev) * 100).toFixed(1) : 0;
+      const perMaund = qty > 0 ? Math.round(profit / qty) : 0;
+
+      document.getElementById('np-rev').textContent = '৳ ' + rev.toLocaleString();
+      document.getElementById('np-cost').textContent = '৳ ' + costs.toLocaleString();
+      document.getElementById('np-profit').textContent = '৳ ' + profit.toLocaleString();
+      document.getElementById('np-per-maund').textContent = `প্রতি মণে নিট লাভ: ৳ ${perMaund.toLocaleString()}`;
+      document.getElementById('np-margin-badge').textContent = `Net Profit Margin: ${margin}%`;
+    }
+
+    // Section 8: Post Farmer Listing
+    function postFarmerListing() {
+      const crop = document.getElementById('fp-list-crop').value;
+      const qty = document.getElementById('fp-list-qty').value;
+      const price = document.getElementById('fp-list-price').value;
+      const list = document.getElementById('fp-offers-list');
+      const div = document.createElement('div');
+      div.className = 'p-4 rounded-2xl bg-emerald-50/70 dark:bg-slate-800 border border-emerald-400';
+      div.innerHTML = `<span class="px-2 py-0.5 rounded bg-emerald-600 text-white font-bold">Live Listing Published</span><h3 class="font-bold text-sm mt-1">${crop} • ${qty}</h3><p class="text-slate-600 dark:text-slate-300">প্রত্যাশিত বিক্রয় দর: <strong>${price}</strong> — পাইকারদের নোটিফিকেশন পাঠানো হয়েছে।</p>`;
+      list.prepend(div);
+    }
+
+    // Section 10: Profit Simulator
+    function runProfitSim() {
+      const price = parseInt(document.getElementById('sim-price').value);
+      const qty = parseInt(document.getElementById('sim-qty').value);
+      const trans = parseInt(document.getElementById('sim-trans').value);
+
+      document.getElementById('sim-price-val').textContent = '৳ ' + price.toLocaleString();
+      document.getElementById('sim-qty-val').textContent = qty + ' মণ';
+      document.getElementById('sim-trans-val').textContent = '৳ ' + trans.toLocaleString();
+
+      const rev = price * qty;
+      const prodCost = qty * 730;
+      const net = rev - prodCost - trans;
+      document.getElementById('sim-rev').textContent = 'মোট বিক্রয় আয়: ৳ ' + rev.toLocaleString();
+      document.getElementById('sim-net').textContent = 'সিমুলেটেড নিট লাভ: ৳ ' + net.toLocaleString();
+    }
+
+    // Section 13: FarmPulse AI Assistant
+    function askFarmPulse(preset) {
+      const q = preset || document.getElementById('fp-rag-input').value.trim();
+      const ans = document.getElementById('fp-rag-answer');
+      if (q.toLowerCase().includes('profit') || q.toLowerCase().includes('maund')) {
+        ans.textContent = 'Net Profit = Total Revenue (Quantity × Selling Price) minus Total Production Cost (Seed, Fertilizer, Irrigation, Labor, Harvesting) and Selling Expenses (Packaging, Transport, Loading, Market Commission).';
+      } else if (q.includes('১৫ দিন') || q.includes('অপেক্ষা')) {
+        ans.textContent = 'AI ১৫-দিনের মূল্য পূর্বাভাস অনুযায়ী ধানের দাম মণপ্রতি ৳ ৯০ বাড়তে পারে। আপনার গুদামের আর্দ্রতা ১২.১% নিরাপদ সীমায় থাকায় ১৫ দিন অপেক্ষা করলে অতিরিক্ত ৳ ৭,৫০০ নিট লাভ হবে।';
+      } else {
+        ans.textContent = 'মহাস্থানগড় পাইকারি আড়তে ব্রি ধান-২৮ ৳ ১,৩৮০/মণ দরে বিক্রি হচ্ছে। পরিবহন খরচ ৳ ১,৮০০ বাদ দিয়েও নিকটস্থ শেরপুর বাজারের তুলনায় ৳ ৭,২০০ বেশি লাভ পাবেন।';
+      }
+      if (!preset) document.getElementById('fp-rag-input').value = '';
+    }
+
+    function speakFarmPulse() {
+      const text = document.getElementById('fp-rag-answer').textContent;
+      if ('speechSynthesis' in window) {
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'bn-BD';
+        window.speechSynthesis.speak(utter);
+      }
+      alert('🎙️ FarmPulse AI পরামর্শ:\n' + text);
+    }
+  </script>
+</body>
+</html>

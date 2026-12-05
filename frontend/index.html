@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AgroVision AI — Complete Agricultural Intelligence Ecosystem</title>
+  <title>AgroVision — Complete Agricultural Intelligence Ecosystem</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>
@@ -27,10 +27,10 @@
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
       <!-- Logo -->
       <a href="index.html" class="flex items-center gap-2.5">
-        <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-xl shadow">🌱</div>
+        <img src="https://cdn.vectorstock.com/i/500p/69/24/farm-amp-gear-logo-icon-vector-47296924.jpg" alt="AgroVision AI Logo" class="w-10 h-10 rounded-xl object-cover shadow" />
         <div>
           <span class="text-xl font-bold text-emerald-700 dark:text-emerald-400">AgroVision AI</span>
-          <span class="block text-[11px] text-slate-500 dark:text-slate-400 -mt-1">Agentic Smart Farming</span>
+          <span class="block text-[11px] text-slate-500 dark:text-slate-400 -mt-1">Smart Farming</span>
         </div>
       </a>
 
@@ -39,19 +39,22 @@
         <a href="#" class="text-emerald-600 dark:text-emerald-400 font-semibold" data-bn="হোম" data-en="Home">হোম</a>
         <a href="#categories" class="hover:text-emerald-600 transition" data-bn="AI মডিউলসমূহ" data-en="AI Modules">AI মডিউলসমূহ</a>
         <a href="#marketplace" class="hover:text-emerald-600 transition" data-bn="এগ্রি-মার্কেটপ্লেস" data-en="AgriMarketplace">এগ্রি-মার্কেটপ্লেস</a>
-        <a href="#services" class="hover:text-emerald-600 transition" data-bn="ডিজিটাল টুইন ও ড্রোন" data-en="Digital Twin & Drone">ডিজিটাল টুইন ও ড্রোন</a>
+        <a href="#services" class="hover:text-emerald-600 transition" data-bn="ডিজিটাল টুইন ও বীমা" data-en="Digital Twin & Insurance">ডিজিটাল টুইন ও বীমা</a>
         <a href="#experts" class="hover:text-emerald-600 transition" data-bn="কৃষি বিশেষজ্ঞ" data-en="Experts">কৃষি বিশেষজ্ঞ</a>
       </nav>
 
       <!-- Right Actions -->
-      <div class="flex items-center gap-2.5">
+      <div class="flex items-center gap-2">
         <button id="langToggle" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">
           EN / বাংলা
         </button>
         <button id="themeToggle" class="p-2 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800" title="Toggle Theme">
           🌓
         </button>
-        <button onclick="openAuthModal()" class="px-4 py-2 text-sm font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition" data-bn="লগইন / পোর্টাল" data-en="Login / Portals">
+        <button onclick="openAuthModal('register')" class="hidden sm:inline-block px-3.5 py-2 text-xs font-semibold rounded-lg border border-emerald-600 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-slate-800 transition" data-bn="রেজিস্ট্রেশন" data-en="Register">
+          রেজিস্ট্রেশন
+        </button>
+        <button onclick="openAuthModal('login')" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition" data-bn="লগইন / পোর্টাল" data-en="Login / Portals">
           লগইন / পোর্টাল
         </button>
       </div>
@@ -76,11 +79,8 @@
   <section class="relative bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 text-white py-14 px-4">
     <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-8 items-center">
       <div class="lg:col-span-7 space-y-5">
-        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-700/60 border border-emerald-400/30 text-xs font-medium">
-          🇧🇩 Bangladesh-First • 7 LangGraph AI Agents • Offline-First
-        </span>
         <h1 class="text-3xl md:text-5xl font-bold leading-tight">
-          Smarter Farming. Better Decisions. <span class="text-amber-300">Higher Profits.</span>
+          Smarter Farming
         </h1>
         <p class="text-emerald-100 text-base md:text-lg max-w-2xl"
            data-bn="মাটি পরীক্ষা থেকে শুরু করে স্মার্ট সেচ, AI রোগ শনাক্তকরণ, QR Quality Passport এবং সরাসরি লাভজনক বাজারদর—সবকিছু এক ইন্টিগ্রেটেড প্ল্যাটফর্মে।"
@@ -88,8 +88,11 @@
           মাটি পরীক্ষা থেকে শুরু করে স্মার্ট সেচ, AI রোগ শনাক্তকরণ, QR Quality Passport এবং সরাসরি লাভজনক বাজারদর—সবকিছু এক ইন্টিগ্রেটেড প্ল্যাটফর্মে।
         </p>
         <div class="flex flex-wrap gap-3 pt-2">
-          <button onclick="openAuthModal()" class="px-6 py-3 bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold rounded-xl shadow-lg transition" data-bn="কৃষক ড্যাশবোর্ডে প্রবেশ করুন →" data-en="Explore Farmer Workspace →">
+          <button onclick="openAuthModal('login')" class="px-6 py-3 bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold rounded-xl shadow-lg transition" data-bn="কৃষক ড্যাশবোর্ডে প্রবেশ করুন →" data-en="Explore Farmer Workspace →">
             কৃষক ড্যাশবোর্ডে প্রবেশ করুন →
+          </button>
+          <button onclick="openAuthModal('register')" class="px-5 py-3 bg-emerald-600/80 hover:bg-emerald-600 border border-emerald-300/40 rounded-xl font-semibold transition" data-bn="✨ নতুন অ্যাকাউন্ট খুলুন" data-en="✨ Create New Account">
+            ✨ নতুন অ্যাকাউন্ট খুলুন
           </button>
           <button onclick="openVoiceModal()" class="px-5 py-3 bg-white/15 hover:bg-white/25 border border-white/30 rounded-xl font-semibold flex items-center gap-2 transition" data-bn="🎙️ বাংলা AgroVoice" data-en="🎙️ Bangla AgroVoice">
             🎙️ বাংলা AgroVoice
@@ -106,7 +109,7 @@
         <div class="grid grid-cols-2 gap-3 text-sm">
           <div class="bg-slate-900/40 p-3 rounded-xl">
             <p class="text-emerald-200 text-xs" data-bn="মাটির আর্দ্রতা (Moisture)" data-en="Soil Moisture">মাটির আর্দ্রতা (Moisture)</p>
-            <p class="text-lg font-bold mt-0.5">42% (Optimal)</p>
+            <p class="text-lg font-bold mt-0.5">42%</p>
           </div>
           <div class="bg-slate-900/40 p-3 rounded-xl">
             <p class="text-emerald-200 text-xs" data-bn="সম্ভাব্য ফলন (Yield AI)" data-en="Expected Yield (AI)">সম্ভাব্য ফলন (Yield AI)</p>
@@ -175,7 +178,7 @@
       <div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-slate-800/60">
         <div class="text-2xl mb-1">🎙️</div>
         <h3 class="font-bold text-sm">Bangla AgroVoice + RAG</h3>
-        <p class="text-xs text-slate-500 dark:text-slate-400" data-bn="BARC যাচাইকৃত বাংলা ভয়েস গাইড" data-en="BARC-verified Bangla voice guide">BARC যাচাইকৃত বাংলা ভয়েস গাইড</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400" data-bn="যাচাইকৃত বাংলা ভয়েস গাইড" data-en="Bangla voice guide">যাচাইকৃত বাংলা ভয়েস গাইড</p>
       </div>
       <div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-slate-800/60">
         <div class="text-2xl mb-1">📴</div>
@@ -189,47 +192,43 @@
   <section id="categories" class="max-w-7xl mx-auto py-12 px-4">
     <div class="flex justify-between items-end mb-6">
       <div>
-        <h2 class="text-2xl font-bold" data-bn="ইন্টেলিজেন্স ক্যাটাগরি অনুযায়ী দেখুন" data-en="Explore by Intelligence Category">ইন্টেলিজেন্স ক্যাটাগরি অনুযায়ী দেখুন</h2>
-        <p class="text-sm text-slate-500 dark:text-slate-400" data-bn="যেকোনো কার্ডে ক্লিক করলে সরাসরি শুধু সেই মডিউলের ওয়ার্কস্পেস ওপেন হবে" data-en="Click any card to open its dedicated module workspace">যেকোনো কার্ডে ক্লিক করলে সরাসরি শুধু সেই মডিউলের ওয়ার্কস্পেস ওপেন হবে</p>
+        <h2 class="text-2xl font-bold" data-bn="ইন্টেলিজেন্স ক্যাটাগরি অনুযায়ী দেখুন" data-en="Explore by Intelligence Category">ইন্টেলিজেন্স ক্যাটাগরি অনুযায়ী দেখুন</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400" data-bn="যেকোনো কার্ডে ক্লিক করলে সরাসরি শুধু সেই মডিউলের ওয়ার্কস্পেস ওপেন হবে" data-en="Click any card to open its dedicated module workspace">যেকোনো কার্ডে ক্লিক করলে সরাসরি শুধু সেই মডিউলের ওয়ার্কস্পেস ওপেন হবে</p>
       </div>
       <a href="farmer.html" class="text-sm font-semibold text-emerald-600 hover:underline" data-bn="পূর্ণাঙ্গ ড্যাশবোর্ড →" data-en="Open Full Dashboard →">পূর্ণাঙ্গ ড্যাশবোর্ড →</a>
     </div>
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-      <!-- Soil & Fertilizer -> Opens soil.html -->
       <a href="soil.html" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 text-center shadow-sm transition group">
         <div class="w-12 h-12 mx-auto rounded-xl bg-amber-100 dark:bg-amber-900/40 text-2xl flex items-center justify-center mb-3 group-hover:scale-110 transition">🧪</div>
         <h3 class="font-bold text-sm">Soil & Fertilizer</h3>
         <p class="text-xs text-slate-500 mt-1" data-bn="pH, NPK ও সারের হিসাব" data-en="pH, NPK & fertilizer dose">pH, NPK ও সারের হিসাব</p>
       </a>
 
-      <!-- Smart Irrigation -> Opens Smart Irrigation.html -->
       <a href="Smart Irrigation.html" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-sky-500 text-center shadow-sm transition group">
         <div class="w-12 h-12 mx-auto rounded-xl bg-sky-100 dark:bg-sky-900/40 text-2xl flex items-center justify-center mb-3 group-hover:scale-110 transition">💧</div>
         <h3 class="font-bold text-sm">Smart Irrigation</h3>
         <p class="text-xs text-slate-500 mt-1" data-bn="আর্দ্রতা ভিত্তিক সেচ রুটিন" data-en="Moisture-based watering">আর্দ্রতা ভিত্তিক সেচ রুটিন</p>
       </a>
 
-      <!-- CropShield AI -> Opens cropshield.html -->
-      <a href="cropshield.html" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-rose-500 text-center shadow-sm transition group">
+      <a href="cropsheild.html" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-rose-500 text-center shadow-sm transition group">
         <div class="w-12 h-12 mx-auto rounded-xl bg-rose-100 dark:bg-rose-900/40 text-2xl flex items-center justify-center mb-3 group-hover:scale-110 transition">🛡️</div>
         <h3 class="font-bold text-sm">CropShield AI</h3>
         <p class="text-xs text-slate-500 mt-1" data-bn="রোগ ও পোকা শনাক্তকরণ" data-en="Disease & pest scanner">রোগ ও পোকা শনাক্তকরণ</p>
       </a>
 
-      <!-- Weather & Risk -> Opens weather.html -->
       <a href="weather.html" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 text-center shadow-sm transition group">
         <div class="w-12 h-12 mx-auto rounded-xl bg-indigo-100 dark:bg-indigo-900/40 text-2xl flex items-center justify-center mb-3 group-hover:scale-110 transition">⛈️</div>
         <h3 class="font-bold text-sm">Weather & Risk</h3>
         <p class="text-xs text-slate-500 mt-1" data-bn="বন্যা, খরা ও রোগের ম্যাপ" data-en="Flood, drought & outbreak map">বন্যা, খরা ও রোগের ম্যাপ</p>
       </a>
 
-      <a href="farmer.html#grainguard" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 text-center shadow-sm transition group">
+      <a href="grain.html" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 text-center shadow-sm transition group">
         <div class="w-12 h-12 mx-auto rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-2xl flex items-center justify-center mb-3 group-hover:scale-110 transition">📦</div>
         <h3 class="font-bold text-sm">GrainGuard QR</h3>
         <p class="text-xs text-slate-500 mt-1" data-bn="সংরক্ষণ ও মান যাচাই" data-en="Storage & QR passport">সংরক্ষণ ও মান যাচাই</p>
       </a>
 
-      <a href="farmer.html#farmpulse" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-teal-500 text-center shadow-sm transition group">
+      <a href="farmpluse.html" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-teal-500 text-center shadow-sm transition group">
         <div class="w-12 h-12 mx-auto rounded-xl bg-teal-100 dark:bg-teal-900/40 text-2xl flex items-center justify-center mb-3 group-hover:scale-110 transition">📈</div>
         <h3 class="font-bold text-sm">FarmPulse Market</h3>
         <p class="text-xs text-slate-500 mt-1" data-bn="বাজারদর ও লাভ-ক্ষতি" data-en="Mandi prices & net profit">বাজারদর ও লাভ-ক্ষতি</p>
@@ -345,8 +344,8 @@
   <!-- 6. ADVANCED AGENTIC & FIELD SERVICES -->
   <section id="services" class="max-w-7xl mx-auto py-12 px-4">
     <h2 class="text-2xl font-bold mb-6" data-bn="অ্যাডভান্সড এজেন্টিক ও ফিল্ড ইন্টেলিজেন্স" data-en="Advanced Agentic & Field Intelligence">অ্যাডভান্সড এজেন্টিক ও ফিল্ড ইন্টেলিজেন্স</h2>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <a href="farmer.html#dashboard" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 flex items-center justify-between shadow-sm transition">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <a href="farmer.html" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 flex items-center justify-between shadow-sm transition">
         <div class="flex items-center gap-3">
           <span class="text-2xl">🧬</span>
           <div>
@@ -356,21 +355,11 @@
         </div>
         <span class="text-emerald-600 font-bold">›</span>
       </a>
-      <a href="weather.html" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 flex items-center justify-between shadow-sm transition">
+      <a href="Insurance.html" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 flex items-center justify-between shadow-sm transition">
         <div class="flex items-center gap-3">
-          <span class="text-2xl">🛰️</span>
+          <span class="text-2xl">🛡️</span>
           <div>
-            <h4 class="font-bold text-sm">Drone & Satellite NDVI</h4>
-            <p class="text-xs text-slate-500">জোন-ভিত্তিক সার ও পানি ম্যাপ</p>
-          </div>
-        </div>
-        <span class="text-emerald-600 font-bold">›</span>
-      </a>
-      <a href="farmer.html#farmpulse" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 flex items-center justify-between shadow-sm transition">
-        <div class="flex items-center gap-3">
-          <span class="text-2xl">🏦</span>
-          <div>
-            <h4 class="font-bold text-sm">AI Credit & Insurance</h4>
+            <h4 class="font-bold text-sm">AI Crop Insurance & Claim</h4>
             <p class="text-xs text-slate-500">ক্ষতির প্রমাণ ও বীমা ক্লেইম</p>
           </div>
         </div>
@@ -450,7 +439,7 @@
   <footer class="bg-slate-900 text-slate-300 py-12 px-4 border-t border-slate-800">
     <div class="max-w-7xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
       <div>
-        <div class="flex items-center gap-2 text-white font-bold text-lg mb-3">🌱 AgroVision AI</div>
+        <div class="flex items-center gap-2 text-white font-bold text-lg mb-3">🌱 AgroVision</div>
         <p class="text-xs text-slate-400 leading-relaxed">
           বাংলাদেশের কৃষকদের জন্য তৈরি একটি Agentic AI-চালিত স্মার্ট কৃষি ইকোসিস্টেম। মাটি প্রস্তুতি থেকে লাভজনক ফসল বিক্রি পর্যন্ত আপনার ডিজিটাল সঙ্গী।
         </p>
@@ -458,14 +447,17 @@
       <div>
         <h4 class="text-white font-bold mb-3">Role Portals</h4>
         <ul class="space-y-2 text-xs text-slate-400">
-          <li><a href="farmer.html" class="hover:text-emerald-400">Farmer Dashboard (farmer.html)</a></li>
-          <li><a href="soil.html" class="hover:text-emerald-400">Soil Intelligence Lab (soil.html)</a></li>
-          <li><a href="Smart Irrigation.html" class="hover:text-emerald-400">Smart Irrigation (Smart Irrigation.html)</a></li>
-          <li><a href="cropshield.html" class="hover:text-emerald-400">CropShield AI (cropshield.html)</a></li>
-          <li><a href="weather.html" class="hover:text-emerald-400">Weather & Risk (weather.html)</a></li>
-          <li><a href="buyer.html" class="hover:text-emerald-400">Buyer Marketplace (buyer.html)</a></li>
-          <li><a href="expert.html" class="hover:text-emerald-400">Agriculture Expert (expert.html)</a></li>
-          <li><a href="admin.html" class="hover:text-emerald-400">Admin Control (admin.html)</a></li>
+          <li><a href="farmer.html" class="hover:text-emerald-400">Farmer Dashboard</a></li>
+          <li><a href="soil.html" class="hover:text-emerald-400">Soil Intelligence Lab</a></li>
+          <li><a href="Smart Irrigation.html" class="hover:text-emerald-400">Smart Irrigation</a></li>
+          <li><a href="cropsheild.html" class="hover:text-emerald-400">CropShield AI</a></li>
+          <li><a href="weather.html" class="hover:text-emerald-400">Weather & Risk</a></li>
+          <li><a href="grain.html" class="hover:text-emerald-400">GrainGuard QR</a></li>
+          <li><a href="farmpluse.html" class="hover:text-emerald-400">FarmPulse Market</a></li>
+          <li><a href="Insurance.html" class="hover:text-emerald-400">AI Crop Insurance & Claim</a></li>
+          <li><a href="buyer.html" class="hover:text-emerald-400">Buyer Marketplace</a></li>
+          <li><a href="expert.html" class="hover:text-emerald-400">Agriculture Expert</a></li>
+          <li><a href="admin.html" class="hover:text-emerald-400">Admin Control</a></li>
         </ul>
       </div>
       <div>
@@ -473,7 +465,6 @@
         <ul class="space-y-2 text-xs text-slate-400">
           <li><a href="ai-center.html" class="hover:text-emerald-400">AI Command Center (7 Agents)</a></li>
           <li><a href="analytics.html" class="hover:text-emerald-400">64 Districts Geo-Analytics</a></li>
-          <li><a href="architecture.html" class="hover:text-emerald-400">Hackathon System Blueprint</a></li>
         </ul>
       </div>
       <div>
@@ -481,51 +472,89 @@
         <p class="text-xs text-slate-400 mb-3">কৃষি হেল্পলাইন: ১৬১২৩ • বাংলা ভয়েস সাপোর্ট ২৪/৭</p>
         <div class="flex gap-2 text-xs">
           <span class="px-2.5 py-1 rounded bg-slate-800">Offline PWA Ready</span>
-          <span class="px-2.5 py-1 rounded bg-slate-800">BARC RAG</span>
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- ROLE-BASED LOGIN MODAL -->
+  <!-- ROLE-BASED LOGIN & REGISTRATION MODAL -->
   <div id="authModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
       <div class="flex justify-between items-center">
-        <h3 class="text-lg font-bold">AgroVision AI — পোর্টাল নির্বাচন করুন</h3>
+        <h3 id="authModalHeading" class="text-lg font-bold">AgroVision — পোর্টাল লগইন</h3>
         <button onclick="closeAuthModal()" class="text-slate-400 hover:text-slate-600 text-xl">&times;</button>
       </div>
-      <p class="text-xs text-slate-500">যেকোনো একটি রোল সিলেক্ট করে লগইন করুন (Email / Mobile / AV-ID):</p>
+
+      <!-- Login / Register Mode Switcher Tabs -->
+      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">
+        <button type="button" id="authModeLoginBtn" onclick="switchAuthMode('login')" class="py-2 rounded-lg bg-emerald-600 text-white transition">
+          🔐 লগইন (Login)
+        </button>
+        <button type="button" id="authModeRegBtn" onclick="switchAuthMode('register')" class="py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700 transition">
+          📝 নতুন রেজিস্ট্রেশন
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-500">আপনার রোল (Role) নির্বাচন করুন:</p>
       
-      <div class="grid grid-cols-2 gap-2.5 pt-1">
-        <button type="button" onclick="selectLoginRole('farmer.html', this)" class="role-card p-3 rounded-xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-center transition">
+      <!-- 4 Role Cards -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" onclick="selectAuthRole('farmer.html', 'FARMER', this)" class="role-card p-3 rounded-xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-center transition">
           <div class="text-2xl">👨‍🌾</div>
           <div class="font-bold text-sm text-emerald-700 dark:text-emerald-400">Farmer</div>
           <div class="text-[11px] text-slate-500">কৃষক ড্যাশবোর্ড</div>
         </button>
-        <button type="button" onclick="selectLoginRole('buyer.html', this)" class="role-card p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-emerald-500 text-center transition">
+        <button type="button" onclick="selectAuthRole('buyer.html', 'BUYER', this)" class="role-card p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-emerald-500 text-center transition">
           <div class="text-2xl">🛒</div>
           <div class="font-bold text-sm">Buyer</div>
           <div class="text-[11px] text-slate-500">পাইকার ও ক্রেতা</div>
         </button>
-        <button type="button" onclick="selectLoginRole('expert.html', this)" class="role-card p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-emerald-500 text-center transition">
+        <button type="button" onclick="selectAuthRole('expert.html', 'AGRI EXPERT', this)" class="role-card p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-emerald-500 text-center transition">
           <div class="text-2xl">🧑‍🔬</div>
           <div class="font-bold text-sm">Agri Expert</div>
           <div class="text-[11px] text-slate-500">কৃষি বিশেষজ্ঞ</div>
         </button>
-        <button type="button" onclick="selectLoginRole('admin.html', this)" class="role-card p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-emerald-500 text-center transition">
+        <button type="button" onclick="selectAuthRole('admin.html', 'ADMIN & AI', this)" class="role-card p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-emerald-500 text-center transition">
           <div class="text-2xl">🛡️</div>
           <div class="font-bold text-sm">Admin & AI</div>
           <div class="text-[11px] text-slate-500">কন্ট্রোল সেন্টার</div>
         </button>
       </div>
 
-      <div class="space-y-2 pt-2">
-        <input type="text" value="AV-2026-8841" placeholder="মোবাইল নম্বর / ইমেইল / AV-ID" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
-        <input type="password" value="••••••••" placeholder="পাসওয়ার্ড" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
-        <a id="loginSubmitBtn" href="farmer.html" class="block w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-center font-bold rounded-xl text-sm transition">
+      <!-- LOGIN FORM -->
+      <form id="loginFormBox" onsubmit="handleAuthSubmit(event, 'login')" class="space-y-2.5 pt-1">
+        <input type="text" value="AV-2026-8841" required placeholder="মোবাইল নম্বর / ইমেইল / AV-ID" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+        <input type="password" value="••••••••" required placeholder="পাসওয়ার্ড" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+        <button type="submit" id="loginSubmitBtn" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-center font-bold rounded-xl text-xs sm:text-sm transition">
           FARMER পোর্টালে লগইন করুন →
-        </a>
-      </div>
+        </button>
+      </form>
+
+      <!-- REGISTRATION FORM -->
+      <form id="registerFormBox" onsubmit="handleAuthSubmit(event, 'register')" class="hidden space-y-2.5 pt-1 text-xs">
+        <div class="grid grid-cols-2 gap-2">
+          <input id="regName" type="text" required placeholder="পূর্ণ নাম (যেমন: আব্দুল করিম)" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+          <input id="regPhone" type="tel" required placeholder="মোবাইল নম্বর (017XXXXXXXX)" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <select id="regDistrict" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+            <option value="Bogura">জেলা: বগুড়া</option>
+            <option value="Jashore">জেলা: যশোর</option>
+            <option value="Rajshahi">জেলা: রাজশাহী</option>
+            <option value="Munshiganj">জেলা: মুন্সীগঞ্জ</option>
+            <option value="Cumilla">জেলা: কুমিল্লা</option>
+            <option value="Rangpur">জেলা: রংপুর</option>
+          </select>
+          <input id="regExtraField" type="text" required placeholder="জমির পরিমাণ (যেমন: ২.৫ বিঘা)" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+        </div>
+
+        <input type="password" required placeholder="নতুন পাসওয়ার্ড সেট করুন" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+
+        <button type="submit" id="regSubmitBtn" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-center font-bold rounded-xl text-xs sm:text-sm transition">
+          FARMER হিসেবে রেজিস্ট্রেশন সম্পন্ন করুন →
+        </button>
+      </form>
     </div>
   </div>
 
@@ -585,7 +614,7 @@
       if (currentHeroTab === 'buyer') {
         window.location.href = 'buyer.html';
       } else if (currentHeroTab === 'market') {
-        window.location.href = 'farmer.html#farmpulse';
+        window.location.href = 'farmpluse.html';
       } else {
         const selectedModule = document.getElementById('hero-dynamic-select').value;
         if (selectedModule === 'soil') {
@@ -593,34 +622,92 @@
         } else if (selectedModule === 'irrigation') {
           window.location.href = 'Smart Irrigation.html';
         } else if (selectedModule === 'cropshield') {
-          window.location.href = 'cropshield.html';
+          window.location.href = 'cropsheild.html';
         } else if (selectedModule === 'weather') {
           window.location.href = 'weather.html';
+        } else if (selectedModule === 'grainguard') {
+          window.location.href = 'grain.html';
+        } else if (selectedModule === 'farmpulse') {
+          window.location.href = 'farmpluse.html';
         } else {
-          window.location.href = 'farmer.html#' + selectedModule;
+          window.location.href = 'farmer.html';
         }
       }
     }
 
     function handleGlobalSearch() {
       const q = document.getElementById('globalSearchInput').value.trim();
-      if (!q) return openAuthModal();
+      if (!q) return openAuthModal('login');
       window.location.href = 'buyer.html';
     }
 
-    // Auth Modal Controls
-    function openAuthModal() { document.getElementById('authModal').classList.remove('hidden'); }
-    function closeAuthModal() { document.getElementById('authModal').classList.add('hidden'); }
+    // Auth Modal & Registration State
+    let selectedPortalUrl = 'farmer.html';
+    let selectedRoleLabel = 'FARMER';
 
-    function selectLoginRole(targetUrl, cardEl) {
+    function openAuthModal(mode = 'login') {
+      document.getElementById('authModal').classList.remove('hidden');
+      switchAuthMode(mode);
+    }
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.add('hidden');
+    }
+
+    function switchAuthMode(mode) {
+      const loginBox = document.getElementById('loginFormBox');
+      const regBox = document.getElementById('registerFormBox');
+      const loginBtn = document.getElementById('authModeLoginBtn');
+      const regBtn = document.getElementById('authModeRegBtn');
+      const heading = document.getElementById('authModalHeading');
+
+      if (mode === 'register') {
+        loginBox.classList.add('hidden');
+        regBox.classList.remove('hidden');
+        regBtn.className = 'py-2 rounded-lg bg-emerald-600 text-white transition';
+        loginBtn.className = 'py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700 transition';
+        heading.textContent = 'AgroVision — নতুন অ্যাকাউন্ট রেজিস্ট্রেশন';
+      } else {
+        regBox.classList.add('hidden');
+        loginBox.classList.remove('hidden');
+        loginBtn.className = 'py-2 rounded-lg bg-emerald-600 text-white transition';
+        regBtn.className = 'py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700 transition';
+        heading.textContent = 'AgroVision — পোর্টাল লগইন';
+      }
+    }
+
+    function selectAuthRole(targetUrl, roleLabel, cardEl) {
+      selectedPortalUrl = targetUrl;
+      selectedRoleLabel = roleLabel;
+
       document.querySelectorAll('.role-card').forEach(c => {
         c.className = 'role-card p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-emerald-500 text-center transition';
       });
       cardEl.className = 'role-card p-3 rounded-xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-center transition';
-      const btn = document.getElementById('loginSubmitBtn');
-      btn.href = targetUrl;
-      const roleName = targetUrl.replace('.html', '').toUpperCase();
-      btn.textContent = `${roleName} পোর্টালে লগইন করুন →`;
+
+      document.getElementById('loginSubmitBtn').textContent = `${roleLabel} পোর্টালে লগইন করুন →`;
+      document.getElementById('regSubmitBtn').textContent = `${roleLabel} হিসেবে রেজিস্ট্রেশন সম্পন্ন করুন →`;
+
+      // Dynamic Role-Specific Placeholder for Registration
+      const extraInput = document.getElementById('regExtraField');
+      if (targetUrl === 'farmer.html') {
+        extraInput.placeholder = 'জমির পরিমাণ (যেমন: ২.৫ বিঘা)';
+      } else if (targetUrl === 'buyer.html') {
+        extraInput.placeholder = 'প্রতিষ্ঠানের নাম / আড়ত';
+      } else if (targetUrl === 'expert.html') {
+        extraInput.placeholder = 'পদবী ও ডিগ্রি (যেমন: কৃষিবিদ, DAE)';
+      } else {
+        extraInput.placeholder = 'অ্যাডমিন অথরাইজেশন কোড';
+      }
+    }
+
+    function handleAuthSubmit(e, type) {
+      e.preventDefault();
+      if (type === 'register') {
+        const name = document.getElementById('regName').value.trim() || 'নতুন ব্যবহারকারী';
+        const randomId = 'AV-2026-' + Math.floor(1000 + Math.random() * 9000);
+        alert(`✅ অভিনন্দন ${name}!\nআপনার ${selectedRoleLabel} অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে।\nআপনার ডিজিটাল আইডি: ${randomId}`);
+      }
+      window.location.href = selectedPortalUrl;
     }
 
     // In-App Modal for QR & AgroVoice
@@ -632,7 +719,7 @@
 
     function openVoiceModal() {
       document.getElementById('infoModalTitle').textContent = '🎙️ বাংলা AgroVoice প্রো (BARC RAG)';
-      document.getElementById('infoModalBody').textContent = 'আসসালামু আলাইকুম! আপনার বগুড়ার জমিতে আগামীকাল হালকা বৃষ্টির সম্ভাবনা আছে, তাই আজ সেচ দেওয়ার প্রয়োজন নেই। সরাসরি ভয়েস অ্যাসিস্ট্যান্ট ব্যবহার করতে কৃষক ড্যাশবোর্ডে প্রবেশ করুন।';
+      document.getElementById('infoModalBody').textContent = 'আসসালামু আলাইকুম! আপনার বগুড়ার জমিতে আগামীকাল হালকা বৃষ্টির সম্ভাবনা আছে, তাই আজ সেচ দেওয়ার প্রয়োজন নেই। সরাসরি ভয়েস অ্যাসিস্ট্যান্ট ব্যবহার করতে কৃষক ড্যাশবোর্ডে প্রবেশ করুন।';
       document.getElementById('infoModal').classList.remove('hidden');
     }
   </script>

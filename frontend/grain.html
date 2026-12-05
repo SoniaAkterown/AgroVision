@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="bn" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GrainGuard QR — Smart Grain Storage, Quality & Traceability</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Hind Siliguri', 'sans-serif'],
+            bangla: ['Hind Siliguri', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-bangla transition-colors duration-200">
+
+  <!-- TOPBAR -->
+  <header class="sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <a href="index.html" class="flex items-center gap-2 font-bold text-lg text-emerald-700 dark:text-emerald-400">
+        <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-base">🌱</span>
+        AgroVision
+      </a>
+      <span class="hidden sm:inline-block text-slate-300 dark:text-slate-700">|</span>
+      <span class="px-3 py-1 rounded-lg bg-emerald-100/80 dark:bg-emerald-900/30 text-emerald-800 dark:text-emerald-300 text-xs font-bold">
+        📦 GrainGuard QR — Storage, Quality & Traceability Intelligence
+      </span>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button onclick="document.documentElement.classList.toggle('dark')" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs" title="Toggle Theme">🌓</button>
+      <a href="farmer.html" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Farmer Hub</a>
+      <a href="index.html" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">হোম</a>
+    </div>
+  </header>
+
+  <div class="max-w-[1440px] mx-auto grid lg:grid-cols-12 min-h-[calc(100vh-57px)]">
+    
+    <!-- LEFT NAVIGATION SIDEBAR -->
+    <aside class="lg:col-span-3 xl:col-span-2 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-2.5 space-y-1 overflow-y-auto">
+      <p class="px-3 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">GrainGuard QR</p>
+
+      <button onclick="openGTab('quality')" id="nav-quality" class="g-nav w-full text-left px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white flex items-center gap-2 transition">
+        <span></span> AI-Based Grain Quality Analysis
+      </button>
+
+      <button onclick="openGTab('moisture')" id="nav-moisture" class="g-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> AI-Based Moisture & Storage Risk Prediction
+      </button>
+
+      <button onclick="openGTab('warehouse')" id="nav-warehouse" class="g-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> Smart Warehouse Environment Analysis
+      </button>
+
+      <button onclick="openGTab('pest')" id="nav-pest" class="g-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> AI-Based Pest & Insect Detection
+      </button>
+
+      <button onclick="openGTab('spoilage')" id="nav-spoilage" class="g-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> AI-Based Grain Spoilage & Loss Prediction
+      </button>
+
+      <button onclick="openGTab('storage')" id="nav-storage" class="g-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> Smart Grain Storage Management
+      </button>
+
+      <button onclick="openGTab('qr')" id="nav-qr" class="g-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> QR-Based Digital Grain Quality Passport
+      </button>
+
+      <button onclick="openGTab('trace')" id="nav-trace" class="g-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> Grain Traceability & Supply Chain Tracking
+      </button>
+
+      <button onclick="openGTab('recommend')" id="nav-recommend" class="g-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> AI-Based Storage Recommendation
+      </button>
+
+      <button onclick="openGTab('market')" id="nav-market" class="g-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span></span> Grain Market Quality & Price Intelligence
+      </button>
+
+      <button onclick="openGTab('report')" id="nav-report" class="g-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span>📄</span> AI-Generated Grain Quality Report
+      </button>
+
+      <button onclick="openGTab('assistant')" id="nav-assistant" class="g-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span>🎙️</span> AI Grain Storage Assistant
+      </button>
+
+      <button onclick="openGTab('analytics')" id="nav-analytics" class="g-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span>📊</span> Grain Storage Analytics Dashboard
+      </button>
+    </aside>
+
+    <!-- MAIN CONTENT WORKSPACE -->
+    <main class="lg:col-span-9 xl:col-span-10 p-5 md:p-7">
+
+      <!-- =========================================================
+           1. AI-BASED GRAIN QUALITY ANALYSIS
+      ========================================================== -->
+      <section id="sec-quality" class="g-sec space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-emerald-700 dark:text-emerald-400">AI-Based Grain Quality Analysis</h1>
+            <p class="text-xs text-slate-500">Moisture • Color & Appearance • Grain Damage • Broken Grain • Foreign Material Detection & Quality Scoring</p>
+          </div>
+          <span id="gq-grade-badge" class="px-3.5 py-1.5 rounded-full bg-emerald-600 text-white text-xs font-bold">
+            Grade A+ • Quality Score: 92 / 100
+          </span>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3 text-xs">
+            <h2 class="font-bold text-base">শস্যের নমুনা তথ্য ইনপুট দিন</h2>
+            <div>
+              <label class="font-semibold">শস্যের ধরন ও জাত (Grain Type & Variety)</label>
+              <select id="gq-crop" onchange="calcGrainQuality()" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold">
+                <option value="rice">ব্রি ধান-২৮ (Paddy / Rice)</option>
+                <option value="wheat">বারি গম-৩৩ (Wheat)</option>
+                <option value="maize">হাইব্রিড ভুট্টা (Maize)</option>
+                <option value="mustard">সরিষা (Mustard)</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5">
+              <div>
+                <label class="font-semibold">আর্দ্রতা (%)</label>
+                <input id="gq-moist" type="number" step="0.1" value="12.1" oninput="calcGrainQuality()" class="w-full mt-1 px-2.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold" />
+              </div>
+              <div>
+                <label class="font-semibold">ভাঙা দানা (%)</label>
+                <input id="gq-broken" type="number" step="0.5" value="2.0" oninput="calcGrainQuality()" class="w-full mt-1 px-2.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold" />
+              </div>
+              <div>
+                <label class="font-semibold">অপদ্রব্য (%)</label>
+                <input id="gq-foreign" type="number" step="0.2" value="0.8" oninput="calcGrainQuality()" class="w-full mt-1 px-2.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold" />
+              </div>
+            </div>
+            <div>
+              <label class="font-semibold">রঙ ও বাহ্যিক অবস্থা (Color & Appearance)</label>
+              <select id="gq-color" onchange="calcGrainQuality()" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold">
+                <option value="bright">উজ্জ্বল সোনালী ও পরিষ্কার (Bright Golden)</option>
+                <option value="fair">স্বাভাবিক রঙ (Fair / Slightly Dull)</option>
+                <option value="discolored">কালচে বা বিবর্ণ দাগযুক্ত (Discolored)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 grid sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <p class="text-slate-500">Grain Quality Score</p>
+              <p id="gq-score" class="text-2xl font-extrabold text-emerald-600 mt-1">92 / 100 (Export Grade A+)</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <p class="text-slate-500">Grain Moisture Analysis</p>
+              <p id="gq-moist-status" class="text-lg font-bold text-sky-600 mt-1">12.1% — আদর্শ সংরক্ষণ মাত্রা</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <p class="text-slate-500">Broken & Damaged Grain Detection</p>
+              <p id="gq-broken-status" class="text-lg font-bold mt-1">2.0% ভাঙা (অনুমোদিত সীমার নিচে)</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <p class="text-slate-500">Foreign Material Detection</p>
+              <p id="gq-foreign-status" class="text-lg font-bold mt-1">0.8% (অত্যন্ত পরিষ্কার শস্য)</p>
+            </div>
+            <div class="sm:col-span-2 p-4 rounded-2xl bg-emerald-50 dark:bg-slate-800 border border-emerald-400">
+              <p class="font-bold text-sm text-emerald-800 dark:text-emerald-300">AI-Generated Quality Summary</p>
+              <p id="gq-summary" class="mt-1 text-slate-600 dark:text-slate-300">এই ব্যাচের আর্দ্রতা ১২.১% এবং রঙ উজ্জ্বল হওয়ায় এটি ৬–৮ মাস নিরাপদে সংরক্ষণ করা যাবে এবং প্রিমিয়াম বাজারদর পাওয়া যাবে।</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           2. AI-BASED MOISTURE & STORAGE RISK PREDICTION
+      ========================================================== -->
+      <section id="sec-moisture" class="g-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-sky-600 dark:text-sky-400">AI-Based Moisture & Storage Risk Prediction</h1>
+            <p class="text-xs text-slate-500">Moisture Risk Classification • Mold Growth & Fungal Contamination Risk • Spoilage Prediction & Safe Storage Advisory</p>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-full bg-emerald-600 text-white text-xs font-bold">
+            Moisture Risk Level: LOW (Safe Zone)
+          </span>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Current Grain Moisture</p>
+            <p class="text-2xl font-extrabold text-sky-600 mt-1">12.1%</p>
+            <p class="text-emerald-600 mt-1">আদর্শ সীমা: ১২.০% – ১৩.০%</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Mold Growth Risk Prediction</p>
+            <p class="text-2xl font-extrabold text-emerald-600 mt-1">Low (8%)</p>
+            <p class="text-slate-400 mt-1">১৪% এর উপরে উঠলে ছত্রাক জন্মায়</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Fungal & Aflatoxin Risk</p>
+            <p class="text-2xl font-extrabold text-emerald-600 mt-1">নিরাপদ (Safe)</p>
+            <p class="text-slate-400 mt-1">বিষাক্ত আফলাটক্সিন ঝুঁকি নেই</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Safe Storage Advisory</p>
+            <p class="text-base font-bold text-indigo-600 mt-1">হারমেটিক ব্যাগ / সাইলো</p>
+            <p class="text-slate-400 mt-1">প্রতি ১৫ দিন পরপর আর্দ্রতা পরীক্ষা করুন</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           3. SMART WAREHOUSE ENVIRONMENT ANALYSIS
+      ========================================================== -->
+      <section id="sec-warehouse" class="g-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">Smart Warehouse Environment Analysis</h1>
+            <p class="text-xs text-slate-500">Warehouse Temperature & Humidity • Environment Risk Score • Ventilation Recommendation & Condition History</p>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-full bg-emerald-600 text-white text-xs font-bold">
+            Warehouse Health Score: 91 / 100
+          </span>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4 text-xs">
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Warehouse Temperature Analysis</p>
+            <p class="text-2xl font-bold text-amber-600 mt-1">24.8°C (আদর্শ)</p>
+            <p class="text-slate-400 mt-1">৩০°C এর উপরে গেলে পোকার প্রজনন বাড়ে</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Warehouse Relative Humidity</p>
+            <p class="text-2xl font-bold text-sky-600 mt-1">62% (নিয়ন্ত্রিত)</p>
+            <p class="text-slate-400 mt-1">৭০% এর নিচে থাকায় ফাঙ্গাস ঝুঁকি কম</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Ventilation Recommendation</p>
+            <p class="text-base font-bold text-emerald-600 mt-1">সকাল ১০টা – বিকেল ৩টা বায়ু চলাচল চালু রাখুন</p>
+            <p class="text-slate-400 mt-1">রাতে ও বৃষ্টির সময় জানালা বন্ধ রাখুন</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           4. AI-BASED PEST & INSECT DETECTION
+      ========================================================== -->
+      <section id="sec-pest" class="g-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-rose-600 dark:text-rose-400">AI-Based Stored Grain Pest & Insect Detection</h1>
+            <p class="text-xs text-slate-500">Grain Pest Detection • Insect Identification • Infestation Severity • Contamination Risk & Prevention</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold">
+            Batch #AV-902 Status: Pest-Free (99.2%)
+          </span>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-5 text-xs">
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+            <h2 class="font-bold text-base">গুদামজাত শস্যের পোকা শনাক্তকরণ নমুনা</h2>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="selectGrainPest('clean')" class="p-3 rounded-xl border border-emerald-500 bg-emerald-50/60 dark:bg-slate-800 font-bold text-left">✅ পরিষ্কার শস্য (No Pest)</button>
+              <button onclick="selectGrainPest('weevil')" class="p-3 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-rose-500 font-bold text-left">🪲 চালের ঘুন পোকা (Rice Weevil)</button>
+              <button onclick="selectGrainPest('borer')" class="p-3 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-rose-500 font-bold text-left">🐛 শস্য ছিদ্রকারী পোকা (Grain Borer)</button>
+              <button onclick="selectGrainPest('moth')" class="p-3 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-rose-500 font-bold text-left">🦋 অ্যাঙ্গৌময়েস মথ (Grain Moth)</button>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2.5">
+            <h3 id="gp-name" class="text-lg font-bold text-emerald-600">কোনো ক্ষতিকর পোকা শনাক্ত হয়নি (Pest-Free)</h3>
+            <p id="gp-severity"><strong>Infestation Severity:</strong> 0% (সম্পূর্ণ নিরাপদ ও রপ্তানিযোগ্য)</p>
+            <p id="gp-risk"><strong>Contamination Risk:</strong> অত্যন্ত কম</p>
+            <p id="gp-prev" class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+              <strong>Pest Prevention Recommendation:</strong> বস্তার নিচে কাঠের পাটাতন (Pallet) ব্যবহার করুন এবং গুদামের কোণায় শুকনো নিম পাতা বা ফেরোমন ফাঁদ রাখুন।
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           5. AI-BASED GRAIN SPOILAGE & LOSS PREDICTION
+      ========================================================== -->
+      <section id="sec-spoilage" class="g-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h1 class="text-2xl font-bold text-amber-600 dark:text-amber-400">AI-Based Grain Spoilage & Loss Prediction</h1>
+          <p class="text-xs text-slate-500">Spoilage Risk • Storage & Weight Loss Estimation • Quality Deterioration & Financial Loss Prevention</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Spoilage Risk (Next 90 Days)</p>
+            <p class="text-2xl font-extrabold text-emerald-600 mt-1">1.8% (খুবই কম)</p>
+            <p class="text-slate-400 mt-1">প্রচলিত বস্তায় গড় ক্ষতি ১২–১৫%</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Estimated Weight Loss</p>
+            <p class="text-2xl font-extrabold text-sky-600 mt-1">৬৩ কেজি (৩.৫ টনে)</p>
+            <p class="text-slate-400 mt-1">শুধুমাত্র স্বাভাবিক আর্দ্রতা সমন্বয়</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Prevented Financial Loss</p>
+            <p class="text-2xl font-extrabold text-emerald-600 mt-1">৳ ১৫,৪০০ সাশ্রয়</p>
+            <p class="text-slate-400 mt-1">পচন ও পোকার ক্ষতি রোধ করে</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Optimal Storage Duration</p>
+            <p class="text-xl font-bold text-indigo-600 mt-1">সর্বোচ্চ ৮ মাস</p>
+            <p class="text-slate-400 mt-1">গুণগত মান ৯০+ অক্ষুণ্ণ থাকবে</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           6. SMART GRAIN STORAGE MANAGEMENT (INVENTORY & FIFO/FEFO)
+      ========================================================== -->
+      <section id="sec-storage" class="g-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-emerald-700 dark:text-emerald-400">Smart Grain Storage Management (FIFO / FEFO Inventory)</h1>
+            <p class="text-xs text-slate-500">Multiple Warehouse Management • Batch Inventory • Storage Capacity Tracking • Stock In/Out & Expiry Warning</p>
+          </div>
+          <button onclick="addNewGrainBatch()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl">
+            + নতুন ব্যাচ Stock-In করুন
+          </button>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500">
+                <th class="py-3">Batch ID</th>
+                <th class="py-3">গুদাম (Warehouse)</th>
+                <th class="py-3">শস্য ও পরিমাণ</th>
+                <th class="py-3">আর্দ্রতা ও গ্রেড</th>
+                <th class="py-3">FEFO / Dispatch Priority</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryTableBody" class="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr>
+                <td class="py-3 font-bold text-emerald-600">#AV-BRRI28-902</td>
+                <td class="py-3">শেরপুর এগ্রো সাইলো-১ (বগুড়া)</td>
+                <td class="py-3 font-bold">ব্রি ধান-২৮ • ৩.৫ টন</td>
+                <td class="py-3">12.1% • Grade A+</td>
+                <td class="py-3"><span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 font-bold">Safe (৬ মাস বাকি)</span></td>
+              </tr>
+              <tr>
+                <td class="py-3 font-bold text-amber-600">#AV-WHT-715</td>
+                <td class="py-3">শেরপুর এগ্রো সাইলো-২ (বগুড়া)</td>
+                <td class="py-3 font-bold">বারি গম-৩৩ • ২.০ টন</td>
+                <td class="py-3">13.4% • Grade A</td>
+                <td class="py-3"><span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-600 font-bold">FEFO Priority (আগে বিক্রি করুন)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           7. QR-BASED DIGITAL GRAIN QUALITY PASSPORT
+      ========================================================== -->
+      <section id="sec-qr" class="g-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-emerald-700 dark:text-emerald-400">QR-Based Digital Grain Quality Passport</h1>
+            <p class="text-xs text-slate-500">Unique QR Code Generation • Digital Grain Identity • Origin, Moisture, Quality Score & Public Verification</p>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-full bg-emerald-600 text-white text-xs font-bold">
+            ✓ Blockchain / Hash Verified Passport
+          </span>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 p-6 rounded-2xl bg-white dark:bg-slate-900 border-2 border-emerald-500 text-center space-y-3">
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-600">Public QR Verification Pass</p>
+            <div class="w-44 h-44 mx-auto bg-white p-3 rounded-2xl border border-slate-300 flex items-center justify-center">
+              <!-- SVG QR Code Representation -->
+              <svg viewBox="0 0 100 100" class="w-full h-full fill-slate-900">
+                <rect x="5" y="5" width="25" height="25" fill="none" stroke="#0f172a" stroke-width="5"/>
+                <rect x="12" y="12" width="11" height="11"/>
+                <rect x="70" y="5" width="25" height="25" fill="none" stroke="#0f172a" stroke-width="5"/>
+                <rect x="77" y="12" width="11" height="11"/>
+                <rect x="5" y="70" width="25" height="25" fill="none" stroke="#0f172a" stroke-width="5"/>
+                <rect x="12" y="77" width="11" height="11"/>
+                <rect x="40" y="10" width="8" height="8"/><rect x="52" y="18" width="8" height="8"/>
+                <rect x="40" y="40" width="20" height="20" fill="#059669"/>
+                <rect x="12" y="42" width="12" height="8"/><rect x="72" y="45" width="14" height="8"/>
+                <rect x="42" y="72" width="10" height="14"/><rect x="65" y="70" width="22" height="10"/>
+              </svg>
+            </div>
+            <p class="font-bold text-sm">Batch ID: #AV-BRRI28-902</p>
+            <p class="text-[11px] text-slate-500">ক্রেতা মোবাইলে স্ক্যান করলেই সম্পূর্ণ ল্যাব ও সংরক্ষণ তথ্য দেখতে পাবেন</p>
+          </div>
+
+          <div class="lg:col-span-7 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2.5 text-xs">
+            <h2 class="font-bold text-base text-emerald-700 dark:text-emerald-400">Digital Grain Identity & Verified Metadata</h2>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800"><strong>Farmer Information:</strong> আব্দুল করিম (শেরপুর, বগুড়া)</div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800"><strong>Grain Type & Variety:</strong> ব্রি ধান-২৮ (৩.৫ টন)</div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800"><strong>Harvest & Storage Date:</strong> ০১ ডিসে ২০২৬ → ০৩ ডিসে ২০২৬</div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800"><strong>Verified Moisture & Score:</strong> 12.1% • Quality Score: 92/100</div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800"><strong>Pest Inspection History:</strong> 100% Pest-Free (AI Verified)</div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800"><strong>Batch Verification Hash:</strong> 0x9F82...E41B (Tamper-Proof)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           8. GRAIN TRACEABILITY & SUPPLY CHAIN TRACKING
+      ========================================================== -->
+      <section id="sec-trace" class="g-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h1 class="text-2xl font-bold text-teal-600 dark:text-teal-400">Grain Traceability & Supply Chain Tracking</h1>
+          <p class="text-xs text-slate-500">Farm-to-Warehouse & Warehouse-to-Market Tracking • Origin Verification • Transport & Movement History</p>
+        </div>
+
+        <div class="grid sm:grid-cols-4 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border-l-4 border-emerald-500 space-y-1">
+            <span class="font-bold text-emerald-600">Step 1: Farm Harvest</span>
+            <p class="font-bold">০১ ডিসেম্বর ২০২৬</p>
+            <p class="text-slate-500">কৃষক আব্দুল করিমের প্লট-০২ (বগুড়া) থেকে ফসল কাটা ও মাড়াই সম্পন্ন।</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border-l-4 border-sky-500 space-y-1">
+            <span class="font-bold text-sky-600">Step 2: Drying & Quality Lab</span>
+            <p class="font-bold">০২ ডিসেম্বর ২০২৬</p>
+            <p class="text-slate-500">রোদে শুকিয়ে আর্দ্রতা ১২.১% এ নামানো হয় এবং AI Quality Score 92/100 অর্জিত।</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border-l-4 border-indigo-500 space-y-1">
+            <span class="font-bold text-indigo-600">Step 3: Warehouse Storage</span>
+            <p class="font-bold">০৩ ডিসেম্বর ২০২৬</p>
+            <p class="text-slate-500">শেরপুর এগ্রো সাইলো-১ এ হারমেটিক ব্যাগে সংরক্ষণ ও QR Passport ইস্যু।</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border-l-4 border-amber-500 space-y-1">
+            <span class="font-bold text-amber-600">Step 4: Market Dispatch Ready</span>
+            <p class="font-bold">চলমান (AgriMarketplace)</p>
+            <p class="text-slate-500">সরাসরি যাচাইকৃত পাইকার ও মিলারদের অর্ডারের জন্য প্রস্তুত।</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           9. AI-BASED STORAGE RECOMMENDATION
+      ========================================================== -->
+      <section id="sec-recommend" class="g-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h1 class="text-2xl font-bold text-emerald-700 dark:text-emerald-400">AI-Based Storage Recommendation</h1>
+          <p class="text-xs text-slate-500">Ideal Moisture • Temperature & Humidity Control • Packaging & Safe Handling Guidelines</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <h3 class="font-bold text-sm text-sky-600">💧 Ideal Moisture Guidance</h3>
+            <p class="text-slate-500">দীর্ঘমেয়াদী সংরক্ষণের জন্য ধান ও গমের আর্দ্রতা ১২% এর নিচে এবং বীজ ধানের ক্ষেত্রে ১০–১১% রাখুন।</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <h3 class="font-bold text-sm text-emerald-600">🛍️ Grain Packaging Recommendation</h3>
+            <p class="text-slate-500">সাধারণ পাটের বস্তার ভেতরে পলিথিন লাইনার অথবা <strong>Purdue Improved Crop Storage (PICS) Hermetic Bag</strong> ব্যবহার করুন।</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <h3 class="font-bold text-sm text-amber-600">🪵 Safe Stacking & Handling</h3>
+            <p class="text-slate-500">মেঝে থেকে অন্তত ৬ ইঞ্চি উঁচু কাঠের পাটাতনের ওপর এবং দেয়াল থেকে ১ ফুট ফাঁকা রেখে বস্তা সাজান।</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           10. GRAIN MARKET QUALITY & PRICE INTELLIGENCE
+      ========================================================== -->
+      <section id="sec-market" class="g-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-teal-600 dark:text-teal-400">Grain Market Quality & Price Intelligence</h1>
+            <p class="text-xs text-slate-500">Grade-Based Price Comparison • Quality-Based Price Estimation • Profit & Loss Calculator</p>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-full bg-emerald-600 text-white text-xs font-bold">
+            Grade A+ Premium Bonus: +৳ ১২০ / মণ
+          </span>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4 text-xs">
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-emerald-500 space-y-1">
+            <span class="px-2 py-0.5 rounded bg-emerald-600 text-white font-bold">আপনার ব্যাচ: Grade A+ (92/100)</span>
+            <p class="text-2xl font-extrabold text-emerald-600 pt-1">৳ ১,৩৮০ / মণ</p>
+            <p class="text-slate-500">৩.৫ টন (৯৩.৭৫ মণ) মোট সম্ভাব্য বিক্রয়মূল্য: <strong>৳ ১,২৯,৩৭৫</strong></p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
+            <span class="px-2 py-0.5 rounded bg-slate-500/15 text-slate-500 font-bold">সাধারণ বাজার গড় (Grade B)</span>
+            <p class="text-2xl font-extrabold pt-1">৳ ১,২৬০ / মণ</p>
+            <p class="text-slate-500">QR Passport ও কম আর্দ্রতার কারণে আপনার নিট লাভ <strong>+৳ ১১,২৫০ বেশি</strong>।</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
+            <span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-600 font-bold">Active Buyer Demand</span>
+            <p class="text-lg font-bold text-sky-600 pt-1">৪টি অটো রাইস মিল আগ্রহী</p>
+            <p class="text-slate-500">শেরপুর ও বগুড়া সদরের যাচাইকৃত ক্রেতা সরাসরি অর্ডারের অপেক্ষায়।</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           11. AI-GENERATED GRAIN QUALITY REPORT (PDF DOWNLOAD)
+      ========================================================== -->
+      <section id="sec-report" class="g-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-emerald-700 dark:text-emerald-400">AI-Generated Grain Quality Certificate & Report</h1>
+            <p class="text-xs text-slate-500">Quality Summary • Moisture & Warehouse Analysis • Pest Summary • QR Passport Link & PDF Download</p>
+          </div>
+          <button onclick="window.print()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl">
+            🖨️ Download / Print PDF Quality Report
+          </button>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border-2 border-emerald-500/40 space-y-4 text-xs">
+          <div class="flex flex-wrap justify-between items-center border-b border-slate-200 dark:border-slate-800 pb-3">
+            <div>
+              <h2 class="text-lg font-bold text-emerald-700 dark:text-emerald-400">GrainGuard QR — Official Grain Quality & Storage Certificate</h2>
+              <p class="text-slate-500">Batch ID: #AV-BRRI28-902 • কৃষক: আব্দুল করিম • গুদাম: শেরপুর সাইলো-১</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-600 text-white font-bold">Grade A+ (92/100)</span>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-3">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800"><strong>Moisture Analysis:</strong> 12.1% (Safe Zone)</div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800"><strong>Warehouse Health:</strong> 24.8°C • 62% RH</div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800"><strong>Pest & Spoilage Risk:</strong> 0% Pest • 1.8% Risk</div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-slate-800">
+            <strong>Public QR Passport Link:</strong> https://agrovision.ai/verify/AV-BRRI28-902 • <strong>Estimated Premium Price:</strong> ৳ ১,৩৮০ / মণ
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           12. AI GRAIN STORAGE ASSISTANT (BANGLA & ENGLISH RAG + VOICE)
+      ========================================================== -->
+      <section id="sec-assistant" class="g-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-emerald-700 dark:text-emerald-400">AI Grain Storage Assistant (Bangla + English RAG)</h1>
+            <p class="text-xs text-slate-500">বাংলা ও ইংরেজিতে শস্য সংরক্ষণ, আর্দ্রতা নিয়ন্ত্রণ, পোকা দমন ও QR Passport সম্পর্কে প্রশ্ন করুন</p>
+          </div>
+          <button onclick="speakGrainAssistant()" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold rounded-xl">
+            🎙️ উত্তরটি বাংলায় শুনুন (Voice)
+          </button>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800 space-y-2 text-xs min-h-[130px]">
+            <p class="font-bold text-emerald-600">📦 GrainGuard RAG Assistant (BARC & Food Ministry Storage Guide):</p>
+            <p id="g-rag-answer" class="leading-relaxed">
+              আসসালামু আলাইকুম! আপনার #AV-BRRI28-902 ব্যাচের ধানের আর্দ্রতা ১২.১% এবং গুদামের তাপমাত্রা ২৪.৮°C, যা দীর্ঘমেয়াদী সংরক্ষণের জন্য একদম আদর্শ। হারমেটিক ব্যাগে সংরক্ষণ করলে ৬–৮ মাস কোনো পোকা বা ছত্রাক ধরবে না।
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2 text-xs">
+            <button onclick="askGrainAssistant('আর্দ্রতা বেশি হলে কী করব?')" class="px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-slate-800 border border-emerald-300 dark:border-slate-700 font-semibold">💧 ধানের আর্দ্রতা ১৪% হলে কী করব?</button>
+            <button onclick="askGrainAssistant('ঘুন পোকা দমন')" class="px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-slate-800 border border-emerald-300 dark:border-slate-700 font-semibold">🪲 গুদামে ঘুন পোকা রোধের উপায় কী?</button>
+            <button onclick="askGrainAssistant('How does QR Passport increase price?')" class="px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-slate-800 border border-emerald-300 dark:border-slate-700 font-semibold">🇬🇧 How does QR Passport increase price?</button>
+          </div>
+
+          <div class="flex gap-2">
+            <input id="g-rag-input" type="text" placeholder="বাংলা বা English-এ শস্য সংরক্ষণ সম্পর্কে প্রশ্ন লিখুন..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs" />
+            <button onclick="askGrainAssistant()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shrink-0">
+              জিজ্ঞাসা করুন
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           13. GRAIN STORAGE ANALYTICS DASHBOARD
+      ========================================================== -->
+      <section id="sec-analytics" class="g-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h1 class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">Grain Storage Analytics Dashboard</h1>
+          <p class="text-xs text-slate-500">Total Stored Grain • Warehouses • Batches • Average Moisture • Quality Grade Distribution & Financial Loss Analytics</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Total Stored Grain</p>
+            <p class="text-2xl font-extrabold text-emerald-600 mt-1">18.5 Tons</p>
+            <p class="text-slate-400 mt-1">২টি গুদামে মোট ৬টি ব্যাচ</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Average Grain Moisture</p>
+            <p class="text-2xl font-extrabold text-sky-600 mt-1">12.4%</p>
+            <p class="text-emerald-600 mt-1">সব ব্যাচ নিরাপদ সীমায়</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Quality Grade Distribution</p>
+            <p class="text-lg font-bold text-indigo-600 mt-1">72% Grade A+ • 28% A</p>
+            <p class="text-slate-400 mt-1">০% Grade C বা নষ্ট শস্য</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-500">Post-Harvest Loss Reduction</p>
+            <p class="text-2xl font-extrabold text-emerald-600 mt-1">৳ ৪৮,২০০</p>
+            <p class="text-slate-400 mt-1">চলতি মৌসুমে সংরক্ষণ সাশ্রয়</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    function openGTab(tabId) {
+      document.querySelectorAll('.g-sec').forEach(s => s.classList.add('hidden'));
+      const target = document.getElementById('sec-' + tabId);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.g-nav').forEach(btn => {
+        btn.className = 'g-nav w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition';
+      });
+      const active = document.getElementById('nav-' + tabId);
+      if (active) {
+        active.className = 'g-nav w-full text-left px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white flex items-center gap-2 transition';
+      }
+    }
+
+    // Section 1: Dynamic Grain Quality Calculator
+    function calcGrainQuality() {
+      const moist = parseFloat(document.getElementById('gq-moist').value) || 12.1;
+      const broken = parseFloat(document.getElementById('gq-broken').value) || 2.0;
+      const foreign = parseFloat(document.getElementById('gq-foreign').value) || 0.8;
+      const color = document.getElementById('gq-color').value;
+
+      let score = 100;
+      if (moist > 12.5) score -= (moist - 12.5) * 6;
+      score -= broken * 1.5;
+      score -= foreign * 3;
+      if (color === 'fair') score -= 5;
+      if (color === 'discolored') score -= 15;
+      score = Math.max(40, Math.min(99, Math.round(score)));
+
+      const grade = score >= 88 ? 'Grade A+' : (score >= 75 ? 'Grade A' : 'Grade B');
+      document.getElementById('gq-grade-badge').textContent = `${grade} • Quality Score: ${score} / 100`;
+      document.getElementById('gq-score').textContent = `${score} / 100 (${grade})`;
+      document.getElementById('gq-moist-status').textContent = moist <= 13 ? `${moist}% — আদর্শ সংরক্ষণ মাত্রা` : `${moist}% — ⚠️ রোদে শুকানো প্রয়োজন`;
+      document.getElementById('gq-broken-status').textContent = `${broken}% ভাঙা দানা`;
+      document.getElementById('gq-foreign-status').textContent = `${foreign}% অপদ্রব্য`;
+    }
+
+    // Section 4: Pest Detection Samples
+    function selectGrainPest(type) {
+      const map = {
+        clean: { name: 'কোনো ক্ষতিকর পোকা শনাক্ত হয়নি (Pest-Free)', sev: '0% (সম্পূর্ণ নিরাপদ)', risk: 'অত্যন্ত কম', prev: 'বস্তার নিচে কাঠের পাটাতন (Pallet) ব্যবহার করুন এবং গুদামের আর্দ্রতা ১২.৫% এর নিচে রাখুন।' },
+        weevil: { name: 'চালের ঘুন পোকা (Rice Weevil — Sitophilus oryzae)', sev: 'Moderate (১৮% দানা আক্রান্ত)', risk: 'উচ্চ (দ্রুত ছড়িয়ে পড়তে পারে)', prev: 'আক্রান্ত বস্তা আলাদা করে রোদে দিন এবং বায়ুরোধী হারমেটিক ব্যাগে সংরক্ষণ করুন।' },
+        borer: { name: 'শস্য ছিদ্রকারী পোকা (Lesser Grain Borer)', sev: 'Moderate (১৪% দানা ছিদ্রযুক্ত)', risk: 'মাঝারি-উচ্চ', prev: 'গুদাম পরিষ্কার করে শুকনো নিম পাতা বা অনুমোদিত ফিউমিগেশন ব্যবস্থা নিন।' },
+        moth: { name: 'অ্যাঙ্গৌময়েস গ্রেইন মথ (Angoumois Grain Moth)', sev: 'Mild (৯% উপরিভাগে মথ)', risk: 'মাঝারি', prev: 'বস্তার মুখ ভালোভাবে সেলাই করে বন্ধ রাখুন এবং গুদামে আলোক ফাঁদ বসান।' }
+      };
+      const d = map[type] || map.clean;
+      document.getElementById('gp-name').textContent = d.name;
+      document.getElementById('gp-severity').innerHTML = `<strong>Infestation Severity:</strong> ${d.sev}`;
+      document.getElementById('gp-risk').innerHTML = `<strong>Contamination Risk:</strong> ${d.risk}`;
+      document.getElementById('gp-prev').innerHTML = `<strong>Pest Prevention Recommendation:</strong> ${d.prev}`;
+    }
+
+    // Section 6: Add Batch
+    function addNewGrainBatch() {
+      const tbody = document.getElementById('inventoryTableBody');
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td class="py-3 font-bold text-emerald-600">#AV-MAZ-910</td><td class="py-3">শেরপুর এগ্রো সাইলো-১</td><td class="py-3 font-bold">হাইব্রিড ভুট্টা • ৪.০ টন</td><td class="py-3">12.0% • Grade A+</td><td class="py-3"><span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 font-bold">Safe (নতুন সংরক্ষিত)</span></td>`;
+      tbody.appendChild(tr);
+    }
+
+    // Section 12: Assistant
+    function askGrainAssistant(preset) {
+      const q = preset || document.getElementById('g-rag-input').value.trim();
+      const ans = document.getElementById('g-rag-answer');
+      if (q.toLowerCase().includes('qr') || q.toLowerCase().includes('price')) {
+        ans.textContent = 'A QR-Based Digital Grain Quality Passport gives buyers verified proof of low moisture (12.1%), zero pest infestation, and exact harvest origin—allowing farmers to earn ৳100–৳150 more per maund from verified millers.';
+      } else if (q.includes('ঘুন')) {
+        ans.textContent = 'গুদামে ঘুন পোকা রোধে শস্য ভালোভাবে শুকিয়ে (আর্দ্রতা ১২% এর নিচে) বায়ুরোধী হারমেটিক ব্যাগে সংরক্ষণ করুন এবং বস্তার ভেতরে ও নিচে শুকনো নিম পাতা ব্যবহার করুন।';
+      } else {
+        ans.textContent = 'ধানের আর্দ্রতা ১৪% এর বেশি থাকলে গুদামজাত করার আগে রোদে বা ড্রায়ারে ২–৩ ঘণ্টা শুকিয়ে ১২% এ নামিয়ে আনুন, নতুবা ছত্রাক ও তাপ উৎপন্ন হয়ে চাল নষ্ট হয়ে যাবে।';
+      }
+      if (!preset) document.getElementById('g-rag-input').value = '';
+    }
+
+    function speakGrainAssistant() {
+      const text = document.getElementById('g-rag-answer').textContent;
+      if ('speechSynthesis' in window) {
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'bn-BD';
+        window.speechSynthesis.speak(utter);
+      }
+      alert('🎙️ GrainGuard AI পরামর্শ:\n' + text);
+    }
+  </script>
+</body>
+</html>

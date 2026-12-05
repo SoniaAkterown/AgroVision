@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="bn" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crop Insurance & AI Damage Claim — AgroVision </title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Hind Siliguri', 'sans-serif'],
+            bangla: ['Hind Siliguri', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-bangla transition-colors duration-200">
+
+  <!-- TOPBAR -->
+  <header class="sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <a href="index.html" class="flex items-center gap-2 font-bold text-lg text-emerald-700 dark:text-emerald-400">
+        <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-base">🌱</span>
+        AgroVision
+      </a>
+      <span class="hidden sm:inline-block text-slate-300 dark:text-slate-700">|</span>
+      <span class="px-3 py-1 rounded-lg bg-rose-100/80 dark:bg-rose-900/30 text-rose-800 dark:text-rose-300 text-xs font-bold">
+        🛡️ Crop Insurance & AI Damage Verification Lab
+      </span>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button onclick="document.documentElement.classList.toggle('dark')" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs" title="Toggle Theme">🌓</button>
+      <a href="farmer.html" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Farmer Hub</a>
+      <a href="index.html" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-semibold hover:bg-rose-700">হোম</a>
+    </div>
+  </header>
+
+  <div class="max-w-[1440px] mx-auto grid lg:grid-cols-12 min-h-[calc(100vh-57px)]">
+    
+    <!-- LEFT NAVIGATION SIDEBAR (ONLY DAMAGE PROOF & INSURANCE CLAIM) -->
+    <aside class="lg:col-span-3 xl:col-span-2 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-3 space-y-1.5">
+      <p class="px-3 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Insurance & Claim</p>
+
+      <button onclick="openInsTab('proof')" id="inav-proof" class="ins-nav w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold bg-rose-600 text-white flex items-center gap-2 transition">
+        <span>📸</span>AI ক্ষতির প্রমাণ সংগ্রহ
+      </button>
+
+      <button onclick="openInsTab('claim')" id="inav-claim" class="ins-nav w-full text-left px-3 py-2.5 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span>📝</span>বীমা ক্লেইম আবেদন
+      </button>
+
+      <button onclick="openInsTab('status')" id="inav-status" class="ins-nav w-full text-left px-3 py-2.5 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span>🔍</span>ক্লেইম স্ট্যাটাস ট্র্যাকার
+      </button>
+
+      <button onclick="openInsTab('certificate')" id="inav-certificate" class="ins-nav w-full text-left px-3 py-2.5 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition">
+        <span>📄</span>ডিজিটাল ক্ষতির সনদ (PDF)
+      </button>
+    </aside>
+
+    <!-- MAIN CONTENT WORKSPACE -->
+    <main class="lg:col-span-9 xl:col-span-10 p-5 md:p-7">
+
+      <!-- =========================================================
+      1. AI DAMAGE PROOF & EVIDENCE VERIFICATION
+      ========================================================== -->
+      <section id="isec-proof" class="ins-sec space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-rose-600 dark:text-rose-400">AI-ভিত্তিক ফসলের ক্ষতির প্রমাণ </h1>
+            <p class="text-xs text-slate-500">দুর্যোগ বা রোগে ক্ষতিগ্রস্ত জমির ছবি আপলোড করুন—AI স্বয়ংক্রিয়ভাবে ক্ষতির শতকরা হার ও GPS লোকেশন যাচাই করবে</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
+            📍 GPS Verified: বগুড়া সদর (24.84° N, 89.37° E)
+          </span>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6">
+          <!-- Upload & Disaster Type -->
+          <div class="lg:col-span-5 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4 text-xs">
+            <h2 class="font-bold text-base">ক্ষতিগ্রস্ত ফসলের ছবি ও তথ্য দিন</h2>
+
+            <div>
+              <label class="font-semibold">ক্ষতির কারণ (Cause of Damage)</label>
+              <select id="dmg-cause" onchange="updateDamageAssessment()" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold">
+                <option value="waterlogging">অতিবৃষ্টি ও জলাবদ্ধতা (Waterlogging / Flood)</option>
+                <option value="disease">মহামারী রোগবালাই (Blast / Late Blight)</option>
+                <option value="storm">কালবৈশাখী ঝড় ও শিলাবৃষ্টি (Storm / Hailstorm)</option>
+                <option value="drought">তীব্র খরা ও তাপপ্রবাহ (Drought / Heatwave)</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="font-semibold">ক্ষতিগ্রস্ত ফসল</label>
+                <select id="dmg-crop" onchange="updateDamageAssessment()" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold">
+                  <option value="potato">ডায়মন্ড আলু (১.০ বিঘা)</option>
+                  <option value="rice">ব্রি ধান-২৮ (১.৫ বিঘা)</option>
+                  <option value="maize">হাইব্রিড ভুট্টা (১.০ বিঘা)</option>
+                </select>
+              </div>
+              <div>
+                <label class="font-semibold">ক্ষতিগ্রস্ত জমির পরিমাণ (বিঘা)</label>
+                <input id="dmg-area" type="number" step="0.1" value="1.0" oninput="updateDamageAssessment()" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold" />
+              </div>
+            </div>
+
+            <label class="block p-5 border-2 border-dashed border-rose-400 rounded-2xl text-center cursor-pointer hover:bg-rose-50/40 dark:hover:bg-slate-800/50 transition">
+              <div class="text-3xl mb-1">📷</div>
+              <p class="font-bold text-sm">ক্ষতিগ্রস্ত মাঠের ছবি আপলোড করুন</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">GPS ট্যাগ ও তারিখ স্বয়ংক্রিয়ভাবে যুক্ত হবে</p>
+              <input type="file" accept="image/*" onchange="simulatePhotoEvidence(event)" class="hidden" />
+            </label>
+            <p id="photo-upload-status" class="text-emerald-600 font-bold hidden">✓ ছবি যাচাই সম্পন্ন: মাঠের জলাবদ্ধতা ও ফসল পচন শনাক্ত হয়েছে (Confidence: 96.4%)</p>
+          </div>
+
+          <!-- AI Verified Damage Assessment Output -->
+          <div class="lg:col-span-7 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4 text-xs">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+              <h2 class="font-bold text-base">AI Damage Verification Summary</h2>
+              <span class="px-3 py-1 rounded-full bg-rose-600 text-white font-bold">Evidence ID: #DMG-2026-409</span>
+            </div>
+
+            <div class="grid sm:grid-cols-3 gap-3">
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800">
+                <p class="text-slate-500">AI শনাক্তকৃত ক্ষতির হার</p>
+                <p id="out-dmg-percent" class="text-2xl font-extrabold text-rose-600 mt-1">45%</p>
+                <p class="text-slate-400 mt-0.5">বীমা ক্লেইমের যোগ্য (২০%+)</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800">
+                <p class="text-slate-500">প্রাক্কলিত আর্থিক ক্ষতি</p>
+                <p id="out-dmg-loss" class="text-2xl font-extrabold text-amber-600 mt-1">৳ ১৮,০০০</p>
+                <p class="text-slate-400 mt-0.5">উৎপাদন খরচ অনুযায়ী</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800">
+                <p class="text-slate-500">সম্ভাব্য বীমা ক্ষতিপূরণ</p>
+                <p id="out-dmg-payout" class="text-2xl font-extrabold text-emerald-600 mt-1">৳ ১৪,৪০০</p>
+                <p class="text-slate-400 mt-0.5">৮০% কভারেজ পলিসি</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800 space-y-1.5">
+              <p class="font-bold text-slate-700 dark:text-slate-200">ডিজিটাল প্রমাণ চেকলিস্ট (AI Verified):</p>
+              <p>✅ <strong>Geo-Tag & Timestamp:</strong> ০৫ ডিসেম্বর ২০২৬, বগুড়া সদর (প্লট-০২)</p>
+              <p>✅ <strong>Weather Cross-Check:</strong> BMD ডাটা অনুযায়ী এলাকায় ভারী বর্ষণ ও জলাবদ্ধতা নিশ্চিতকৃত</p>
+              <p>✅ <strong>Tamper-Proof Hash:</strong> 0x7A4B91...C82E (বীমা কোম্পানির জন্য গ্রহণযোগ্য)</p>
+            </div>
+
+            <button onclick="openInsTab('claim')" class="w-full py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl text-sm transition">
+              এই প্রমাণসহ বীমা ক্লেইম আবেদন করুন →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+      2. INSURANCE CLAIM SUBMISSION FORM
+      ========================================================== -->
+      <section id="isec-claim" class="ins-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h1 class="text-2xl font-bold text-rose-600 dark:text-rose-400">ডিজিটাল শস্য বীমা ক্লেইম আবেদন</h1>
+          <p class="text-xs text-slate-500">AI যাচাইকৃত ক্ষতির প্রমাণ স্বয়ংক্রিয়ভাবে সংযুক্ত থাকবে—প্রয়োজনীয় তথ্য পূরণ করে ক্লেইম জমা দিন</p>
+        </div>
+
+        <form onsubmit="submitInsuranceClaim(event)" class="grid lg:grid-cols-12 gap-6 text-xs">
+          <div class="lg:col-span-7 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+            <h2 class="font-bold text-base">কৃষক ও বীমা পলিসি তথ্য</h2>
+            
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="font-semibold">কৃষকের পূর্ণ নাম</label>
+                <input type="text" value="আব্দুল করিম" required class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold" />
+              </div>
+              <div>
+                <label class="font-semibold">জাতীয় পরিচয়পত্র (NID নম্বর)</label>
+                <input type="text" value="1985269401284" required class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold" />
+              </div>
+              <div>
+                <label class="font-semibold">বীমা পলিসি নম্বর (Policy ID)</label>
+                <input type="text" value="AGRO-INS-2026-7741" required class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold" />
+              </div>
+              <div>
+                <label class="font-semibold">বীমা প্রতিষ্ঠান</label>
+                <select class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold">
+                  <option>সাধারণ বীমা কর্পোরেশন (SBC আবহাওয়া সূচক বীমা)</option>
+                  <option>গ্রিন ডেল্টা এগ্রো ইন্স্যুরেন্স</option>
+                  <option>ব্র্যাক মাইক্রো-ইন্স্যুরেন্স</option>
+                </select>
+              </div>
+              <div>
+                <label class="font-semibold">ক্ষতিপূরণ গ্রহণের মাধ্যম (Mobile Banking / Bank)</label>
+                <select class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold">
+                  <option>বিকাশ (bKash Personal)</option>
+                  <option>নগদ (Nagad)</option>
+                  <option>বাংলাদেশ কৃষি ব্যাংক অ্যাকাউন্ট</option>
+                </select>
+              </div>
+              <div>
+                <label class="font-semibold">অ্যাকাউন্ট / মোবাইল নম্বর</label>
+                <input type="text" value="01711-000000" required class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold" />
+              </div>
+            </div>
+
+            <div>
+              <label class="font-semibold">ক্ষতির সংক্ষিপ্ত বিবরণ</label>
+              <textarea rows="2" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">অতিবৃষ্টি ও জলাবদ্ধতার কারণে বগুড়া সদরের ১ বিঘা ডায়মন্ড আলু ক্ষেতের প্রায় ৪৫% ফসল পচে নষ্ট হয়ে গেছে। AI Evidence ID: #DMG-2026-409 সংযুক্ত করা হলো।</textarea>
+            </div>
+
+            <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm transition">
+              ✅ বীমা ক্লেইম চূড়ান্তভাবে জমা দিন
+            </button>
+          </div>
+
+          <div class="lg:col-span-5 p-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-emerald-500/40 space-y-3">
+            <h2 class="font-bold text-base text-emerald-700 dark:text-emerald-400">স্বয়ংক্রিয়ভাবে সংযুক্ত প্রমাণপত্র</h2>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 space-y-1.5">
+              <p>📎 <strong>AI Damage Proof ID:</strong> #DMG-2026-409</p>
+              <p>📎 <strong>Geo-Tagged Field Photos:</strong> ২টি ছবি সংযুক্ত (Verified)</p>
+              <p>📎 <strong>Weather Disaster Log:</strong> BMD Rainfall & Waterlogging Record</p>
+              <p>📎 <strong>Claimed Compensation:</strong> <span id="form-payout-display" class="font-bold text-emerald-600">৳ ১৪,৪০০</span></p>
+            </div>
+            <p class="text-slate-500 leading-relaxed">
+              বিঃদ্রঃ ক্লেইম জমা দেওয়ার পর ২৪–৪৮ ঘণ্টার মধ্যে উপজেলা কৃষি কর্মকর্তা ও বীমা প্রতিনিধি ডিজিটাল রিপোর্ট যাচাই করে সরাসরি আপনার বিকাশ/ব্যাংক অ্যাকাউন্টে টাকা পাঠিয়ে দেবেন।
+            </p>
+          </div>
+        </form>
+      </section>
+
+      <!-- =========================================================
+      3. CLAIM STATUS TRACKER
+      ========================================================== -->
+      <section id="isec-status" class="ins-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h1 class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">বীমা ক্লেইম স্ট্যাটাস ট্র্যাকার</h1>
+          <p class="text-xs text-slate-500">আপনার জমাকৃত ক্লেইমগুলোর বর্তমান অবস্থা এবং ক্ষতিপূরণ প্রদানের ধাপসমূহ</p>
+        </div>
+
+        <div id="claimsList" class="space-y-4 text-xs">
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-amber-400 space-y-3">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+              <div>
+                <span class="px-2.5 py-0.5 rounded bg-amber-500/15 text-amber-600 font-bold">যাচাইকরণ চলমান (Under Review)</span>
+                <h3 class="font-bold text-base mt-1">Claim ID: #CLM-2026-881 • ডায়মন্ড আলু (জলাবদ্ধতা ক্ষতি)</h3>
+              </div>
+              <p class="text-lg font-extrabold text-emerald-600">দাবিকৃত অর্থ: ৳ ১৪,৪০০</p>
+            </div>
+            <div class="grid sm:grid-cols-4 gap-2 pt-2">
+              <div class="p-2.5 rounded-xl bg-emerald-50 dark:bg-slate-800 text-emerald-700 dark:text-emerald-400 font-bold">✓ ১. AI প্রমাণ যাচাই সম্পন্ন</div>
+              <div class="p-2.5 rounded-xl bg-emerald-50 dark:bg-slate-800 text-emerald-700 dark:text-emerald-400 font-bold">✓ ২. ক্লেইম আবেদন গৃহীত</div>
+              <div class="p-2.5 rounded-xl bg-amber-50 dark:bg-slate-800 text-amber-700 dark:text-amber-400 font-bold">⏳ ৩. বীমা কর্মকর্তা অনুমোদন</div>
+              <div class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-400">৪. বিকাশ/ব্যাংকে অর্থ প্রদান</div>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-wrap justify-between items-center gap-2">
+            <div>
+              <span class="px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-600 font-bold">✓ অর্থ পরিশোধিত (Settled)</span>
+              <h3 class="font-bold text-sm mt-1">Claim ID: #CLM-2025-312 • আমন ধান (আগস্ট ২০২৫ বন্যা ক্ষতি)</h3>
+              <p class="text-slate-500">পরিশোধের তারিখ: ১২ সেপ্টেম্বর ২০২৫ • মাধ্যম: বিকাশ (01711-000000)</p>
+            </div>
+            <p class="text-lg font-extrabold text-emerald-600">প্রাপ্ত অর্থ: ৳ ২২,৫০০</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+      4. PRINTABLE DAMAGE & CLAIM CERTIFICATE (PDF)
+      ========================================================== -->
+      <section id="isec-certificate" class="ins-sec hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h1 class="text-2xl font-bold text-rose-600 dark:text-rose-400">অফিসিয়াল AI ক্ষতির প্রমাণপত্র ও ক্লেইম রিপোর্ট</h1>
+            <p class="text-xs text-slate-500">বীমা অফিস বা কৃষি অফিসে জমা দেওয়ার জন্য প্রিন্ট বা PDF ডাউনলোড করুন</p>
+          </div>
+          <button onclick="window.print()" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl">
+            🖨️ Print / Download PDF Certificate
+          </button>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border-2 border-rose-500/40 space-y-4 text-xs">
+          <div class="flex flex-wrap justify-between items-center border-b border-slate-200 dark:border-slate-800 pb-3">
+            <div>
+              <h2 class="text-lg font-bold text-rose-600">AgroVision — Official Crop Damage & Insurance Claim Dossier</h2>
+              <p class="text-slate-500">Evidence ID: #DMG-2026-409 • Policy: AGRO-INS-2026-7741 • কৃষক: আব্দুল করিম</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-600 text-white font-bold">AI Verified (96.4%)</span>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-3">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800"><strong>ক্ষতিগ্রস্ত ফসল ও জমি:</strong> ডায়মন্ড আলু (১.০ বিঘা)</div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800"><strong>ক্ষতির কারণ ও হার:</strong> জলাবদ্ধতা (৪৫% ক্ষতি)</div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800"><strong>প্রাপ্য বীমা ক্ষতিপূরণ:</strong> ৳ ১৪,৪০০</div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800">
+            <strong>GPS ও আবহাওয়া প্রমাণ:</strong> বগুড়া সদর (24.84° N, 89.37° E) • BMD বৃষ্টিপাত রেকর্ড ও Geo-Tagged ফিল্ড ইমেজ সংযুক্ত।
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    function openInsTab(tabId) {
+      document.querySelectorAll('.ins-sec').forEach(s => s.classList.add('hidden'));
+      const target = document.getElementById('isec-' + tabId);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.ins-nav').forEach(btn => {
+        btn.className = 'ins-nav w-full text-left px-3 py-2.5 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 transition';
+      });
+      const active = document.getElementById('inav-' + tabId);
+      if (active) {
+        active.className = 'ins-nav w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold bg-rose-600 text-white flex items-center gap-2 transition';
+      }
+    }
+
+    function simulatePhotoEvidence(e) {
+      if (e.target.files && e.target.files.length > 0) {
+        document.getElementById('photo-upload-status').classList.remove('hidden');
+      }
+    }
+
+    function updateDamageAssessment() {
+      const cause = document.getElementById('dmg-cause').value;
+      const area = parseFloat(document.getElementById('dmg-area').value) || 1.0;
+
+      const percentMap = { waterlogging: 45, disease: 35, storm: 55, drought: 40 };
+      const pct = percentMap[cause] || 45;
+      const baseCostPerBigha = 40000;
+      const loss = Math.round(area * baseCostPerBigha * (pct / 100));
+      const payout = Math.round(loss * 0.8);
+
+      document.getElementById('out-dmg-percent').textContent = pct + '%';
+      document.getElementById('out-dmg-loss').textContent = '৳ ' + loss.toLocaleString();
+      document.getElementById('out-dmg-payout').textContent = '৳ ' + payout.toLocaleString();
+      document.getElementById('form-payout-display').textContent = '৳ ' + payout.toLocaleString();
+    }
+
+    function submitInsuranceClaim(e) {
+      e.preventDefault();
+      const payout = document.getElementById('out-dmg-payout').textContent;
+      const list = document.getElementById('claimsList');
+      const div = document.createElement('div');
+      div.className = 'p-5 rounded-2xl bg-emerald-50/70 dark:bg-slate-900 border-2 border-emerald-500 space-y-2';
+      div.innerHTML = `<div class="flex justify-between items-center"><span class="px-2.5 py-0.5 rounded bg-emerald-600 text-white font-bold">নতুন ক্লেইম জমা হয়েছে</span><p class="text-lg font-extrabold text-emerald-600">দাবিকৃত অর্থ: ${payout}</p></div><h3 class="font-bold text-sm">Claim ID: #CLM-2026-905 • AI Evidence #DMG-2026-409 সংযুক্ত</h3><p class="text-slate-500">আপনার আবেদনটি বীমা কর্মকর্তার অনুমোদনের জন্য পাঠানো হয়েছে।</p>`;
+      list.prepend(div);
+      alert('✅ অভিনন্দন! আপনার বীমা ক্লেইম আবেদন এবং AI ক্ষতির প্রমাণ সফলভাবে জমা হয়েছে।');
+      openInsTab('status');
+    }
+  </script>
+</body>
+</html>
