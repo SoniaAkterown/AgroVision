@@ -129,3 +129,14 @@ Interactive request schemas and responses are available at `/docs`.
 The repository includes a root-level `render.yaml` and `Dockerfile`. Connect the GitHub repository to Render and deploy the Blueprint from the repository root. The web service serves the frontend and API together; the Blueprint also defines a PostgreSQL database.
 
 The deployment health check uses `/health`.
+
+## Security
+
+AgroVision is a demonstration project. Do not submit real passwords, identity numbers, payment details, or other sensitive personal information.
+
+Please report security issues privately through GitHub's private vulnerability reporting for this repository, if enabled. Avoid posting vulnerability details or sensitive data in a public issue.
+
+## License
+
+This project is licensed under the Apache License, Version 2.0. See the
+[full license text](https://www.apache.org/licenses/LICENSE-2.0).
